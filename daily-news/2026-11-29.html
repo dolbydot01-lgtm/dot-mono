@@ -1,0 +1,661 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <title>The Daily Ledger — 29 November 2026</title>
+  <style>
+    :root {
+      --paper: #f4efe5;
+      --ink: #171512;
+      --muted: #625d54;
+      --rule: #28241f;
+      --wash: #e6ddca;
+      --wash-strong: #d9cbb2;
+      --accent: #7b2019;
+      --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, "Times New Roman", serif;
+      --sans: "Avenir Next", Avenir, "Helvetica Neue", Helvetica, Arial, sans-serif;
+    }
+
+    html[data-theme="dark"] {
+      --paper: #171717;
+      --ink: #f0eadf;
+      --muted: #bdb5a8;
+      --rule: #d7cfc2;
+      --wash: #292723;
+      --wash-strong: #3a352e;
+      --accent: #e48d7f;
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      background: var(--paper);
+      color: var(--ink);
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background:
+        linear-gradient(90deg, color-mix(in srgb, var(--paper) 96%, black 4%) 0, var(--paper) 9%, var(--paper) 91%, color-mix(in srgb, var(--paper) 96%, black 4%) 100%);
+      color: var(--ink);
+      font-family: var(--serif);
+      line-height: 1.52;
+      text-rendering: optimizeLegibility;
+    }
+
+    .edition {
+      width: min(1180px, 100%);
+      margin: 0 auto;
+      padding:
+        max(1rem, env(safe-area-inset-top))
+        max(1rem, env(safe-area-inset-right))
+        max(2rem, env(safe-area-inset-bottom))
+        max(1rem, env(safe-area-inset-left));
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: .55rem;
+      margin-bottom: .75rem;
+      font-family: var(--sans);
+    }
+
+    button {
+      appearance: none;
+      border: 1px solid var(--rule);
+      background: transparent;
+      color: var(--ink);
+      min-height: 42px;
+      padding: .55rem .9rem;
+      font: 700 .78rem/1 var(--sans);
+      letter-spacing: .05em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    button:hover,
+    button:focus-visible {
+      background: var(--ink);
+      color: var(--paper);
+    }
+
+    .masthead {
+      text-align: center;
+      border-top: 5px solid var(--rule);
+      border-bottom: 6px double var(--rule);
+      padding: .5rem 0 .9rem;
+    }
+
+    .kicker {
+      margin: 0 0 .25rem;
+      font: 700 clamp(.66rem, 1.2vw, .82rem)/1.2 var(--sans);
+      letter-spacing: .18em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(3.4rem, 10.7vw, 8.4rem);
+      font-weight: 900;
+      line-height: .8;
+      letter-spacing: -.055em;
+      text-transform: uppercase;
+    }
+
+    .strap {
+      max-width: 780px;
+      margin: .7rem auto 0;
+      font-size: clamp(1rem, 2vw, 1.25rem);
+      font-style: italic;
+    }
+
+    .dateline {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: .5rem 1.25rem;
+      margin: .85rem 0 1.25rem;
+      padding: .48rem 0;
+      border-bottom: 1px solid var(--rule);
+      font: 700 .72rem/1.3 var(--sans);
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    .section {
+      margin: 0 0 1.75rem;
+    }
+
+    .section-banner {
+      margin: 0 0 .9rem;
+      padding: .55rem .8rem;
+      background: var(--ink);
+      color: var(--paper);
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 1rem;
+      break-after: avoid;
+    }
+
+    .section-banner h2 {
+      margin: 0;
+      font: 900 clamp(1.45rem, 4vw, 2.55rem)/1 var(--serif);
+      letter-spacing: .045em;
+      text-transform: uppercase;
+    }
+
+    .section-banner span {
+      font: 700 .65rem/1.25 var(--sans);
+      letter-spacing: .11em;
+      text-align: right;
+      text-transform: uppercase;
+    }
+
+    .story {
+      column-count: 2;
+      column-gap: 2rem;
+      column-rule: 1px solid color-mix(in srgb, var(--rule) 65%, transparent);
+      orphans: 3;
+      widows: 3;
+    }
+
+    .story > * {
+      margin-top: 0;
+    }
+
+    .headline,
+    .dek,
+    .byline,
+    .source,
+    .watch {
+      column-span: all;
+    }
+
+    .headline {
+      margin-bottom: .35rem;
+      font-size: clamp(2rem, 5vw, 4.15rem);
+      font-weight: 900;
+      line-height: .98;
+      letter-spacing: -.03em;
+      text-wrap: balance;
+    }
+
+    .dek {
+      margin-bottom: .45rem;
+      color: var(--muted);
+      font-size: clamp(1.05rem, 2.3vw, 1.45rem);
+      font-style: italic;
+      line-height: 1.3;
+    }
+
+    .byline {
+      margin-bottom: .95rem;
+      padding-bottom: .65rem;
+      border-bottom: 1px solid var(--rule);
+      font: 700 .7rem/1.4 var(--sans);
+      letter-spacing: .07em;
+      text-transform: uppercase;
+    }
+
+    .story p {
+      margin: 0 0 .75rem;
+      text-align: justify;
+      hyphens: auto;
+    }
+
+    .story p.dropcap::first-letter {
+      float: left;
+      margin: .08em .11em 0 0;
+      color: var(--accent);
+      font-size: 4.3em;
+      font-weight: 900;
+      line-height: .72;
+    }
+
+    .data-box {
+      break-inside: avoid;
+      margin: .25rem 0 1rem;
+      padding: .8rem .9rem;
+      border: 1px solid var(--rule);
+      border-top: 5px solid var(--rule);
+      background: var(--wash);
+      font-family: var(--sans);
+    }
+
+    .data-box h3 {
+      margin: 0 0 .45rem;
+      font-size: .78rem;
+      line-height: 1.2;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+
+    .data-box dl {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: .3rem .7rem;
+      margin: 0;
+      font-size: .79rem;
+      line-height: 1.25;
+    }
+
+    .data-box dt { font-weight: 700; }
+    .data-box dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; }
+
+    .data-box small {
+      display: block;
+      margin-top: .55rem;
+      font-size: .62rem;
+      line-height: 1.35;
+      color: var(--muted);
+    }
+
+    .watch {
+      margin: .2rem 0 .75rem;
+      padding: .68rem .8rem;
+      border-left: 5px solid var(--accent);
+      background: color-mix(in srgb, var(--wash) 72%, transparent);
+      font-size: .93rem;
+      line-height: 1.35;
+      break-inside: avoid;
+    }
+
+    .source {
+      margin: .2rem 0 0;
+      padding-top: .6rem;
+      border-top: 1px solid var(--rule);
+      color: var(--muted);
+      font: 600 .66rem/1.45 var(--sans);
+      letter-spacing: .035em;
+    }
+
+    .inside {
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap: 1rem;
+      margin-bottom: 1.2rem;
+      padding: .9rem 0;
+      border-top: 1px solid var(--rule);
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .inside p { margin: 0; }
+    .inside .lead { font-size: 1.12rem; }
+    .inside .note { color: var(--muted); font-style: italic; }
+
+    footer {
+      margin-top: 2rem;
+      padding-top: .8rem;
+      border-top: 5px double var(--rule);
+      font-family: var(--sans);
+      font-size: .69rem;
+      line-height: 1.45;
+      color: var(--muted);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      html:not([data-theme]) {
+        --paper: #171717;
+        --ink: #f0eadf;
+        --muted: #bdb5a8;
+        --rule: #d7cfc2;
+        --wash: #292723;
+        --wash-strong: #3a352e;
+        --accent: #e48d7f;
+      }
+    }
+
+    @media (max-width: 700px) {
+      .edition {
+        padding-left: max(.75rem, env(safe-area-inset-left));
+        padding-right: max(.75rem, env(safe-area-inset-right));
+      }
+
+      .controls { justify-content: stretch; }
+      .controls button { flex: 1 1 45%; }
+      .story { column-count: 1; }
+      .dateline { display: block; }
+      .dateline span { display: block; margin-top: .3rem; }
+      .section-banner { align-items: flex-start; flex-direction: column; gap: .35rem; }
+      .section-banner span { text-align: left; }
+      .inside { grid-template-columns: 1fr; }
+      .story p { text-align: left; }
+    }
+
+    @page {
+      size: A4;
+      margin: 11mm;
+    }
+
+    @media print {
+      .section + .section {
+        break-before: page;
+        page-break-before: always;
+      }
+      :root,
+      html,
+      html[data-theme],
+      html:not([data-theme]) {
+        --paper: #fff;
+        --ink: #000;
+        --muted: #222;
+        --rule: #000;
+        --wash: #eee;
+        --wash-strong: #ddd;
+        --accent: #000;
+        color-scheme: light;
+      }
+
+      html, body {
+        background: #fff !important;
+        color: #000 !important;
+      }
+
+      body {
+        font-size: 9.65pt;
+        line-height: 1.34;
+      }
+
+      .edition {
+        width: 100%;
+        max-width: none;
+        padding: 0;
+      }
+
+      .controls,
+      .inside {
+        display: none !important;
+      }
+
+      .masthead {
+        border-top-width: 3px;
+        border-bottom: 5px double #000;
+        padding-top: 0;
+      }
+
+      h1 {
+        font-size: 54pt;
+        line-height: .85;
+      }
+
+      .strap {
+        font-size: 10pt;
+      }
+
+      .dateline {
+        margin: 3mm 0 4mm;
+        font-size: 6.2pt;
+      }
+
+      .section { margin-bottom: 5mm; }
+
+      .section-banner {
+        margin-bottom: 3mm;
+        padding: 1.4mm 2mm;
+        break-after: avoid;
+      }
+
+      .section-banner h2 {
+        font-size: 17pt;
+      }
+
+      .section-banner span {
+        font-size: 5.8pt;
+      }
+
+      .story {
+        column-count: 2;
+        column-gap: 7mm;
+        column-rule: .4pt solid #000;
+      }
+
+      .headline {
+        font-size: 25pt;
+        line-height: 1;
+        break-after: avoid;
+      }
+
+      .dek {
+        font-size: 10pt;
+        break-after: avoid;
+      }
+
+      .byline {
+        font-size: 6pt;
+        margin-bottom: 2.5mm;
+      }
+
+      .story p {
+        font-size: 9.65pt;
+        text-align: justify;
+      }
+
+      .story p.dropcap::first-letter {
+        font-size: 4em;
+      }
+
+      .data-box {
+        border: .8pt solid #000;
+        border-top-width: 3pt;
+        background: #eee !important;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      .data-box dl { font-size: 7.3pt; }
+      .data-box h3 { font-size: 7.2pt; }
+      .data-box small { font-size: 5.8pt; color: #222; }
+
+      .watch {
+        border-left: 2.5pt solid #000;
+        background: #f1f1f1 !important;
+        font-size: 8.6pt;
+        break-inside: avoid;
+      }
+
+      .source {
+        font-size: 6pt;
+        color: #222;
+      }
+
+      footer {
+        font-size: 6.2pt;
+        color: #222;
+      }
+    }
+
+    .subhead {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 1rem;
+      margin: 1.15rem 0 .9rem;
+      padding-top: .9rem;
+      border-top: 5px double var(--rule);
+      break-before: avoid;
+    }
+    .subhead h2 {
+      margin: 0;
+      font-size: clamp(1.75rem, 4vw, 3rem);
+      line-height: 1;
+      text-transform: uppercase;
+    }
+    .subhead span {
+      font: 700 .65rem/1.25 var(--sans);
+      letter-spacing: .11em;
+      text-align: right;
+      text-transform: uppercase;
+    }
+    @media (max-width: 700px) {
+      .subhead { align-items: flex-start; flex-direction: column; }
+      .subhead span { text-align: left; }
+    }
+  </style>
+</head>
+<body>
+  <main class="edition">
+    <nav class="controls" aria-label="Edition controls">
+      <button type="button" id="theme-toggle">Dark theme</button>
+      <button type="button" onclick="window.print()">Print this edition</button>
+    </nav>
+    <header class="masthead">
+      <p class="kicker">Independent daily digest · Verified close to publication</p>
+      <h1>The Daily Ledger</h1>
+      <p class="strap">The world, the markets and the streets beyond the closing bell</p>
+    </header>
+    <div class="dateline">
+      <span>Sunday, 29 November 2026</span>
+      <span>Edition compiled in London</span>
+      <span>All story times are stated at source</span>
+    </div>
+    <div class="inside">
+      <p class="lead"><strong>Today at a glance:</strong> AI data-centre construction creates a severe shortage of skilled US workers, while the hoped-for oil surplus depends on an uncertain recovery in the Gulf. Saudi Arabia recasts its megaprojects, a Trump-linked crypto token plunges, and engineering work closes much of London’s rail network.</p>
+      <p class="note">This edition uses bylined reports with visible dates and articles that were opened and read in full. Market figures are labelled by session; official claims and unresolved damage reports are identified as such.</p>
+    </div>
+
+    <section class="section" aria-labelledby="markets">
+      <header class="section-banner">
+        <h2 id="markets">Markets &amp; Technology</h2>
+        <span>AI infrastructure · Labour</span>
+      </header>
+
+      <article class="story" data-story="markets">
+        <h2 class="headline">Data-centre boom collides with a construction-worker shortage</h2>
+        <p class="dek">In Abilene, Texas, AI campuses offer unusually high pay but drain builders and electricians from local housing projects.</p>
+        <p class="byline">Markets desk · CNBC report published 28 November 2026 at 14:00 GMT</p>
+        <p class="dropcap">The rapid build-out of artificial-intelligence data centres is running into a shortage of electricians, plumbers and other skilled construction workers. Associated Builders and Contractors estimates the US construction industry needs 349,000 net new workers in 2026 just to meet demand. Technology companies are competing for a limited pool while trying to bring enormous campuses online quickly.</p>
+        <p>Abilene, Texas, shows the impact at street level. Thousands of workers have moved into the area to build facilities including the $500 billion Stargate project for OpenAI, Oracle and SoftBank. RV parks and temporary housing have expanded, and local employers say experienced tradespeople are leaving for data-centre work that can pay several times more.</p>
+        <p>Homebuilder Gene Lantrip described the boom as a two-edged sword. More residents and construction activity have strengthened the local economy, but homes now cost more and take longer to build because workers are harder to find. Master electrician Scotty Wristen said one local commercial company lost 42 electricians in a single day. He estimated that data-centre contractors could pay triple what he could offer.</p>
+        <p>Technology companies are funding training in response. Meta is supporting a $115 million American Workforce Academy with Associated Builders and Contractors, offering paid, hands-on instruction intended to create a pipeline of skilled workers. Thousands of people have expressed interest. It remains unclear what happens to towns and workers after the current construction cycle ends and fewer campuses are being built.</p>
+        <p>Political resistance is growing. Voters backed data-centre restrictions in several midterm ballots, and Texas governor-elect Gina Hinojosa has called for a statewide moratorium while stronger rules are created. Developer Anita Verma-Lallian expects restrictions to accelerate existing projects because companies will try to complete them before approvals tighten. For now, the race for land, power and labour is determining how quickly the AI boom can be physically built.</p>
+        <aside class="data-box" aria-label="AI construction labour">
+          <h3>AI construction labour</h3>
+          <dl><dt>US construction workers needed in 2026</dt><dd>349,000</dd><dt>Stargate project</dt><dd>$500bn</dd><dt>Meta workforce academy</dt><dd>$115m</dd><dt>Electricians lost by one local company</dt><dd>42 in a day</dd><dt>Data-centre pay comparison</dt><dd>up to triple local rate</dd></dl>
+          <small>CNBC report published 28 November 2026. The 2026 labour estimate comes from Associated Builders and Contractors.</small>
+        </aside>
+        <p class="watch"><strong>What to watch —</strong> Watch wage inflation, training completion rates and local planning decisions; a shortage of skilled labour can slow data-centre construction and raise costs across housing and infrastructure.</p>
+        <p class="source">Source: CNBC, “AI data center boom strains construction labor across the U.S.,” by Jonathan Vanian, published 28 November 2026 and read in full.</p>
+      </article>
+    </section>
+    <section class="section" aria-labelledby="rates">
+      <header class="section-banner">
+        <h2 id="rates">Interest Rates &amp; Economy</h2>
+        <span>Oil markets · Iran war</span>
+      </header>
+
+      <article class="story" data-story="rates">
+        <h2 class="headline">The market’s promised oil surplus could vanish if attacks resume</h2>
+        <p class="dek">Crude has fallen sharply on hopes of recovering Gulf exports, but shipping attacks and depleted inventories leave prices vulnerable.</p>
+        <p class="byline">Economy desk · CNBC report published 28 November 2026 at 13:50 GMT</p>
+        <p class="dropcap">Crude prices fell sharply in November as investors began to expect recovering Middle East exports to create the first global oil surplus since the Iran war began. Brent ended Friday at $95.44 a barrel after falling about 20% from a wartime peak near $118 in late October. US crude settled at $83.08 after a decline of about 21% from more than $104.</p>
+        <p>Retail fuel prices followed. American gasoline fell well below $4 a gallon and diesel slipped below $6. The International Energy Agency forecast a surplus beginning in the fourth quarter, while Goldman Sachs projected two million barrels per day of oversupply in 2027 and Kpler saw three million. Those estimates assume Gulf producers and shipping routes continue recovering from the war.</p>
+        <p>The recovery is incomplete. Middle East crude exports averaged 12.8 million barrels a day in the week ended Wednesday, about 24% below the pre-war level of 17 million, according to Kpler. Fuel shipments were 3.2 million a day, down about 49% from 6.3 million. At least 20 attacks on commercial ships were reported this month after 35 in October.</p>
+        <p>UBS strategist Giovanni Staunovo warned that the market had become too comfortable with the supply outlook. Bob McNally of Rapidan Energy said prices could trade around $70 to $80 during calm periods and spike above $100 when the conflict escalates. David Goldwyn, a former US energy envoy, dismissed the certainty of a surplus by pointing to continued attacks and the risk of a renewed military campaign.</p>
+        <p>The price effect would extend far beyond oil traders. Fuel determines freight costs, food prices, electricity and central-bank inflation forecasts. Global inventories are already low, leaving little cushion if Iran, its allies or other combatants hit a major terminal or pipeline. Payment of the surplus, in other words, depends on a security improvement that has not yet been achieved.</p>
+        <aside class="data-box" aria-label="Oil prices · Friday close">
+          <h3>Oil prices · Friday close</h3>
+          <dl><dt>Brent close</dt><dd>$95.44/bbl</dd><dt>WTI close</dt><dd>$83.08/bbl</dd><dt>November Brent decline</dt><dd>about 20%</dd><dt>Goldman 2027 surplus forecast</dt><dd>2m bpd</dd><dt>Kpler 2027 surplus forecast</dt><dd>3m bpd</dd><dt>Gulf crude exports vs pre-war</dt><dd>about −24%</dd></dl>
+          <small>CNBC report published 28 November 2026. Friday closing prices and third-party forecasts are identified separately.</small>
+        </aside>
+        <p class="watch"><strong>What to watch —</strong> Watch weekly Gulf export volumes, attacks on tankers and the IEA’s next outlook; any renewed strikes could reverse the price decline much faster than it arrived.</p>
+        <p class="source">Source: CNBC, “The Iran war could shatter rising expectations of surplus oil supply in coming months,” by Spencer Kimball, published 28 November 2026 and read in full.</p>
+      </article>
+    </section>
+    <section class="section" aria-labelledby="world">
+      <header class="section-banner">
+        <h2 id="world">World</h2>
+        <span>Saudi Arabia · Vision 2030</span>
+      </header>
+
+      <article class="story" data-story="world">
+        <h2 class="headline">Riyadh recasts its megaprojects as war squeezes the economy</h2>
+        <p class="dek">Saudi Arabia says every riyal must now deliver returns, as Houthi attacks raise the cost of its push beyond oil.</p>
+        <p class="byline">World desk · CNBC report published 28 November 2026 at 06:00 GMT</p>
+        <p class="dropcap">Saudi Arabia’s economic strategy has shifted from spending at any cost to demanding that every riyal deliver a clear return. Economy Minister Faisal Alibrahim said the government was moving toward a policy-first approach and trying to make its regulatory environment easier for international investors. The change follows cuts, delays and reappraisals of flagship Vision 2030 projects.</p>
+        <p>The kingdom has scaled back parts of NEOM and The Line, withdrawn funding from LIV Golf and halted work on a planned Riyadh skyscraper. It postponed the 2029 Asian Winter Games, which had been scheduled for Trojena. A new 15% minimum effective tax rate on multinational profits is intended to create a clearer fiscal environment and attract private capital as the government becomes more selective.</p>
+        <p>Security has intensified the pressure. Houthi attacks have struck the Public Investment Fund tower, Riyadh airport and the largest Saudi refinery. The violence forced Saudi Arabia to cancel its major international investor conference, often called Davos in the Desert. The economy minister said the human and economic costs had been real, while presenting diversification as the answer to the vulnerability.</p>
+        <p>Government figures showed real GDP contracting 3.8% in the third quarter, with oil activity down 20.4% from a year earlier and non-oil activity rising 1.9%. Net foreign direct investment fell nearly one fifth in the second quarter. The finance ministry expects a 2.1% contraction this year followed by a 10.9% rebound in 2027, while Oxford Economics forecasts a deeper decline amid continued attacks.</p>
+        <p>The question is whether investors will treat Vision 2030 as a longer but credible plan or as a promise whose costs and timetables are being continually rewritten. Saudi officials say infrastructure has restored energy production close to pre-crisis levels and that cargo flows have been reorganised through the west. The attacks still challenge the central premise: that the kingdom can insulate its tourism, finance and technology ambitions from regional instability.</p>
+        <aside class="data-box" aria-label="Saudi Arabia’s economy">
+          <h3>Saudi Arabia’s economy</h3>
+          <dl><dt>Real GDP, third quarter</dt><dd>−3.8%</dd><dt>Oil activity, annual change</dt><dd>−20.4%</dd><dt>Non-oil activity</dt><dd>+1.9%</dd><dt>Net FDI, second quarter</dt><dd>−19.5%</dd><dt>2026 government forecast</dt><dd>−2.1%</dd><dt>2027 government rebound forecast</dt><dd>+10.9%</dd></dl>
+          <small>CNBC report published 28 November 2026. Government forecasts and Oxford Economics estimates are distinguished.</small>
+        </aside>
+        <p class="watch"><strong>What to watch —</strong> Watch foreign-investment inflows and whether the new tax framework coincides with further cuts to flagship projects; the credibility of the revised spending plan hinges on both.</p>
+        <p class="source">Source: CNBC, “Saudi Arabia shifts Vision 2030 spending amid economic and security pressure,” by Jenni Reid, published 28 November 2026 and read in full.</p>
+      </article>
+    </section>
+    <section class="section" aria-labelledby="us">
+      <header class="section-banner">
+        <h2 id="us">United States</h2>
+        <span>Crypto · Business and politics</span>
+      </header>
+
+      <article class="story" data-story="us">
+        <h2 class="headline">Trump-linked WLFI token loses more than half its value</h2>
+        <p class="dek">World Liberty Financial blames Binance for closing futures positions, while the exchange says it is reviewing the activity.</p>
+        <p class="byline">US desk · CNBC report published 28 November 2026 at 21:25 GMT</p>
+        <p class="dropcap">The WLFI token associated with World Liberty Financial, a crypto company backed by President Donald Trump and his family, fell more than 50% in a day. It traded near $0.016 on Saturday, down from about $0.037 a day earlier, and was far below the more than $0.30 it reached in September 2025. Cryptocurrencies trade continuously, so the move reflected weekend market activity rather than a stock-exchange session.</p>
+        <p>World Liberty blamed Binance, saying the exchange automatically settled and closed perpetual futures contracts linked to the token. Binance confirmed it was reviewing the positions and execution data but did not initially accept blame. The exchange says it can close positions when volatility is extreme and volume is thin. That explanation points to a market-structure problem: forced liquidations can accelerate a decline when buyers are scarce and leverage is concentrated.</p>
+        <p>The crash highlights the entanglement of the president’s business interests and financial policy. World Liberty was launched in 2024 and operates the WLFI token and USD1 stablecoin. An entity affiliated with Trump and his family owns about 38% of the company. Trump reported more than $1.4 billion of crypto income in his 2025 financial disclosure, including almost $800 million connected to World Liberty.</p>
+        <p>Legal disputes are running in parallel. A lawsuit filed a month ago accused Trump and World Liberty of improperly profiting from more than $2 billion of currency-related deals and accepting foreign money in violation of constitutional restrictions. The company called the claims meritless and said it complies with US law, while the White House denied any conflict. Chinese billionaire Justin Sun, a former adviser, has also sued over restrictions on selling his tokens.</p>
+        <p>World Liberty and the White House did not immediately respond to requests for comment. Binance’s founder, Changpeng Zhao, was pardoned by Trump in October 2025 after pleading guilty in 2023 to enabling money laundering. The combination of a presidential family stake, a pardoned exchange founder and a violent token move makes the episode more than a niche crypto story: it raises questions about market manipulation, disclosure and the separation of public office from private financial exposure.</p>
+        <aside class="data-box" aria-label="WLFI token move">
+          <h3>WLFI token move</h3>
+          <dl><dt>WLFI price</dt><dd>about $0.016</dd><dt>Previous day</dt><dd>about $0.037</dd><dt>One-day decline</dt><dd>more than 50%</dd><dt>September 2025 price</dt><dd>above $0.30</dd><dt>Trump-family affiliated stake</dt><dd>about 38%</dd><dt>2025 disclosed crypto income</dt><dd>more than $1.4bn</dd></dl>
+          <small>CNBC report published 28 November 2026. Prices are from CoinMarketCap; the dispute over the liquidation is unresolved.</small>
+        </aside>
+        <p class="watch"><strong>What to watch —</strong> Watch Binance’s execution review and whether regulators examine the liquidations; disclosure of who was selling and whether positions were concentrated will determine the market-integrity questions.</p>
+        <p class="source">Source: CNBC, “Trump-backed World Liberty Financial blames Binance after crypto token falls more than 50%,” by Liz Napolitano, published 28 November 2026 and read in full.</p>
+      </article>
+    </section>
+    <section class="section" aria-labelledby="uk">
+      <header class="section-banner">
+        <h2 id="uk">United Kingdom</h2>
+        <span>London · Weekend travel</span>
+      </header>
+
+      <article class="story" data-story="uk">
+        <h2 class="headline">Paddington and the Elizabeth line shut for the weekend</h2>
+        <p class="dek">Planned engineering work closes major Underground routes and cuts Heathrow rail links, with replacement services likely to be crowded.</p>
+        <p class="byline">UK desk · Metro report published 28 November 2026 at 06:00 GMT</p>
+        <p class="dropcap">London’s weekend travel will be severely constrained by planned engineering work rather than industrial action. The Elizabeth line will be largely closed, with no service between Heathrow Terminals 4 and 5 and Shenfield or Abbey Wood and between Maidenhead and Abbey Wood. London Paddington station will be shut, and no Heathrow Express trains will run.</p>
+        <p>The Hammersmith & City line is closed in its entirety. The Circle line has no service between Hammersmith or High Street Kensington and Tower Hill via King’s Cross St Pancras. The District line is shut between Edgware Road and High Street Kensington, and the Metropolitan line has no trains between Baker Street and Aldgate. The Waterloo & City line is closed, as it normally is at weekends.</p>
+        <p>Several Overground services are also affected. The Liberty line has no service between Romford and Upminster, with buses 165, 248 and 370 suggested as alternatives. The Windrush line is closed between Highbury & Islington and Battersea Park, Clapham Junction, New Cross and New Cross Gate, and part of its southern route is running a reduced service. Even routes that remain open may be crowded and subject to late changes.</p>
+        <p>Passengers travelling through central London are advised to use the Central line where possible. For Heathrow, the Piccadilly line remains available, along with replacement buses, although the usual Elizabeth line and Heathrow Express connections are unavailable. GWR will not run between Maidenhead or Greenford and Paddington, and services to and from Euston are limited. Travellers should plan each leg rather than assume a single alternative route will work.</p>
+        <aside class="data-box" aria-label="London rail closures">
+          <h3>London rail closures</h3>
+          <dl><dt>Dates</dt><dd>28–29 November 2026</dd><dt>Elizabeth line</dt><dd>major sections closed</dd><dt>Paddington station</dt><dd>closed</dd><dt>Heathrow Express</dt><dd>not running</dd><dt>Hammersmith & City</dt><dd>entire line closed</dd><dt>Also disrupted</dt><dd>Circle, District, Metropolitan</dd></dl>
+          <small>Metro report published 28 November 2026. Passengers should verify live TfL information before travelling.</small>
+        </aside>
+        <p class="watch"><strong>What to watch —</strong> Watch Sunday reopening updates, especially at Paddington and on the Elizabeth line, because a delayed engineering handback could affect Monday morning commutes and airport connections.</p>
+        <p class="source">Source: Metro, “Full list of London Underground closures this weekend with major lines affected,” published 28 November 2026 and read in full.</p>
+      </article>
+    </section>
+    <footer>
+      <strong>Editorial note.</strong> Stories were selected only when the complete article could be read and its publication time checked. Figures retain their source dates and attribution. Markets are labelled by session, oil forecasts are separated from closing prices, and responsibility for the crypto-token liquidations remains disputed. No unverified political round-up was added merely to fill the UK section.
+    </footer>
+  </main>
+  <script>
+    (() => {
+      const root = document.documentElement;
+      const button = document.getElementById("theme-toggle");
+      const media = window.matchMedia("(prefers-color-scheme: dark)");
+      const current = () => root.dataset.theme || (media.matches ? "dark" : "light");
+      const label = () => { button.textContent = current() === "dark" ? "Light theme" : "Dark theme"; };
+      button.addEventListener("click", () => {
+        root.dataset.theme = current() === "dark" ? "light" : "dark";
+        label();
+      });
+      media.addEventListener("change", label);
+      label();
+    })();
+  </script>
+</body>
+</html>
