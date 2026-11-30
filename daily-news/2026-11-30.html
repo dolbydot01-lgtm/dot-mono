@@ -1,0 +1,661 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <title>The Daily Ledger — 30 November 2026</title>
+  <style>
+    :root {
+      --paper: #f4efe5;
+      --ink: #171512;
+      --muted: #625d54;
+      --rule: #28241f;
+      --wash: #e6ddca;
+      --wash-strong: #d9cbb2;
+      --accent: #7b2019;
+      --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, "Times New Roman", serif;
+      --sans: "Avenir Next", Avenir, "Helvetica Neue", Helvetica, Arial, sans-serif;
+    }
+
+    html[data-theme="dark"] {
+      --paper: #171717;
+      --ink: #f0eadf;
+      --muted: #bdb5a8;
+      --rule: #d7cfc2;
+      --wash: #292723;
+      --wash-strong: #3a352e;
+      --accent: #e48d7f;
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      background: var(--paper);
+      color: var(--ink);
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background:
+        linear-gradient(90deg, color-mix(in srgb, var(--paper) 96%, black 4%) 0, var(--paper) 9%, var(--paper) 91%, color-mix(in srgb, var(--paper) 96%, black 4%) 100%);
+      color: var(--ink);
+      font-family: var(--serif);
+      line-height: 1.52;
+      text-rendering: optimizeLegibility;
+    }
+
+    .edition {
+      width: min(1180px, 100%);
+      margin: 0 auto;
+      padding:
+        max(1rem, env(safe-area-inset-top))
+        max(1rem, env(safe-area-inset-right))
+        max(2rem, env(safe-area-inset-bottom))
+        max(1rem, env(safe-area-inset-left));
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: .55rem;
+      margin-bottom: .75rem;
+      font-family: var(--sans);
+    }
+
+    button {
+      appearance: none;
+      border: 1px solid var(--rule);
+      background: transparent;
+      color: var(--ink);
+      min-height: 42px;
+      padding: .55rem .9rem;
+      font: 700 .78rem/1 var(--sans);
+      letter-spacing: .05em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    button:hover,
+    button:focus-visible {
+      background: var(--ink);
+      color: var(--paper);
+    }
+
+    .masthead {
+      text-align: center;
+      border-top: 5px solid var(--rule);
+      border-bottom: 6px double var(--rule);
+      padding: .5rem 0 .9rem;
+    }
+
+    .kicker {
+      margin: 0 0 .25rem;
+      font: 700 clamp(.66rem, 1.2vw, .82rem)/1.2 var(--sans);
+      letter-spacing: .18em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(3.4rem, 10.7vw, 8.4rem);
+      font-weight: 900;
+      line-height: .8;
+      letter-spacing: -.055em;
+      text-transform: uppercase;
+    }
+
+    .strap {
+      max-width: 780px;
+      margin: .7rem auto 0;
+      font-size: clamp(1rem, 2vw, 1.25rem);
+      font-style: italic;
+    }
+
+    .dateline {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: .5rem 1.25rem;
+      margin: .85rem 0 1.25rem;
+      padding: .48rem 0;
+      border-bottom: 1px solid var(--rule);
+      font: 700 .72rem/1.3 var(--sans);
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    .section {
+      margin: 0 0 1.75rem;
+    }
+
+    .section-banner {
+      margin: 0 0 .9rem;
+      padding: .55rem .8rem;
+      background: var(--ink);
+      color: var(--paper);
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 1rem;
+      break-after: avoid;
+    }
+
+    .section-banner h2 {
+      margin: 0;
+      font: 900 clamp(1.45rem, 4vw, 2.55rem)/1 var(--serif);
+      letter-spacing: .045em;
+      text-transform: uppercase;
+    }
+
+    .section-banner span {
+      font: 700 .65rem/1.25 var(--sans);
+      letter-spacing: .11em;
+      text-align: right;
+      text-transform: uppercase;
+    }
+
+    .story {
+      column-count: 2;
+      column-gap: 2rem;
+      column-rule: 1px solid color-mix(in srgb, var(--rule) 65%, transparent);
+      orphans: 3;
+      widows: 3;
+    }
+
+    .story > * {
+      margin-top: 0;
+    }
+
+    .headline,
+    .dek,
+    .byline,
+    .source,
+    .watch {
+      column-span: all;
+    }
+
+    .headline {
+      margin-bottom: .35rem;
+      font-size: clamp(2rem, 5vw, 4.15rem);
+      font-weight: 900;
+      line-height: .98;
+      letter-spacing: -.03em;
+      text-wrap: balance;
+    }
+
+    .dek {
+      margin-bottom: .45rem;
+      color: var(--muted);
+      font-size: clamp(1.05rem, 2.3vw, 1.45rem);
+      font-style: italic;
+      line-height: 1.3;
+    }
+
+    .byline {
+      margin-bottom: .95rem;
+      padding-bottom: .65rem;
+      border-bottom: 1px solid var(--rule);
+      font: 700 .7rem/1.4 var(--sans);
+      letter-spacing: .07em;
+      text-transform: uppercase;
+    }
+
+    .story p {
+      margin: 0 0 .75rem;
+      text-align: justify;
+      hyphens: auto;
+    }
+
+    .story p.dropcap::first-letter {
+      float: left;
+      margin: .08em .11em 0 0;
+      color: var(--accent);
+      font-size: 4.3em;
+      font-weight: 900;
+      line-height: .72;
+    }
+
+    .data-box {
+      break-inside: avoid;
+      margin: .25rem 0 1rem;
+      padding: .8rem .9rem;
+      border: 1px solid var(--rule);
+      border-top: 5px solid var(--rule);
+      background: var(--wash);
+      font-family: var(--sans);
+    }
+
+    .data-box h3 {
+      margin: 0 0 .45rem;
+      font-size: .78rem;
+      line-height: 1.2;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+
+    .data-box dl {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: .3rem .7rem;
+      margin: 0;
+      font-size: .79rem;
+      line-height: 1.25;
+    }
+
+    .data-box dt { font-weight: 700; }
+    .data-box dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; }
+
+    .data-box small {
+      display: block;
+      margin-top: .55rem;
+      font-size: .62rem;
+      line-height: 1.35;
+      color: var(--muted);
+    }
+
+    .watch {
+      margin: .2rem 0 .75rem;
+      padding: .68rem .8rem;
+      border-left: 5px solid var(--accent);
+      background: color-mix(in srgb, var(--wash) 72%, transparent);
+      font-size: .93rem;
+      line-height: 1.35;
+      break-inside: avoid;
+    }
+
+    .source {
+      margin: .2rem 0 0;
+      padding-top: .6rem;
+      border-top: 1px solid var(--rule);
+      color: var(--muted);
+      font: 600 .66rem/1.45 var(--sans);
+      letter-spacing: .035em;
+    }
+
+    .inside {
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap: 1rem;
+      margin-bottom: 1.2rem;
+      padding: .9rem 0;
+      border-top: 1px solid var(--rule);
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .inside p { margin: 0; }
+    .inside .lead { font-size: 1.12rem; }
+    .inside .note { color: var(--muted); font-style: italic; }
+
+    footer {
+      margin-top: 2rem;
+      padding-top: .8rem;
+      border-top: 5px double var(--rule);
+      font-family: var(--sans);
+      font-size: .69rem;
+      line-height: 1.45;
+      color: var(--muted);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      html:not([data-theme]) {
+        --paper: #171717;
+        --ink: #f0eadf;
+        --muted: #bdb5a8;
+        --rule: #d7cfc2;
+        --wash: #292723;
+        --wash-strong: #3a352e;
+        --accent: #e48d7f;
+      }
+    }
+
+    @media (max-width: 700px) {
+      .edition {
+        padding-left: max(.75rem, env(safe-area-inset-left));
+        padding-right: max(.75rem, env(safe-area-inset-right));
+      }
+
+      .controls { justify-content: stretch; }
+      .controls button { flex: 1 1 45%; }
+      .story { column-count: 1; }
+      .dateline { display: block; }
+      .dateline span { display: block; margin-top: .3rem; }
+      .section-banner { align-items: flex-start; flex-direction: column; gap: .35rem; }
+      .section-banner span { text-align: left; }
+      .inside { grid-template-columns: 1fr; }
+      .story p { text-align: left; }
+    }
+
+    @page {
+      size: A4;
+      margin: 11mm;
+    }
+
+    @media print {
+      .section + .section {
+        break-before: page;
+        page-break-before: always;
+      }
+      :root,
+      html,
+      html[data-theme],
+      html:not([data-theme]) {
+        --paper: #fff;
+        --ink: #000;
+        --muted: #222;
+        --rule: #000;
+        --wash: #eee;
+        --wash-strong: #ddd;
+        --accent: #000;
+        color-scheme: light;
+      }
+
+      html, body {
+        background: #fff !important;
+        color: #000 !important;
+      }
+
+      body {
+        font-size: 9.65pt;
+        line-height: 1.34;
+      }
+
+      .edition {
+        width: 100%;
+        max-width: none;
+        padding: 0;
+      }
+
+      .controls,
+      .inside {
+        display: none !important;
+      }
+
+      .masthead {
+        border-top-width: 3px;
+        border-bottom: 5px double #000;
+        padding-top: 0;
+      }
+
+      h1 {
+        font-size: 54pt;
+        line-height: .85;
+      }
+
+      .strap {
+        font-size: 10pt;
+      }
+
+      .dateline {
+        margin: 3mm 0 4mm;
+        font-size: 6.2pt;
+      }
+
+      .section { margin-bottom: 5mm; }
+
+      .section-banner {
+        margin-bottom: 3mm;
+        padding: 1.4mm 2mm;
+        break-after: avoid;
+      }
+
+      .section-banner h2 {
+        font-size: 17pt;
+      }
+
+      .section-banner span {
+        font-size: 5.8pt;
+      }
+
+      .story {
+        column-count: 2;
+        column-gap: 7mm;
+        column-rule: .4pt solid #000;
+      }
+
+      .headline {
+        font-size: 25pt;
+        line-height: 1;
+        break-after: avoid;
+      }
+
+      .dek {
+        font-size: 10pt;
+        break-after: avoid;
+      }
+
+      .byline {
+        font-size: 6pt;
+        margin-bottom: 2.5mm;
+      }
+
+      .story p {
+        font-size: 9.65pt;
+        text-align: justify;
+      }
+
+      .story p.dropcap::first-letter {
+        font-size: 4em;
+      }
+
+      .data-box {
+        border: .8pt solid #000;
+        border-top-width: 3pt;
+        background: #eee !important;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      .data-box dl { font-size: 7.3pt; }
+      .data-box h3 { font-size: 7.2pt; }
+      .data-box small { font-size: 5.8pt; color: #222; }
+
+      .watch {
+        border-left: 2.5pt solid #000;
+        background: #f1f1f1 !important;
+        font-size: 8.6pt;
+        break-inside: avoid;
+      }
+
+      .source {
+        font-size: 6pt;
+        color: #222;
+      }
+
+      footer {
+        font-size: 6.2pt;
+        color: #222;
+      }
+    }
+
+    .subhead {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 1rem;
+      margin: 1.15rem 0 .9rem;
+      padding-top: .9rem;
+      border-top: 5px double var(--rule);
+      break-before: avoid;
+    }
+    .subhead h2 {
+      margin: 0;
+      font-size: clamp(1.75rem, 4vw, 3rem);
+      line-height: 1;
+      text-transform: uppercase;
+    }
+    .subhead span {
+      font: 700 .65rem/1.25 var(--sans);
+      letter-spacing: .11em;
+      text-align: right;
+      text-transform: uppercase;
+    }
+    @media (max-width: 700px) {
+      .subhead { align-items: flex-start; flex-direction: column; }
+      .subhead span { text-align: left; }
+    }
+  </style>
+</head>
+<body>
+  <main class="edition">
+    <nav class="controls" aria-label="Edition controls">
+      <button type="button" id="theme-toggle">Dark theme</button>
+      <button type="button" onclick="window.print()">Print this edition</button>
+    </nav>
+    <header class="masthead">
+      <p class="kicker">Independent daily digest · Verified close to publication</p>
+      <h1>The Daily Ledger</h1>
+      <p class="strap">The world, the markets and the streets beyond the closing bell</p>
+    </header>
+    <div class="dateline">
+      <span>Monday, 30 November 2026</span>
+      <span>Edition compiled in London</span>
+      <span>All story times are stated at source</span>
+    </div>
+    <div class="inside">
+      <p class="lead"><strong>Today at a glance:</strong> New US chip curbs threaten to widen the frontier-AI gap, while K-beauty’s export boom tests whether a viral consumer trend can sustain investment. SpaceX disputes an Iran-Starlink report, Netflix pushes deeper into games and Roding Valley offers a quiet corner of the Underground.</p>
+      <p class="note">This edition uses bylined reports with visible dates and articles that were opened and read in full. Market figures are labelled by session; official claims and unresolved damage reports are identified as such.</p>
+    </div>
+
+    <section class="section" aria-labelledby="markets">
+      <header class="section-banner">
+        <h2 id="markets">Markets &amp; Technology</h2>
+        <span>AI policy · Chips</span>
+      </header>
+
+      <article class="story" data-story="markets">
+        <h2 class="headline">Washington’s chip curbs threaten to widen the US-China AI gap</h2>
+        <p class="dek">New restrictions target overseas Nvidia capacity just as Chinese developers were narrowing the frontier-model race.</p>
+        <p class="byline">Markets desk · CNBC report published 29 November 2026 at 23:03 GMT</p>
+        <p class="dropcap">A new US export-control rule is intended to stop Chinese companies from using Nvidia processors in overseas data centres, closing a workaround that let them access advanced computing even when the chips could not be shipped to China. The Commerce Department measure covers neocloud providers that rent accelerator capacity, especially in Southeast Asia, and Nvidia has reportedly told suppliers to halt server shipments to several affected countries.</p>
+        <p>The restriction could widen the gap between the leading American and Chinese frontier models. Nick Patience of Futurum Group said it matters more than earlier rounds because it targets the main route Chinese labs used to rent Nvidia capacity abroad. Reuters reported that Z.AI had fallen behind schedule on its next flagship model and that Moonshot expected development cycles to lengthen.</p>
+        <p>Training capable models depends on tightly connected clusters of advanced chips and high-bandwidth memory. Chinese firms have combined overseas capacity, older Nvidia products and Huawei’s Ascend chips, but Neil Shah of Counterpoint Research said the next generation of multimodal, video and agentic AI would be much harder to train on older hardware. The economics of the largest training runs do not work well without leading-edge processors.</p>
+        <p>The policy also targets model distillation, where a less advanced model learns from the answers produced by a stronger one. OpenAI and Anthropic have moved to restrict such attempts. If those measures succeed, Patience said, Chinese open-weight models could lose the larger models they learn from and experience slower quality gains during 2027.</p>
+        <p>China’s response is domestic capacity. Huawei is ramping up Ascend production, Z.AI has trained models on Huawei chips, and DeepSeek and Alibaba reportedly plan to place orders. Smaller start-ups may be the first to suffer, while Alibaba, Tencent and ByteDance have larger chip stockpiles and in-house designs. The result could be a narrower but still potent Chinese AI sector: competitive in text, coding and enterprise tools, but increasingly behind in the most compute-intensive frontier work.</p>
+        <aside class="data-box" aria-label="US-China AI restrictions">
+          <h3>US-China AI restrictions</h3>
+          <dl><dt>Restriction introduced</dt><dd>November 2026</dd><dt>Main target</dt><dd>Nvidia capacity at overseas data centres</dd><dt>Affected geography</dt><dd>especially Southeast Asia</dd><dt>Z.AI flagship model</dt><dd>Reuters reported delays</dd><dt>Chinese domestic alternative</dt><dd>Huawei Ascend</dd></dl>
+          <small>CNBC report published 29 November 2026. Specific development delays are attributed to Reuters sources.</small>
+        </aside>
+        <p class="watch"><strong>What to watch —</strong> Watch whether Huawei’s manufacturing volumes rise quickly enough to offset the loss of overseas Nvidia capacity, and whether Chinese labs keep releasing open-weight models at the same pace.</p>
+        <p class="source">Source: CNBC, “China-U.S. AI gap could widen as Washington cracks down on chip access,” by Arjun Kharpal, published 29 November 2026 and read in full.</p>
+      </article>
+    </section>
+    <section class="section" aria-labelledby="rates">
+      <header class="section-banner">
+        <h2 id="rates">Interest Rates &amp; Economy</h2>
+        <span>Consumer economy · K-beauty</span>
+      </header>
+
+      <article class="story" data-story="rates">
+        <h2 class="headline">K-beauty’s export boom tests the value of a viral trend</h2>
+        <p class="dek">US investors launch the first dedicated K-beauty fund as Korean cosmetics gain shelf space, but tariffs and fleeting attention pose risks.</p>
+        <p class="byline">Economy desk · CNBC report published 29 November 2026 at 06:00 GMT</p>
+        <p class="dropcap">Korean beauty products built around snail mucin, salmon DNA and LED devices have moved from social-media novelty to mainstream retail. South Korea overtook France in 2025 as the largest cosmetics exporter to the United States, according to the US International Trade Commission. US sales of K-beauty products reached $2.8 billion in the 52 weeks through 21 March, up 48% year on year.</p>
+        <p>Global K-beauty sales grew 53% year on year and were 131% higher than two years earlier. Brands such as Medicube, Laneige, COSRX and Dr Jart have become familiar to American shoppers, and Korean products topped Amazon skincare rankings in several countries before Black Friday. That combination of trade flows and physical retail is more durable than a search trend alone.</p>
+        <p>Investors are responding with a dedicated fund. Guinness Atkinson launched the KBTY ETF in November, tracking 25 companies across the Korean beauty ecosystem. It includes brand owner APR, manufacturers Cosmax and Kolmar Korea, and Amorepacific. The fund’s advantage is that it captures contract manufacturers and suppliers that support many brands, rather than betting on one viral product.</p>
+        <p>The economics of that shared industrial system matter. Korean brands can rent laboratory and factory capacity, choose from libraries of stable formulas, outsource regulatory work and order as few as one thousand units for a test. This lowers the cost of experimentation and helps new products reach shelves quickly. Cosmax has gained 93% this year, Kolmar 108%, APR 30%, and Amorepacific 19%.</p>
+        <p>The risk is that popularity outruns commercial durability. Analysts point to Pop Mart, whose revenue surged before falling sharply as a collectible trend cooled. US tariffs on Korean goods could rise to 15%, forcing brands to absorb higher costs or raise prices and weaken the affordability that helped K-beauty spread. The new ETF may attract money while attention is high, but its long-term success depends on repeat purchases, distribution and margins.</p>
+        <aside class="data-box" aria-label="K-beauty market">
+          <h3>K-beauty market</h3>
+          <dl><dt>US K-beauty spending, 52 weeks to March</dt><dd>$2.8bn</dd><dt>US spending growth</dt><dd>+48%</dd><dt>Global sales growth</dt><dd>+53%</dd><dt>ETF holdings</dt><dd>25 companies</dd><dt>Potential US tariff on Korean goods</dt><dd>up to 15%</dd></dl>
+          <small>CNBC report published 29 November 2026, citing USITC, NielsenIQ and company data.</small>
+        </aside>
+        <p class="watch"><strong>What to watch —</strong> Watch repeat sales after the Black Friday spike and whether brands absorb tariffs or raise prices; either outcome will test whether K-beauty is a durable export industry or a social-media cycle.</p>
+        <p class="source">Source: CNBC, “K-beauty’s global boom draws investors — but can the growth last?,” by Sawdah Bhaimiya, published 29 November 2026 and read in full.</p>
+      </article>
+    </section>
+    <section class="section" aria-labelledby="world">
+      <header class="section-banner">
+        <h2 id="world">World</h2>
+        <span>Satellite networks · Military use</span>
+      </header>
+
+      <article class="story" data-story="world">
+        <h2 class="headline">SpaceX denies Iran used Starlink against US forces</h2>
+        <p class="dek">The company demands a Washington Post retraction while the Pentagon disputes parts of the report without fully denying the alleged use.</p>
+        <p class="byline">World desk · CNBC report published 29 November 2026 at 18:43 GMT</p>
+        <p class="dropcap">SpaceX strongly denied a Washington Post report that Iranian forces used Starlink to help attack US troops, saying it had no evidence of such use internally or at the Pentagon. The company called the account false and demanded a retraction and apology. President Donald Trump was less categorical, telling reporters that it was possible Iran accessed the network while insisting the United States had broad intelligence access.</p>
+        <p>The Post said four people familiar with the operations had described Iranian military use of Starlink and that Elon Musk learned of unauthorized use in March. It also reported that a classified US Central Command assessment provided to Defense Secretary Pete Hegseth this summer described the activity. The Pentagon said it had no record of such a report to the secretary’s office, but did not directly deny that Iranian forces used Starlink.</p>
+        <p>Starlink is not licensed in Iran, but the service has helped dissidents bypass state internet blackouts. The Wall Street Journal reported in February that the Trump administration helped smuggle roughly 6,000 terminals into the country after a deadly crackdown on protesters. Those opposition uses complicate the security picture: the same network can preserve independent communications while becoming harder to control once terminals circulate.</p>
+        <p>Congress is preparing to examine SpaceX’s role. Representative Jim Himes, the incoming chair of the House Intelligence Committee, said Iran’s alleged use was among the matters SpaceX must answer for. He has threatened to withdraw support from SpaceX military programs unless the company explains restrictions on Ukraine’s access to Starshield, the military-grade satellite service. Zelenskyy has said Starshield remained speed-limited in parts of Ukraine.</p>
+        <p>SpaceX won at least $6.78 billion of federal work this year through 1 October, almost twice its total for all of 2024, according to FedScout. The dispute therefore touches national security, election politics and procurement dependence. A full answer requires evidence about terminal access, restrictions and military reporting—not merely competing public statements.</p>
+        <aside class="data-box" aria-label="Starlink dispute">
+          <h3>Starlink dispute</h3>
+          <dl><dt>SpaceX federal work through 1 Oct</dt><dd>at least $6.78bn</dd><dt>Washington Post sources</dt><dd>4 people familiar</dd><dt>Terminals reportedly sent to Iran</dt><dd>about 6,000</dd><dt>Iran licensing status</dt><dd>not licensed</dd><dt>Starlink military counterpart</dt><dd>Starshield</dd></dl>
+          <small>CNBC report published 29 November 2026. The alleged military use remains disputed and has not been independently established.</small>
+        </aside>
+        <p class="watch"><strong>What to watch —</strong> Watch the intelligence committee’s requests for classified records and SpaceX’s answers about terminal controls; the dispute could affect both military contracts and rules for commercial satellite networks in war zones.</p>
+        <p class="source">Source: CNBC, “Musk’s SpaceX denies Post report Iran used Starlink against U.S. forces, demands retraction,” by Luke Fountain, published 29 November 2026 and read in full.</p>
+      </article>
+    </section>
+    <section class="section" aria-labelledby="us">
+      <header class="section-banner">
+        <h2 id="us">United States</h2>
+        <span>Netflix · Games and growth</span>
+      </header>
+
+      <article class="story" data-story="us">
+        <h2 class="headline">Netflix bets its streaming audience can become gamers</h2>
+        <p class="dek">The company has narrowed gaming to four categories and moved onto television screens, but daily players remain below 1% of subscribers.</p>
+        <p class="byline">US desk · CNBC report published 29 November 2026 at 13:00 GMT</p>
+        <p class="dropcap">Netflix has spent four years trying to turn a streaming audience into players. It launched five mobile games in 2021 and now offers more than 100 titles, but gaming has not yet become a major part of the business. Apptopia estimated about 1.7 million daily active users in the third quarter, less than 1% of Netflix’s 325 million subscribers reported in January.</p>
+        <p>The company has narrowed its strategy to narrative games built from Netflix franchises, mainstream releases, children’s titles and party games. It is moving beyond phones to televisions through cloud gaming and a controller app downloaded more than 48 million times through 18 November. Television play represented about 57% of total Netflix game sessions this year, up from 0.2% in 2023.</p>
+        <p>The broader market is enormous. Netflix estimates consumer spending on games at $150 billion excluding China and Russia. Its own results show progress and limits: cloud-game monthly players rose 11-fold from October 2025, while kids’ game engagement was up 600% year on year. The controller app has been opened 977 million times, but overall daily players fell from 2.2 million in September 2023.</p>
+        <p>Netflix needs new ways to deepen engagement as growth in viewing hours stalls. Its shares have fallen more than 35% this year, it announced cuts of roughly 6% of staff in October and it replaced senior content executives. Gaming offers a way to keep subscribers inside the app, but it competes for attention with YouTube, television and the biggest console releases.</p>
+        <p>Analysts remain divided. LightShed’s Brandon Ross questioned whether a non-gaming company can build successful studio culture, pointing to Disney’s retreat from game publishing. BMO’s Brian Pitz called games a nice-to-have unless Netflix makes a transformational acquisition. Netflix’s strongest results are currently in family and party games, which may broaden engagement without producing the blockbuster economics needed to move a 325 million-subscriber business.</p>
+        <aside class="data-box" aria-label="Netflix gaming">
+          <h3>Netflix gaming</h3>
+          <dl><dt>Games available</dt><dd>more than 100</dd><dt>Daily active players</dt><dd>about 1.7 million</dd><dt>Subscribers</dt><dd>325 million</dd><dt>Controller-app downloads</dt><dd>more than 48 million</dd><dt>TV share of game sessions</dt><dd>about 57%</dd><dt>Netflix share-price fall in 2026</dt><dd>more than 35%</dd></dl>
+          <small>CNBC report published 29 November 2026, citing Apptopia and Netflix disclosures.</small>
+        </aside>
+        <p class="watch"><strong>What to watch —</strong> Watch whether cloud gaming lifts daily players beyond the current niche and whether Netflix commissions a large narrative title that can attract players who are not already subscribers.</p>
+        <p class="source">Source: CNBC, “Netflix’s gaming strategy is maturing. Will it pay off?,” by Catriona Marangi, published 29 November 2026 and read in full.</p>
+      </article>
+    </section>
+    <section class="section" aria-labelledby="uk">
+      <header class="section-banner">
+        <h2 id="uk">United Kingdom</h2>
+        <span>London · Transport</span>
+      </header>
+
+      <article class="story" data-story="uk">
+        <h2 class="headline">Roding Valley is London’s quietest station by a wide margin</h2>
+        <p class="dek">A Freedom of Information release shows 134,632 journeys at the Central line stop last year—against 63.5 million at Tottenham Court Road.</p>
+        <p class="byline">UK desk · Time Out London report published 29 November 2026 at 08:09 GMT</p>
+        <p class="dropcap">Roding Valley was the least-used London Underground station in 2025, according to data released under a Freedom of Information request. Its entry, exit and boarding tap count totalled 134,632. Tottenham Court Road, by contrast, recorded 63.5 million taps. The scale of the difference illustrates how uneven demand remains across a network often described simply as overcrowded.</p>
+        <p>Roding Valley was also the least-used station in the first quarter of 2026, with 42,664 taps. Tottenham Court Road had 15.2 million over the same three months. The figures count entries, exits and boarding taps, giving a reasonable measure of how many journeys users made through each station even if some passengers change trains without touching a reader.</p>
+        <p>Its low demand has a practical explanation. Many local residents use Buckhurst Hill or Woodford instead because those stations offer more frequent trains. Roding Valley sits on the Central line’s Hainault loop, where trains arrive only every 20 minutes for most of the day. The station is in Zone 4, so a passenger who needs a faster connection may reasonably choose a short walk or bus to another stop.</p>
+        <p>Transport for London also publishes rankings based on an annualised average rather than the total number of recorded taps. By that alternative measure, King’s Cross St Pancras is the busiest station. The FOI request covered every TfL mode, including the Elizabeth line and River Bus, revealing that a network-wide average obscures extremes: a single quiet stop can coexist with record demand at another.</p>
+        <aside class="data-box" aria-label="Roding Valley usage">
+          <h3>Roding Valley usage</h3>
+          <dl><dt>Roding Valley taps, 2025</dt><dd>134,632</dd><dt>Tottenham Court Road taps, 2025</dt><dd>63.5 million</dd><dt>Roding Valley taps, Q1 2026</dt><dd>42,664</dd><dt>Tottenham Court Road taps, Q1 2026</dt><dd>15.2 million</dd><dt>Typical off-peak frequency</dt><dd>every 20 minutes</dd><dt>Zone</dt><dd>4</dd></dl>
+          <small>Time Out London report published 29 November 2026, based on a Freedom of Information release.</small>
+        </aside>
+        <p class="watch"><strong>What to watch —</strong> Watch whether TfL changes frequencies around the Hainault loop or reclassifies station demand; the gap between capacity and use is an argument for rethinking service patterns, not merely celebrating a quiet stop.</p>
+        <p class="source">Source: Time Out London, “What is London’s quietest tube station?,” by Amy Houghton, published 29 November 2026 and read in full.</p>
+      </article>
+    </section>
+    <footer>
+      <strong>Editorial note.</strong> Stories were selected only when the complete article could be read and its publication time checked. Figures retain their source dates and attribution. The Starlink dispute remains contested, and market, audience and retail figures are attributed to their publishers. No unverified political round-up was added merely to fill the UK section.
+    </footer>
+  </main>
+  <script>
+    (() => {
+      const root = document.documentElement;
+      const button = document.getElementById("theme-toggle");
+      const media = window.matchMedia("(prefers-color-scheme: dark)");
+      const current = () => root.dataset.theme || (media.matches ? "dark" : "light");
+      const label = () => { button.textContent = current() === "dark" ? "Light theme" : "Dark theme"; };
+      button.addEventListener("click", () => {
+        root.dataset.theme = current() === "dark" ? "light" : "dark";
+        label();
+      });
+      media.addEventListener("change", label);
+      label();
+    })();
+  </script>
+</body>
+</html>
