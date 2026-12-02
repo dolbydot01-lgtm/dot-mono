@@ -1,0 +1,662 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <title>The Daily Ledger — 2 December 2026</title>
+  <style>
+    :root {
+      --paper: #f4efe5;
+      --ink: #171512;
+      --muted: #625d54;
+      --rule: #28241f;
+      --wash: #e6ddca;
+      --wash-strong: #d9cbb2;
+      --accent: #7b2019;
+      --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, "Times New Roman", serif;
+      --sans: "Avenir Next", Avenir, "Helvetica Neue", Helvetica, Arial, sans-serif;
+    }
+
+    html[data-theme="dark"] {
+      --paper: #171717;
+      --ink: #f0eadf;
+      --muted: #bdb5a8;
+      --rule: #d7cfc2;
+      --wash: #292723;
+      --wash-strong: #3a352e;
+      --accent: #e48d7f;
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      background: var(--paper);
+      color: var(--ink);
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background:
+        linear-gradient(90deg, color-mix(in srgb, var(--paper) 96%, black 4%) 0, var(--paper) 9%, var(--paper) 91%, color-mix(in srgb, var(--paper) 96%, black 4%) 100%);
+      color: var(--ink);
+      font-family: var(--serif);
+      line-height: 1.52;
+      text-rendering: optimizeLegibility;
+    }
+
+    .edition {
+      width: min(1180px, 100%);
+      margin: 0 auto;
+      padding:
+        max(1rem, env(safe-area-inset-top))
+        max(1rem, env(safe-area-inset-right))
+        max(2rem, env(safe-area-inset-bottom))
+        max(1rem, env(safe-area-inset-left));
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: .55rem;
+      margin-bottom: .75rem;
+      font-family: var(--sans);
+    }
+
+    button {
+      appearance: none;
+      border: 1px solid var(--rule);
+      background: transparent;
+      color: var(--ink);
+      min-height: 42px;
+      padding: .55rem .9rem;
+      font: 700 .78rem/1 var(--sans);
+      letter-spacing: .05em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    button:hover,
+    button:focus-visible {
+      background: var(--ink);
+      color: var(--paper);
+    }
+
+    .masthead {
+      text-align: center;
+      border-top: 5px solid var(--rule);
+      border-bottom: 6px double var(--rule);
+      padding: .5rem 0 .9rem;
+    }
+
+    .kicker {
+      margin: 0 0 .25rem;
+      font: 700 clamp(.66rem, 1.2vw, .82rem)/1.2 var(--sans);
+      letter-spacing: .18em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(3.4rem, 10.7vw, 8.4rem);
+      font-weight: 900;
+      line-height: .8;
+      letter-spacing: -.055em;
+      text-transform: uppercase;
+    }
+
+    .strap {
+      max-width: 780px;
+      margin: .7rem auto 0;
+      font-size: clamp(1rem, 2vw, 1.25rem);
+      font-style: italic;
+    }
+
+    .dateline {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: .5rem 1.25rem;
+      margin: .85rem 0 1.25rem;
+      padding: .48rem 0;
+      border-bottom: 1px solid var(--rule);
+      font: 700 .72rem/1.3 var(--sans);
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    .section {
+      margin: 0 0 1.75rem;
+    }
+
+    .section-banner {
+      margin: 0 0 .9rem;
+      padding: .55rem .8rem;
+      background: var(--ink);
+      color: var(--paper);
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 1rem;
+      break-after: avoid;
+    }
+
+    .section-banner h2 {
+      margin: 0;
+      font: 900 clamp(1.45rem, 4vw, 2.55rem)/1 var(--serif);
+      letter-spacing: .045em;
+      text-transform: uppercase;
+    }
+
+    .section-banner span {
+      font: 700 .65rem/1.25 var(--sans);
+      letter-spacing: .11em;
+      text-align: right;
+      text-transform: uppercase;
+    }
+
+    .story {
+      column-count: 2;
+      column-gap: 2rem;
+      column-rule: 1px solid color-mix(in srgb, var(--rule) 65%, transparent);
+      orphans: 3;
+      widows: 3;
+    }
+
+    .story > * {
+      margin-top: 0;
+    }
+
+    .headline,
+    .dek,
+    .byline,
+    .source,
+    .watch {
+      column-span: all;
+    }
+
+    .headline {
+      margin-bottom: .35rem;
+      font-size: clamp(2rem, 5vw, 4.15rem);
+      font-weight: 900;
+      line-height: .98;
+      letter-spacing: -.03em;
+      text-wrap: balance;
+    }
+
+    .dek {
+      margin-bottom: .45rem;
+      color: var(--muted);
+      font-size: clamp(1.05rem, 2.3vw, 1.45rem);
+      font-style: italic;
+      line-height: 1.3;
+    }
+
+    .byline {
+      margin-bottom: .95rem;
+      padding-bottom: .65rem;
+      border-bottom: 1px solid var(--rule);
+      font: 700 .7rem/1.4 var(--sans);
+      letter-spacing: .07em;
+      text-transform: uppercase;
+    }
+
+    .story p {
+      margin: 0 0 .75rem;
+      text-align: justify;
+      hyphens: auto;
+    }
+
+    .story p.dropcap::first-letter {
+      float: left;
+      margin: .08em .11em 0 0;
+      color: var(--accent);
+      font-size: 4.3em;
+      font-weight: 900;
+      line-height: .72;
+    }
+
+    .data-box {
+      break-inside: avoid;
+      margin: .25rem 0 1rem;
+      padding: .8rem .9rem;
+      border: 1px solid var(--rule);
+      border-top: 5px solid var(--rule);
+      background: var(--wash);
+      font-family: var(--sans);
+    }
+
+    .data-box h3 {
+      margin: 0 0 .45rem;
+      font-size: .78rem;
+      line-height: 1.2;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+
+    .data-box dl {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: .3rem .7rem;
+      margin: 0;
+      font-size: .79rem;
+      line-height: 1.25;
+    }
+
+    .data-box dt { font-weight: 700; }
+    .data-box dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; }
+
+    .data-box small {
+      display: block;
+      margin-top: .55rem;
+      font-size: .62rem;
+      line-height: 1.35;
+      color: var(--muted);
+    }
+
+    .watch {
+      margin: .2rem 0 .75rem;
+      padding: .68rem .8rem;
+      border-left: 5px solid var(--accent);
+      background: color-mix(in srgb, var(--wash) 72%, transparent);
+      font-size: .93rem;
+      line-height: 1.35;
+      break-inside: avoid;
+    }
+
+    .source {
+      margin: .2rem 0 0;
+      padding-top: .6rem;
+      border-top: 1px solid var(--rule);
+      color: var(--muted);
+      font: 600 .66rem/1.45 var(--sans);
+      letter-spacing: .035em;
+    }
+
+    .inside {
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap: 1rem;
+      margin-bottom: 1.2rem;
+      padding: .9rem 0;
+      border-top: 1px solid var(--rule);
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .inside p { margin: 0; }
+    .inside .lead { font-size: 1.12rem; }
+    .inside .note { color: var(--muted); font-style: italic; }
+
+    footer {
+      margin-top: 2rem;
+      padding-top: .8rem;
+      border-top: 5px double var(--rule);
+      font-family: var(--sans);
+      font-size: .69rem;
+      line-height: 1.45;
+      color: var(--muted);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      html:not([data-theme]) {
+        --paper: #171717;
+        --ink: #f0eadf;
+        --muted: #bdb5a8;
+        --rule: #d7cfc2;
+        --wash: #292723;
+        --wash-strong: #3a352e;
+        --accent: #e48d7f;
+      }
+    }
+
+    @media (max-width: 700px) {
+      .edition {
+        padding-left: max(.75rem, env(safe-area-inset-left));
+        padding-right: max(.75rem, env(safe-area-inset-right));
+      }
+
+      .controls { justify-content: stretch; }
+      .controls button { flex: 1 1 45%; }
+      .story { column-count: 1; }
+      .dateline { display: block; }
+      .dateline span { display: block; margin-top: .3rem; }
+      .section-banner { align-items: flex-start; flex-direction: column; gap: .35rem; }
+      .section-banner span { text-align: left; }
+      .inside { grid-template-columns: 1fr; }
+      .story p { text-align: left; }
+    }
+
+    @page {
+      size: A4;
+      margin: 11mm;
+    }
+
+    @media print {
+      .section + .section {
+        break-before: page;
+        page-break-before: always;
+      }
+      :root,
+      html,
+      html[data-theme],
+      html:not([data-theme]) {
+        --paper: #fff;
+        --ink: #000;
+        --muted: #222;
+        --rule: #000;
+        --wash: #eee;
+        --wash-strong: #ddd;
+        --accent: #000;
+        color-scheme: light;
+      }
+
+      html, body {
+        background: #fff !important;
+        color: #000 !important;
+      }
+
+      body {
+        font-size: 9.65pt;
+        line-height: 1.34;
+      }
+
+      .edition {
+        width: 100%;
+        max-width: none;
+        padding: 0;
+      }
+
+      .controls,
+      .inside {
+        display: none !important;
+      }
+
+      .masthead {
+        border-top-width: 3px;
+        border-bottom: 5px double #000;
+        padding-top: 0;
+      }
+
+      h1 {
+        font-size: 54pt;
+        line-height: .85;
+      }
+
+      .strap {
+        font-size: 10pt;
+      }
+
+      .dateline {
+        margin: 3mm 0 4mm;
+        font-size: 6.2pt;
+      }
+
+      .section { margin-bottom: 5mm; }
+
+      .section-banner {
+        margin-bottom: 3mm;
+        padding: 1.4mm 2mm;
+        break-after: avoid;
+      }
+
+      .section-banner h2 {
+        font-size: 17pt;
+      }
+
+      .section-banner span {
+        font-size: 5.8pt;
+      }
+
+      .story {
+        column-count: 2;
+        column-gap: 7mm;
+        column-rule: .4pt solid #000;
+      }
+
+      .headline {
+        font-size: 25pt;
+        line-height: 1;
+        break-after: avoid;
+      }
+
+      .dek {
+        font-size: 10pt;
+        break-after: avoid;
+      }
+
+      .byline {
+        font-size: 6pt;
+        margin-bottom: 2.5mm;
+      }
+
+      .story p {
+        font-size: 9.65pt;
+        text-align: justify;
+      }
+
+      .story p.dropcap::first-letter {
+        font-size: 4em;
+      }
+
+      .data-box {
+        border: .8pt solid #000;
+        border-top-width: 3pt;
+        background: #eee !important;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      .data-box dl { font-size: 7.3pt; }
+      .data-box h3 { font-size: 7.2pt; }
+      .data-box small { font-size: 5.8pt; color: #222; }
+
+      .watch {
+        border-left: 2.5pt solid #000;
+        background: #f1f1f1 !important;
+        font-size: 8.6pt;
+        break-inside: avoid;
+      }
+
+      .source {
+        font-size: 6pt;
+        color: #222;
+      }
+
+      footer {
+        font-size: 6.2pt;
+        color: #222;
+      }
+    }
+
+    .subhead {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 1rem;
+      margin: 1.15rem 0 .9rem;
+      padding-top: .9rem;
+      border-top: 5px double var(--rule);
+      break-before: avoid;
+    }
+    .subhead h2 {
+      margin: 0;
+      font-size: clamp(1.75rem, 4vw, 3rem);
+      line-height: 1;
+      text-transform: uppercase;
+    }
+    .subhead span {
+      font: 700 .65rem/1.25 var(--sans);
+      letter-spacing: .11em;
+      text-align: right;
+      text-transform: uppercase;
+    }
+    @media (max-width: 700px) {
+      .subhead { align-items: flex-start; flex-direction: column; }
+      .subhead span { text-align: left; }
+    }
+  </style>
+</head>
+<body>
+  <main class="edition">
+    <nav class="controls" aria-label="Edition controls">
+      <button type="button" id="theme-toggle">Dark theme</button>
+      <button type="button" onclick="window.print()">Print this edition</button>
+    </nav>
+    <header class="masthead">
+      <p class="kicker">Independent daily digest · Verified close to publication</p>
+      <h1>The Daily Ledger</h1>
+      <p class="strap">The world, the markets and the streets beyond the closing bell</p>
+    </header>
+    <div class="dateline">
+      <span>Wednesday, 2 December 2026</span>
+      <span>Edition compiled in London</span>
+      <span>All story times are stated at source</span>
+    </div>
+    <div class="inside">
+      <p class="lead"><strong>Today at a glance:</strong> Nvidia’s chief executive concedes that some chips reached China, Australian growth slows as inflation stays high, and Kim Jong Un deepens his alliance with Beijing. MLB owners lock out players, while the City of London earns a global cycling ranking.</p>
+      <p class="note">This edition uses bylined reports with visible dates and articles that were opened and read in full. Market figures are labelled by session; official claims and unresolved damage reports are identified as such.</p>
+    </div>
+
+    <section class="section" aria-labelledby="markets">
+      <header class="section-banner">
+        <h2 id="markets">Markets &amp; Technology</h2>
+        <span>Nvidia · Congressional testimony</span>
+      </header>
+
+      <article class="story" data-story="markets">
+        <h2 class="headline">Huang concedes some Nvidia chips reached China</h2>
+        <p class="dek">After more than 11 hours of questioning, lawmakers say the chief executive shifted from denying diversion to acknowledging it.</p>
+        <p class="byline">Markets desk · CNBC report published 2 December 2026 at 10:11 GMT</p>
+        <p class="dropcap">Nvidia chief executive Jensen Huang acknowledged under questioning that some of the company’s chips had been diverted to China, according to lawmakers who questioned him. The statement appeared to shift from earlier denials that smuggling was taking place. Huang spent more than 11 hours in a closed hearing before the House Foreign Affairs Committee and the House Select Committee on China.</p>
+        <p>In prepared remarks, Huang said Nvidia had complied with export-control and national-security laws and had not sold restricted products to customers it believed were diverting them to China. He also said Singapore-based cloud company Megaspeed had not sent chips onward to the best of his knowledge. Lawmakers nevertheless accused him of being naive about the intersection of commerce, geopolitics and national security.</p>
+        <p>Representative Gregory Meeks said Huang had now accepted that some chips reached China, in contrast with prior statements. Representative John Moolenaar said the chief executive had dropped his description of smuggling as fake news and begun moderating his opposition to legislation designed to stop it. Representative Brian Mast described a pattern of “willful blindness” toward how Nvidia products could be diverted.</p>
+        <p>The hearing also examined Huang’s relationship with President Donald Trump and the administration. Huang said he regularly deleted text messages, and lawmakers said he had committed to preserving relevant messages going forward. Democrats want to know why the administration said it had conducted a thorough review clearing Huang before encouraging the board to reinstate him after his November resignation.</p>
+        <p>The episode extends beyond one executive. Nvidia sits at the centre of the AI supply chain, and its sales practices determine how quickly advanced computing can move across borders. Export controls can restrict legal shipments, but they cannot by themselves stop diversion through intermediaries or overseas data centres. Congress is now trying to determine whether board decisions, White House intervention and corporate compliance worked together or created new security gaps.</p>
+        <aside class="data-box" aria-label="Nvidia testimony">
+          <h3>Nvidia testimony</h3>
+          <dl><dt>Questioning time</dt><dd>more than 11 hours</dd><dt>House panels involved</dt><dd>2</dd><dt>Nvidia CEO resigned</dt><dd>12 November 2026</dd><dt>CEO reinstated</dt><dd>days later</dd><dt>Huang’s stated compliance</dt><dd>all applicable export rules</dd></dl>
+          <small>CNBC report published 2 December 2026. The diversion admission is attributed to lawmakers’ account of closed-door testimony.</small>
+        </aside>
+        <p class="watch"><strong>What to watch —</strong> Watch whether lawmakers publish transcripts, obtain the preserved text messages and advance smuggling legislation; the findings could change Nvidia’s export compliance and its access to overseas customers.</p>
+        <p class="source">Source: CNBC, “Jensen Huang admitted that Nvidia chips had been diverted to China, lawmakers say,” by Arjun Kharpal, published 2 December 2026 and read in full.</p>
+      </article>
+    </section>
+    <section class="section" aria-labelledby="rates">
+      <header class="section-banner">
+        <h2 id="rates">Interest Rates &amp; Economy</h2>
+        <span>Australia · Growth and rates</span>
+      </header>
+
+      <article class="story" data-story="rates">
+        <h2 class="headline">Slow Australian growth leaves the central bank in a bind</h2>
+        <p class="dek">GDP expands just 1.9% as inflation runs at 4.9%, exposing the narrow path between tighter policy and a weakening consumer.</p>
+        <p class="byline">Economy desk · CNBC report published 2 December 2026 at 00:43 GMT</p>
+        <p class="dropcap">Australia’s economy grew 1.9% in the year to September, its weakest pace in more than a year and below economists’ expectation of 2.1%. Quarter-on-quarter growth was just 0.3%, compared with an expected 0.5% and 0.4% in the previous quarter. The data landed as inflation remained far above the central bank’s target, complicating the case for further interest-rate increases.</p>
+        <p>Private business investment was a clear bright spot, rising 6.6% from the previous quarter and 14.2% from a year earlier. Much of the strength came from data-centre and energy-infrastructure construction. But a large share of the equipment was imported, creating a 0.9-percentage-point drag on quarterly GDP. Investment in new housing and state infrastructure also rose.</p>
+        <p>Households provided little momentum. Consumption increased 0.5%, driven by essential goods and services, while discretionary spending fell 0.1% as purchases of recreation and cultural services weakened. Capital Economics estimated that real household spending was on track to decline outright in the December quarter, which would be its first fall in three years.</p>
+        <p>The Reserve Bank of Australia raised its cash rate to 4.85% last month, the highest level since 2008. October consumer inflation reached 4.9%, well above the 2% to 3% target range. Governor Michele Bullock said rates were high enough to cool the economy, but inflation was falling more slowly than desired and the labour market was beginning to soften.</p>
+        <p>That combination leaves little room for error. Further tightening could tip fragile household demand into a sharper contraction, while doing too little risks embedding high inflation. Data-centre investment also creates domestic price pressure even as it supports growth, because construction competes for labour, materials and electricity. The RBA must now decide which risk is more dangerous.</p>
+        <aside class="data-box" aria-label="Australia economic snapshot">
+          <h3>Australia economic snapshot</h3>
+          <dl><dt>Annual GDP growth</dt><dd>1.9%</dd><dt>Quarterly GDP growth</dt><dd>0.3%</dd><dt>Private business investment</dt><dd>+6.6% q/q</dd><dt>Household consumption</dt><dd>+0.5%</dd><dt>Cash rate</dt><dd>4.85%</dd><dt>October inflation</dt><dd>4.9%</dd></dl>
+          <small>CNBC report published 2 December 2026, citing the Australian Bureau of Statistics and Reserve Bank commentary.</small>
+        </aside>
+        <p class="watch"><strong>What to watch —</strong> Watch the next inflation print and household-spending data before the RBA’s February meeting; a further consumption decline would strengthen the case for pausing rates despite high inflation.</p>
+        <p class="source">Source: CNBC, “Australia’s growth slows to more than 1-year low at 1.9% in third quarter, missing estimates,” by Anniek Bao, published 2 December 2026 and read in full.</p>
+      </article>
+    </section>
+    <section class="section" aria-labelledby="world">
+      <header class="section-banner">
+        <h2 id="world">World</h2>
+        <span>North Korea · China</span>
+      </header>
+
+      <article class="story" data-story="world">
+        <h2 class="headline">Kim makes ties with Beijing his top foreign-policy priority</h2>
+        <p class="dek">A rare state visit deepens Pyongyang’s alignment with Xi just as Washington tries to revive nuclear diplomacy.</p>
+        <p class="byline">World desk · CNBC report published 2 December 2026 at 09:18 GMT</p>
+        <p class="dropcap">Kim Jong Un and Xi Jinping pledged closer high-level exchanges during Kim’s first state visit to China, with both leaders promising to strengthen a relationship that Beijing now treats as a priority. Xi said they reached a new consensus on expanding partnerships and directed agencies to implement it. Kim said ties with China would be the top priority of North Korean foreign policy.</p>
+        <p>The visit included a tea gathering and luncheon at Zhongnanhai, the secluded compound where Chinese leaders live and work. Xi has hosted Donald Trump and Vladimir Putin there. The setting underlined Beijing’s effort to present itself as the central diplomatic hub for leaders with sharply competing relationships with Washington.</p>
+        <p>The trip followed Xi’s rare visit to Pyongyang in June, his first in seven years, and a joint appearance with Kim and Putin at a Beijing military parade in September. North Korean and Chinese readouts did not mention the nuclear programme. That omission is significant because Washington is seeking disarmament while Pyongyang has declared its nuclear status permanent.</p>
+        <p>Analysts said Trump’s repeated outreach to Kim had encouraged Beijing and Pyongyang to consolidate their relationship. Scott Snyder of the Korea Economic Institute said Kim understood that summit diplomacy could bring international status and acceptance as a nuclear-armed state. He also saw an opportunity to engage a politically weakened Trump after the US midterms, even as the price of any meeting rises.</p>
+        <p>China has little incentive to broker a US-North Korea breakthrough directly, according to Carnegie’s Tong Zhao. Beijing wants to preserve influence and sees little immediate diplomatic return at a time when its leverage over Washington has shifted. Kim’s departure from Beijing toward Tianjin, reported by Yonhap, ended a visit that symbolised closer alignment without resolving the nuclear question.</p>
+        <aside class="data-box" aria-label="Kim-Xi summit">
+          <h3>Kim-Xi summit</h3>
+          <dl><dt>Kim’s first state visit to China</dt><dd>2 December 2026</dd><dt>Prior Xi visit to Pyongyang</dt><dd>June 2026</dd><dt>Years since prior Xi visit</dt><dd>7</dd><dt>Nuclear programme mentioned in readouts</dt><dd>no</dd><dt>Reported next destination</dt><dd>Tianjin</dd></dl>
+          <small>CNBC report published 2 December 2026, citing official state-media readouts and Yonhap.</small>
+        </aside>
+        <p class="watch"><strong>What to watch —</strong> Watch whether closer China-North Korea ties produce new economic or military support and whether Beijing brokers—or merely hosts—future talks with Washington.</p>
+        <p class="source">Source: CNBC, “North Korea vows to make China ties top foreign policy priority in historic meeting,” by Anniek Bao and Jenny Lee, published 2 December 2026 and read in full.</p>
+      </article>
+    </section>
+    <section class="section" aria-labelledby="us">
+      <header class="section-banner">
+        <h2 id="us">United States</h2>
+        <span>Baseball · Labour dispute</span>
+      </header>
+
+      <article class="story" data-story="us">
+        <h2 class="headline">MLB owners lock out players after CBA talks fail</h2>
+        <p class="dek">Free agency and trades freeze as both sides clash over a proposed salary cap and the gap between baseball’s biggest and smallest spenders.</p>
+        <p class="byline">US desk · CNBC report published 2 December 2026 at 05:33 GMT</p>
+        <p class="dropcap">Major League Baseball owners locked out players at 12:01am Eastern on Wednesday after failing to agree a new collective bargaining agreement. Commissioner Rob Manfred said the move was intended to push both sides toward compromise during the offseason. The players’ association called the lockout needless and accused owners of planning it for years to force a salary cap.</p>
+        <p>The immediate effect is a freeze on major-league transactions. Free-agent signings and trades cannot proceed, and players and clubs are barred from official communication. Negotiations began in May and produced no agreement before Tuesday’s deadline, leaving the sport facing its first major labour stoppage in decades.</p>
+        <p>The dispute centres on competitive balance. Manfred said the gap between baseball’s biggest and smallest spenders reached $451 million. MLB proposes a salary cap and floor beginning in 2028, with a $258.2 million cap and $180.2 million floor. Twelve clubs would need to increase payroll by a combined $636 million to reach the floor, while eight would need to cut $528 million to comply with a cap.</p>
+        <p>The union argues that a cap would transfer money to owners without guaranteeing competitive teams. It favours stronger revenue sharing, taxes and other incentives that push clubs to invest in players. The last agreement, signed in 2022, introduced the pitch clock and automated ball-strike challenges to speed up play, but the current talks have exposed a deeper fight over how league revenue is divided.</p>
+        <p>Manfred said a lockout during the offseason was preferable to beginning the 2027 season without an agreement, recalling the 1994 strike that erased the World Series. Fans will see little immediate change because games are not scheduled until spring. The test comes as spring training approaches: each week without a deal increases the risk of cancellations and lost revenue.</p>
+        <aside class="data-box" aria-label="MLB lockout">
+          <h3>MLB lockout</h3>
+          <dl><dt>Lockout began</dt><dd>12:01am ET, 2 December</dd><dt>Payroll spending gap</dt><dd>$451m</dd><dt>Proposed cap</dt><dd>$258.2m</dd><dt>Proposed floor</dt><dd>$180.2m</dd><dt>Clubs needing to raise payroll</dt><dd>12</dd><dt>Clubs needing to cut payroll</dt><dd>8</dd></dl>
+          <small>CNBC report published 2 December 2026. The cap and floor are proposals for 2028, not an agreement.</small>
+        </aside>
+        <p class="watch"><strong>What to watch —</strong> Watch whether talks continue before spring training and whether owners improve the floor or players accept a cap; a prolonged freeze would delay signings and threaten the 2027 season.</p>
+        <p class="source">Source: CNBC, “MLB begins player lockout after failing to reach new labor deal,” by Shikhar Gupta, published 2 December 2026 and read in full.</p>
+      </article>
+    </section>
+    <section class="section" aria-labelledby="uk">
+      <header class="section-banner">
+        <h2 id="uk">United Kingdom</h2>
+        <span>London · Cycling</span>
+      </header>
+
+      <article class="story" data-story="uk">
+        <h2 class="headline">City of London ranks among the world’s best places to cycle</h2>
+        <p class="dek">A global transport study gives the Square Mile 78 out of 100, while police intensify enforcement against red-light running.</p>
+        <p class="byline">UK desk · Time Out London report published 1 December 2026 at 11:24 GMT</p>
+        <p class="dropcap">The City of London has been ranked the third-best small city in the world for cycling and the best in the United Kingdom by People for Bikes. The district received 78 out of 100 in the 2026 City Ratings. Researchers assessed how safely and easily people could reach shops, schools, transport hubs, parks, community centres and medical services by bicycle.</p>
+        <p>Its strongest category was retail access. The area also performed well on access to core services and major transit stations. Its weakest result concerned recreational parks and trails, which reflects the Square Mile’s limited green space as much as the quality of its cycle links. The rating drew a distinction between high-stress roads and the quieter streets around the Barbican, Temple and Cheapside.</p>
+        <p>London’s wider cycling network has expanded from about 90 kilometres a decade ago to 450 kilometres, longer than the entire Underground. Transport for London reported that daily cycling journeys reached a record 1.66 million in November and that cycling had grown 58% since 2019. The figures include routes beyond the City and reflect a broader shift in how residents and commuters use road space.</p>
+        <p>The accolade coincides with tougher enforcement. City of London Police issued 1,315 fixed-penalty notices to cyclists in 2025–26 for offences including running red lights, more than double the previous financial year. Some riders now watch a short road-safety film instead of immediately receiving a fine. The approach treats unsafe cycling as a behavioural problem while avoiding the delay and confrontation of a conventional penalty.</p>
+        <p>The finding is not a claim that every street is safe. High-traffic corridors can remain intimidating even in a top-ranked area, and access to green space remains uneven. The City’s result reflects a compact district with dense services and growing protected routes, a combination that is easier to achieve in the Square Mile than across outer London. The next test is whether investment and enforcement can make cycling feel safe beyond the best-performing core.</p>
+        <aside class="data-box" aria-label="City of London cycling">
+          <h3>City of London cycling</h3>
+          <dl><dt>People for Bikes score</dt><dd>78/100</dd><dt>Global small-city rank</dt><dd>3rd</dd><dt>London cycle network</dt><dd>about 450km</dd><dt>Cycling growth since 2019</dt><dd>+58%</dd><dt>Daily cycling journeys</dt><dd>1.66 million</dd><dt>Cycling penalties, 2025–26</dt><dd>1,315</dd></dl>
+          <small>Time Out London report published 1 December 2026, citing People for Bikes and Transport for London.</small>
+        </aside>
+        <p class="watch"><strong>What to watch —</strong> Watch whether the City extends low-stress routes across Moorgate and Farringdon and whether enforcement data fall as safer infrastructure replaces penalties.</p>
+        <p class="source">Source: Time Out London, “The surprising central London area named one of the best places in the world for cyclists,” by Amy Houghton, published 1 December 2026 and read in full.</p>
+      </article>
+    </section>
+    <footer>
+      <strong>Editorial note.</strong> Stories were selected only when the complete article could be read and its publication time checked. Figures retain their source dates and attribution. The Nvidia admission is based on lawmakers’ account of closed-door testimony, the MLB financial terms are proposals, and the City cycling ranking is study-specific rather than a universal safety judgment. No unverified political round-up was added merely to fill the UK section.
+    </footer>
+  </main>
+  <script>
+    (() => {
+      const root = document.documentElement;
+      const button = document.getElementById("theme-toggle");
+      const media = window.matchMedia("(prefers-color-scheme: dark)");
+      const current = () => root.dataset.theme || (media.matches ? "dark" : "light");
+      const label = () => { button.textContent = current() === "dark" ? "Light theme" : "Dark theme"; };
+      button.addEventListener("click", () => {
+        root.dataset.theme = current() === "dark" ? "light" : "dark";
+        label();
+      });
+      media.addEventListener("change", label);
+      label();
+    })();
+  </script>
+</body>
+</html>
