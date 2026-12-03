@@ -1,0 +1,662 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <title>The Daily Ledger — 3 December 2026</title>
+  <style>
+    :root {
+      --paper: #f4efe5;
+      --ink: #171512;
+      --muted: #625d54;
+      --rule: #28241f;
+      --wash: #e6ddca;
+      --wash-strong: #d9cbb2;
+      --accent: #7b2019;
+      --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, "Times New Roman", serif;
+      --sans: "Avenir Next", Avenir, "Helvetica Neue", Helvetica, Arial, sans-serif;
+    }
+
+    html[data-theme="dark"] {
+      --paper: #171717;
+      --ink: #f0eadf;
+      --muted: #bdb5a8;
+      --rule: #d7cfc2;
+      --wash: #292723;
+      --wash-strong: #3a352e;
+      --accent: #e48d7f;
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      background: var(--paper);
+      color: var(--ink);
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background:
+        linear-gradient(90deg, color-mix(in srgb, var(--paper) 96%, black 4%) 0, var(--paper) 9%, var(--paper) 91%, color-mix(in srgb, var(--paper) 96%, black 4%) 100%);
+      color: var(--ink);
+      font-family: var(--serif);
+      line-height: 1.52;
+      text-rendering: optimizeLegibility;
+    }
+
+    .edition {
+      width: min(1180px, 100%);
+      margin: 0 auto;
+      padding:
+        max(1rem, env(safe-area-inset-top))
+        max(1rem, env(safe-area-inset-right))
+        max(2rem, env(safe-area-inset-bottom))
+        max(1rem, env(safe-area-inset-left));
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: .55rem;
+      margin-bottom: .75rem;
+      font-family: var(--sans);
+    }
+
+    button {
+      appearance: none;
+      border: 1px solid var(--rule);
+      background: transparent;
+      color: var(--ink);
+      min-height: 42px;
+      padding: .55rem .9rem;
+      font: 700 .78rem/1 var(--sans);
+      letter-spacing: .05em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    button:hover,
+    button:focus-visible {
+      background: var(--ink);
+      color: var(--paper);
+    }
+
+    .masthead {
+      text-align: center;
+      border-top: 5px solid var(--rule);
+      border-bottom: 6px double var(--rule);
+      padding: .5rem 0 .9rem;
+    }
+
+    .kicker {
+      margin: 0 0 .25rem;
+      font: 700 clamp(.66rem, 1.2vw, .82rem)/1.2 var(--sans);
+      letter-spacing: .18em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(3.4rem, 10.7vw, 8.4rem);
+      font-weight: 900;
+      line-height: .8;
+      letter-spacing: -.055em;
+      text-transform: uppercase;
+    }
+
+    .strap {
+      max-width: 780px;
+      margin: .7rem auto 0;
+      font-size: clamp(1rem, 2vw, 1.25rem);
+      font-style: italic;
+    }
+
+    .dateline {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: .5rem 1.25rem;
+      margin: .85rem 0 1.25rem;
+      padding: .48rem 0;
+      border-bottom: 1px solid var(--rule);
+      font: 700 .72rem/1.3 var(--sans);
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    .section {
+      margin: 0 0 1.75rem;
+    }
+
+    .section-banner {
+      margin: 0 0 .9rem;
+      padding: .55rem .8rem;
+      background: var(--ink);
+      color: var(--paper);
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 1rem;
+      break-after: avoid;
+    }
+
+    .section-banner h2 {
+      margin: 0;
+      font: 900 clamp(1.45rem, 4vw, 2.55rem)/1 var(--serif);
+      letter-spacing: .045em;
+      text-transform: uppercase;
+    }
+
+    .section-banner span {
+      font: 700 .65rem/1.25 var(--sans);
+      letter-spacing: .11em;
+      text-align: right;
+      text-transform: uppercase;
+    }
+
+    .story {
+      column-count: 2;
+      column-gap: 2rem;
+      column-rule: 1px solid color-mix(in srgb, var(--rule) 65%, transparent);
+      orphans: 3;
+      widows: 3;
+    }
+
+    .story > * {
+      margin-top: 0;
+    }
+
+    .headline,
+    .dek,
+    .byline,
+    .source,
+    .watch {
+      column-span: all;
+    }
+
+    .headline {
+      margin-bottom: .35rem;
+      font-size: clamp(2rem, 5vw, 4.15rem);
+      font-weight: 900;
+      line-height: .98;
+      letter-spacing: -.03em;
+      text-wrap: balance;
+    }
+
+    .dek {
+      margin-bottom: .45rem;
+      color: var(--muted);
+      font-size: clamp(1.05rem, 2.3vw, 1.45rem);
+      font-style: italic;
+      line-height: 1.3;
+    }
+
+    .byline {
+      margin-bottom: .95rem;
+      padding-bottom: .65rem;
+      border-bottom: 1px solid var(--rule);
+      font: 700 .7rem/1.4 var(--sans);
+      letter-spacing: .07em;
+      text-transform: uppercase;
+    }
+
+    .story p {
+      margin: 0 0 .75rem;
+      text-align: justify;
+      hyphens: auto;
+    }
+
+    .story p.dropcap::first-letter {
+      float: left;
+      margin: .08em .11em 0 0;
+      color: var(--accent);
+      font-size: 4.3em;
+      font-weight: 900;
+      line-height: .72;
+    }
+
+    .data-box {
+      break-inside: avoid;
+      margin: .25rem 0 1rem;
+      padding: .8rem .9rem;
+      border: 1px solid var(--rule);
+      border-top: 5px solid var(--rule);
+      background: var(--wash);
+      font-family: var(--sans);
+    }
+
+    .data-box h3 {
+      margin: 0 0 .45rem;
+      font-size: .78rem;
+      line-height: 1.2;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+
+    .data-box dl {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: .3rem .7rem;
+      margin: 0;
+      font-size: .79rem;
+      line-height: 1.25;
+    }
+
+    .data-box dt { font-weight: 700; }
+    .data-box dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; }
+
+    .data-box small {
+      display: block;
+      margin-top: .55rem;
+      font-size: .62rem;
+      line-height: 1.35;
+      color: var(--muted);
+    }
+
+    .watch {
+      margin: .2rem 0 .75rem;
+      padding: .68rem .8rem;
+      border-left: 5px solid var(--accent);
+      background: color-mix(in srgb, var(--wash) 72%, transparent);
+      font-size: .93rem;
+      line-height: 1.35;
+      break-inside: avoid;
+    }
+
+    .source {
+      margin: .2rem 0 0;
+      padding-top: .6rem;
+      border-top: 1px solid var(--rule);
+      color: var(--muted);
+      font: 600 .66rem/1.45 var(--sans);
+      letter-spacing: .035em;
+    }
+
+    .inside {
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap: 1rem;
+      margin-bottom: 1.2rem;
+      padding: .9rem 0;
+      border-top: 1px solid var(--rule);
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .inside p { margin: 0; }
+    .inside .lead { font-size: 1.12rem; }
+    .inside .note { color: var(--muted); font-style: italic; }
+
+    footer {
+      margin-top: 2rem;
+      padding-top: .8rem;
+      border-top: 5px double var(--rule);
+      font-family: var(--sans);
+      font-size: .69rem;
+      line-height: 1.45;
+      color: var(--muted);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      html:not([data-theme]) {
+        --paper: #171717;
+        --ink: #f0eadf;
+        --muted: #bdb5a8;
+        --rule: #d7cfc2;
+        --wash: #292723;
+        --wash-strong: #3a352e;
+        --accent: #e48d7f;
+      }
+    }
+
+    @media (max-width: 700px) {
+      .edition {
+        padding-left: max(.75rem, env(safe-area-inset-left));
+        padding-right: max(.75rem, env(safe-area-inset-right));
+      }
+
+      .controls { justify-content: stretch; }
+      .controls button { flex: 1 1 45%; }
+      .story { column-count: 1; }
+      .dateline { display: block; }
+      .dateline span { display: block; margin-top: .3rem; }
+      .section-banner { align-items: flex-start; flex-direction: column; gap: .35rem; }
+      .section-banner span { text-align: left; }
+      .inside { grid-template-columns: 1fr; }
+      .story p { text-align: left; }
+    }
+
+    @page {
+      size: A4;
+      margin: 11mm;
+    }
+
+    @media print {
+      .section + .section {
+        break-before: page;
+        page-break-before: always;
+      }
+      :root,
+      html,
+      html[data-theme],
+      html:not([data-theme]) {
+        --paper: #fff;
+        --ink: #000;
+        --muted: #222;
+        --rule: #000;
+        --wash: #eee;
+        --wash-strong: #ddd;
+        --accent: #000;
+        color-scheme: light;
+      }
+
+      html, body {
+        background: #fff !important;
+        color: #000 !important;
+      }
+
+      body {
+        font-size: 9.65pt;
+        line-height: 1.34;
+      }
+
+      .edition {
+        width: 100%;
+        max-width: none;
+        padding: 0;
+      }
+
+      .controls,
+      .inside {
+        display: none !important;
+      }
+
+      .masthead {
+        border-top-width: 3px;
+        border-bottom: 5px double #000;
+        padding-top: 0;
+      }
+
+      h1 {
+        font-size: 54pt;
+        line-height: .85;
+      }
+
+      .strap {
+        font-size: 10pt;
+      }
+
+      .dateline {
+        margin: 3mm 0 4mm;
+        font-size: 6.2pt;
+      }
+
+      .section { margin-bottom: 5mm; }
+
+      .section-banner {
+        margin-bottom: 3mm;
+        padding: 1.4mm 2mm;
+        break-after: avoid;
+      }
+
+      .section-banner h2 {
+        font-size: 17pt;
+      }
+
+      .section-banner span {
+        font-size: 5.8pt;
+      }
+
+      .story {
+        column-count: 2;
+        column-gap: 7mm;
+        column-rule: .4pt solid #000;
+      }
+
+      .headline {
+        font-size: 25pt;
+        line-height: 1;
+        break-after: avoid;
+      }
+
+      .dek {
+        font-size: 10pt;
+        break-after: avoid;
+      }
+
+      .byline {
+        font-size: 6pt;
+        margin-bottom: 2.5mm;
+      }
+
+      .story p {
+        font-size: 9.65pt;
+        text-align: justify;
+      }
+
+      .story p.dropcap::first-letter {
+        font-size: 4em;
+      }
+
+      .data-box {
+        border: .8pt solid #000;
+        border-top-width: 3pt;
+        background: #eee !important;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      .data-box dl { font-size: 7.3pt; }
+      .data-box h3 { font-size: 7.2pt; }
+      .data-box small { font-size: 5.8pt; color: #222; }
+
+      .watch {
+        border-left: 2.5pt solid #000;
+        background: #f1f1f1 !important;
+        font-size: 8.6pt;
+        break-inside: avoid;
+      }
+
+      .source {
+        font-size: 6pt;
+        color: #222;
+      }
+
+      footer {
+        font-size: 6.2pt;
+        color: #222;
+      }
+    }
+
+    .subhead {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 1rem;
+      margin: 1.15rem 0 .9rem;
+      padding-top: .9rem;
+      border-top: 5px double var(--rule);
+      break-before: avoid;
+    }
+    .subhead h2 {
+      margin: 0;
+      font-size: clamp(1.75rem, 4vw, 3rem);
+      line-height: 1;
+      text-transform: uppercase;
+    }
+    .subhead span {
+      font: 700 .65rem/1.25 var(--sans);
+      letter-spacing: .11em;
+      text-align: right;
+      text-transform: uppercase;
+    }
+    @media (max-width: 700px) {
+      .subhead { align-items: flex-start; flex-direction: column; }
+      .subhead span { text-align: left; }
+    }
+  </style>
+</head>
+<body>
+  <main class="edition">
+    <nav class="controls" aria-label="Edition controls">
+      <button type="button" id="theme-toggle">Dark theme</button>
+      <button type="button" onclick="window.print()">Print this edition</button>
+    </nav>
+    <header class="masthead">
+      <p class="kicker">Independent daily digest · Verified close to publication</p>
+      <h1>The Daily Ledger</h1>
+      <p class="strap">The world, the markets and the streets beyond the closing bell</p>
+    </header>
+    <div class="dateline">
+      <span>Thursday, 3 December 2026</span>
+      <span>Edition compiled in London</span>
+      <span>All story times are stated at source</span>
+    </div>
+    <div class="inside">
+      <p class="lead"><strong>Today at a glance:</strong> Salesforce falls after a weak outlook and Wall Street’s volatility gauge halves in six sessions. NATO warns Moscow over hybrid attacks, Washington proposes its first ultraprocessed-food definition, and Westminster approves a large Wetherspoons beside Paddington station.</p>
+      <p class="note">This edition uses bylined reports with visible dates and articles that were opened and read in full. Market figures are labelled by session; official claims and unresolved damage reports are identified as such.</p>
+    </div>
+
+    <section class="section" aria-labelledby="markets">
+      <header class="section-banner">
+        <h2 id="markets">Markets &amp; Technology</h2>
+        <span>Software · Earnings</span>
+      </header>
+
+      <article class="story" data-story="markets">
+        <h2 class="headline">Salesforce falls 10% despite stronger revenue</h2>
+        <p class="dek">An 8% to 10% fourth-quarter growth forecast disappoints investors just as the company accelerates its AI pitch.</p>
+        <p class="byline">Markets desk · CNBC report published 2 December 2026 at 21:03 GMT</p>
+        <p class="dropcap">Salesforce shares fell 10% in extended trading after the cloud software company issued guidance below analyst expectations. Fiscal third-quarter revenue grew 13% year on year and net income reached $2.03 billion, or $2.47 a share, but investors focused on the outlook for the current quarter and the durability of the company’s growth.</p>
+        <p>For the fiscal fourth quarter, Salesforce projected earnings of $3.39 to $3.41 a share on $12.14 billion to $12.29 billion in revenue. Analysts had expected $3.55 a share and $12.34 billion in revenue. Management said exchange rates would reduce revenue by about $50 million. The company also reported $1.47 billion of free cash flow, below the $1.94 billion consensus estimate.</p>
+        <p>Salesforce is trying to position AI as a new source of growth. It introduced ChatGPTforce, a plugin that lets OpenAI’s ChatGPT use sales and marketing data, plan client meetings and update pipelines through voice commands. Executives said existing Salesforce permissions and workflows carry through the experience, which could make it easier for companies to adopt without rebuilding controls. The company had already integrated Anthropic’s Claude and Microsoft 365 Copilot.</p>
+        <p>The quarter also included major acquisitions. Salesforce completed the $3.6 billion purchase of customer-service company Fin, formerly Intercom, and announced plans to buy marketing business Braze for $5.66 billion. Those deals widen its product suite, but they increase the burden to show that AI features and acquisitions can accelerate organic growth rather than merely replace revenue from older products.</p>
+        <p>The stock had already fallen about 27% this year before the results and the S&P 500 had gained 8%, making Salesforce a notable underperformer. The guidance miss intensifies pressure on management to prove that seat-based subscriptions remain durable and that AI consumption is generating real revenue. A lower growth rate can compress the valuation of a software company even when reported profit is rising.</p>
+        <aside class="data-box" aria-label="Salesforce quarterly results">
+          <h3>Salesforce quarterly results</h3>
+          <dl><dt>Revenue growth</dt><dd>+13% y/y</dd><dt>Net income</dt><dd>$2.03bn</dd><dt>Fourth-quarter revenue guide</dt><dd>$12.14bn–$12.29bn</dd><dt>Analyst revenue expectation</dt><dd>$12.34bn</dd><dt>Free cash flow</dt><dd>$1.47bn</dd><dt>Stock decline after results</dt><dd>10%</dd></dl>
+          <small>CNBC report published 2 December 2026. The 10% move was in extended trading, not a regular-session close.</small>
+        </aside>
+        <p class="watch"><strong>What to watch —</strong> Watch fourth-quarter bookings and the revenue contribution from AI products; if growth remains below 10%, investors will question whether the acquisition strategy is offsetting slower core demand.</p>
+        <p class="source">Source: CNBC, “Salesforce stock sinks 10% on weak earnings and revenue forecast,” by Jordan Novet, published 2 December 2026 and read in full.</p>
+      </article>
+    </section>
+    <section class="section" aria-labelledby="rates">
+      <header class="section-banner">
+        <h2 id="rates">Interest Rates &amp; Economy</h2>
+        <span>Market volatility · Positioning</span>
+      </header>
+
+      <article class="story" data-story="rates">
+        <h2 class="headline">Wall Street’s fear gauge halves in six sessions</h2>
+        <p class="dek">The VIX’s plunge from 40 to below 19 reflects an abrupt unwinding of hedges and could support equities in the months ahead.</p>
+        <p class="byline">Economy desk · CNBC report published 2 December 2026 at 18:09 GMT</p>
+        <p class="dropcap">The Cboe Volatility Index, Wall Street’s best-known measure of expected stock-market turbulence, touched 40 on 20 November before falling below 19 by the morning of 2 December. Its six-session collapse cut the so-called fear gauge by more than half. According to Macrotrends data cited by Charlie Bilello of Creative Planning, only one other period since the measure began had produced a decline that steep in six days.</p>
+        <p>The move was driven by a rapid unwinding of defensive positioning. Traders who had bought protection against a deeper sell-off were forced to reverse those hedges as equities rebounded. Market-makers bought thousands of S&P mini futures to manage the resulting options exposure. JC Parets of Stock Market Media called it a classic unwind, while VolSignals’ Matthew Nadel said the collapse in implied volatility supported the multi-day equity rally.</p>
+        <p>The numbers offer some historical comfort. Bilello found that after the 25 largest six-day declines in the VIX since 1990, the S&P 500 returned an average of 4.1% over the following three months, compared with 3% over all other periods. One year later, the average return was 17%, versus 13% across all other periods. The sample does not guarantee a repeat, but it shows that falling volatility has often coincided with stronger equity momentum.</p>
+        <p>The gauge is not a measure of economic health. It tracks option prices and expected swings in the S&P 500, not inflation, employment or interest rates. A low reading can reflect genuine calm or overconfidence and crowded positioning. Investors can become vulnerable if they treat a rapid decline as proof that the risks behind the original sell-off have disappeared, particularly when those risks include elevated valuations and uncertainty over the Federal Reserve.</p>
+        <p>For households and companies, the practical channel is financial conditions. A calmer market can lower issuing costs, support corporate confidence and make lenders more willing to take risk. It can also conceal fragility if it encourages fresh leverage. The VIX’s swing from panic to near-complacency in less than two weeks is therefore both a reason for relief and a warning that positioning can reverse as quickly as it recovered.</p>
+        <aside class="data-box" aria-label="VIX drawdown">
+          <h3>VIX drawdown</h3>
+          <dl><dt>VIX high</dt><dd>40</dd><dt>VIX level</dt><dd>below 19</dd><dt>Sessions</dt><dd>6</dd><dt>Average S&P return, next 3 months</dt><dd>4.1%</dd><dt>Average S&P return, next year</dt><dd>17%</dd></dl>
+          <small>CNBC report published 2 December 2026. Historical returns are conditional averages, not forecasts.</small>
+        </aside>
+        <p class="watch"><strong>What to watch —</strong> Watch whether the VIX stays below 20 while credit spreads and bond yields remain calm; a sharp rise in either would show that equity complacency is masking broader funding stress.</p>
+        <p class="source">Source: CNBC, “The ‘VIX’ just did something it hasn’t done in 40 years,” by Oliver Renick, published 2 December 2026 and read in full.</p>
+      </article>
+    </section>
+    <section class="section" aria-labelledby="world">
+      <header class="section-banner">
+        <h2 id="world">World</h2>
+        <span>NATO · Russia</span>
+      </header>
+
+      <article class="story" data-story="world">
+        <h2 class="headline">NATO warns Moscow that it will be stronger in a direct clash</h2>
+        <p class="dek">Mark Rutte says Russia knows the alliance’s red lines as Estonia closes its border and Russian drones strike central Kyiv.</p>
+        <p class="byline">World desk · Metro report published 2 December 2026 at 20:54 GMT</p>
+        <p class="dropcap">NATO Secretary-General Mark Rutte warned that Russia understands the alliance’s boundaries and would face a stronger opponent in a direct conflict. He said NATO deliberately keeps some Article 5 responses ambiguous so adversaries cannot calculate exactly where the line sits, but added that members retain every option for responding to hybrid attacks.</p>
+        <p>The remarks came as European governments tightened borders in response to suspected Russian sabotage. Estonia closed its land crossing with Russia for at least six months after intelligence warnings about arson and other plots. Latvia said it would increase security at its checkpoints without closing them. Finland has kept its 1,340-kilometre eastern border shut since late 2023 following accusations that Moscow directed asylum seekers toward the crossings.</p>
+        <p>Ukraine was again the centre of violence. Russian drones struck central Kyiv in daylight, damaging the National Opera and the German embassy. President Volodymyr Zelenskiy said eight people were confirmed killed as the attack continued through the day. The strike on cultural and diplomatic sites underscored that the war’s consequences reach beyond military targets.</p>
+        <p>Rutte’s warning is intended to deter escalation while reassuring eastern members that hybrid attacks will not be treated as isolated criminal incidents. It also reflects a difficult balance: NATO wants Moscow to know that sabotage and cyber operations carry consequences, but it does not want to publish a precise threshold that Russia could test just below.</p>
+        <p>The border closures show how quickly suspected intelligence operations can affect ordinary travel and commerce. They also create a new diplomatic front over migration and transport. For Ukraine’s allies, the challenge is to maintain unity as attacks move between the battlefield, critical infrastructure and political systems.</p>
+        <aside class="data-box" aria-label="NATO and Russia">
+          <h3>NATO and Russia</h3>
+          <dl><dt>NATO members</dt><dd>32</dd><dt>Estonia border closure</dt><dd>at least 6 months</dd><dt>Finland-Russia border length</dt><dd>about 1,340km</dd><dt>Killed in Kyiv attack</dt><dd>8 confirmed</dd><dt>Article 5 ambiguity</dt><dd>deliberate</dd></dl>
+          <small>Metro report published 2 December 2026, citing NATO, national officials and Zelenskiy.</small>
+        </aside>
+        <p class="watch"><strong>What to watch —</strong> Watch whether other Baltic states follow Estonia, whether Russia retaliates through cyber or transport networks, and whether NATO clarifies the consequences of hybrid attacks without exposing a precise red line.</p>
+        <p class="source">Source: Metro, “NATO warns Putin ‘we will be stronger than the Russians’,” published 2 December 2026 and read in full.</p>
+      </article>
+    </section>
+    <section class="section" aria-labelledby="us">
+      <header class="section-banner">
+        <h2 id="us">United States</h2>
+        <span>Food policy · Public health</span>
+      </header>
+
+      <article class="story" data-story="us">
+        <h2 class="headline">Washington defines ultraprocessed food for the first time</h2>
+        <p class="dek">The proposed standard could reshape school lunches and packaged-food sales, but manufacturers say it will confuse shoppers and raise prices.</p>
+        <p class="byline">US desk · CNBC report published 2 December 2026 at 21:28 GMT</p>
+        <p class="dropcap">The US government proposed the first federal definition of ultraprocessed foods, a step that could shape research, school meals and future labelling rules. Under the proposal, a food qualifies if it contains certified colours such as Red 40, low-calorie sweeteners, chemical preservatives or additives that alter flavour, sweetness or texture, unless a listed exception applies.</p>
+        <p>The definition was developed by the Department of Health and Human Services and the US Department of Agriculture. It includes carve-outs for infant formula, medical foods and products meeting the Food and Drug Administration’s definition of healthy. Foods that have been refrigerated, baked, fermented or juiced may not count as ultraprocessed. The public has 30 days to comment and the text could change.</p>
+        <p>The Consumer Brands Association criticised the approach, arguing that it captures more than 70% of the food supply without a credible scientific basis and focuses on processing instead of nutrients and overall diet. The industry group warned that consumers could become confused and grocery costs could rise. Food manufacturers already face weakening demand as shoppers move toward private-label and wellness-oriented brands.</p>
+        <p>The administration also proposed new school-lunch standards that ban artificial sweeteners and increase protein servings. Those rules could require companies such as General Mills to reformulate products or lose school contracts. The definition could later support mandatory front-of-pack warning labels, which the FDA previously estimated would impose billions of dollars of compliance costs and could reduce sales of some products.</p>
+        <p>Many manufacturers have already replaced artificial colours and introduced healthier extensions. Gatorade, M&Ms and Trix are among the brands that have adopted natural dyes, while companies have launched zero-sugar and high-protein versions of familiar products. The debate is therefore not simply over a label. It concerns how nutrition policy, marketing and the economics of packaged food will change if the government formalises a category that covers most supermarket shelves.</p>
+        <aside class="data-box" aria-label="Ultraprocessed-food proposal">
+          <h3>Ultraprocessed-food proposal</h3>
+          <dl><dt>Public comment period</dt><dd>30 days</dd><dt>Food supply potentially covered</dt><dd>more than 70%</dd><dt>Youth calories from ultraprocessed foods</dt><dd>61.9%</dd><dt>Prior youth share, 2017–18</dt><dd>65.5%</dd><dt>Support for labelling in survey</dt><dd>about 80%</dd></dl>
+          <small>CNBC report published 2 December 2026. The definition and school-meal standards are proposals, not final rules.</small>
+        </aside>
+        <p class="watch"><strong>What to watch —</strong> Watch the comment period and whether the final definition leads to front-of-pack labels or procurement rules that change recipes and prices rather than merely research terminology.</p>
+        <p class="source">Source: CNBC, “Trump administration proposes first definition for ultraprocessed foods, new school lunch rules,” by Amelia Lucas, published 2 December 2026 and read in full.</p>
+      </article>
+    </section>
+    <section class="section" aria-labelledby="uk">
+      <header class="section-banner">
+        <h2 id="uk">United Kingdom</h2>
+        <span>London · Planning</span>
+      </header>
+
+      <article class="story" data-story="uk">
+        <h2 class="headline">Westminster approves a two-floor Wetherspoons at Paddington</h2>
+        <p class="dek">The 238-seat venue will open beside the station with breakfast from 6.30am, although construction has not begun.</p>
+        <p class="byline">UK desk · Time Out London report published 2 December 2026 at 11:08 GMT</p>
+        <p class="dropcap">Westminster City Council has approved a new two-floor Wetherspoons at One Paddington Square in west London. The pub will occupy three retail units and accommodate 238 people across the ground floor and mezzanine. It will sit steps from Paddington station, one of London’s busiest interchange hubs and the terminus for Heathrow Express services.</p>
+        <p>The licence permits breakfast service from 6.30am daily, with alcohol sales beginning at 8am. That schedule is aimed at travellers, shift workers and early commuters as well as people visiting the station area later in the day. The application clears a major regulatory hurdle, but a Wetherspoon spokesperson said construction had not started, no opening date had been set and a name had not been chosen.</p>
+        <p>Paddington is already undergoing substantial commercial redevelopment around the station. Adding a large pub gives the area a prominent leisure tenant and could increase footfall in the evening, when the office and transport district is quieter than at rush hour. The venue will have more than 200 seats, making it capable of matching the passenger flows that pass through the station every day.</p>
+        <p>Wetherspoons is also preparing another central London site. The Benjamin Franklin will open on 2 March 2027 at 11 Strand, beside Charing Cross station and between Trafalgar Square and the station forecourt. It is expected to seat around 320 people across two floors and open from 7am until 11.30pm on weeknights, later on Friday and Saturday and until 10.30pm on Sundays.</p>
+        <p>The company first sought permission for the Strand location in 2024, but Westminster rejected the application after concerns about noise and disturbance to residents. The successful Paddington application shows how the council is balancing central London’s visitor economy with the concerns of people living nearby. A large pub can support the transport district, but late-night crowds, deliveries and waste create local costs as well as revenue.</p>
+        <aside class="data-box" aria-label="Paddington Wetherspoons">
+          <h3>Paddington Wetherspoons</h3>
+          <dl><dt>Capacity</dt><dd>238 people</dd><dt>Floors</dt><dd>2</dd><dt>Breakfast opening</dt><dd>6.30am</dd><dt>Alcohol sales start</dt><dd>8am</dd><dt>Strand pub capacity</dt><dd>about 320</dd><dt>Strand opening date</dt><dd>2 March 2027</dd></dl>
+          <small>Time Out London report published 2 December 2026. Construction at Paddington had not begun and no opening date was set.</small>
+        </aside>
+        <p class="watch"><strong>What to watch —</strong> Watch the construction timetable and any conditions on deliveries, outdoor space or late-night trading; those details will determine how much noise and congestion the venue adds around Paddington.</p>
+        <p class="source">Source: Time Out London, “A huge two-floor Wetherspoons pub has been approved for west London,” by Leonie Cooper, published 2 December 2026 and read in full.</p>
+      </article>
+    </section>
+    <footer>
+      <strong>Editorial note.</strong> Stories were selected only when the complete article could be read and its publication time checked. Figures retain their source dates and attribution. The Salesforce move was in extended trading, the food definitions remain proposals, and the NATO account is attributed to its secretary-general. No unverified political round-up was added merely to fill the UK section.
+    </footer>
+  </main>
+  <script>
+    (() => {
+      const root = document.documentElement;
+      const button = document.getElementById("theme-toggle");
+      const media = window.matchMedia("(prefers-color-scheme: dark)");
+      const current = () => root.dataset.theme || (media.matches ? "dark" : "light");
+      const label = () => { button.textContent = current() === "dark" ? "Light theme" : "Dark theme"; };
+      button.addEventListener("click", () => {
+        root.dataset.theme = current() === "dark" ? "light" : "dark";
+        label();
+      });
+      media.addEventListener("change", label);
+      label();
+    })();
+  </script>
+</body>
+</html>
