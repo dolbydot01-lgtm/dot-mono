@@ -151,6 +151,13 @@
       border-left: 3px solid #9bc7c0; border-radius: 0 8px 8px 0;
     }
     .answer p { margin: 5px 0; }
+    .answer .strategy {
+      margin: 4px 0 9px;
+      padding: 8px 10px;
+      color: #4c585f;
+      background: #eef4f3;
+      border-radius: 7px;
+    }
     .answer .final {
       margin-top: 10px; padding: 8px 11px; color: #204d47;
       background: var(--accent-soft); border-radius: 7px;
@@ -230,15 +237,15 @@
     <section class="section" id="limits">
       <div class="section-head">
         <h2><span class="section-no">一</span>极限计算</h2>
-        <p class="section-note">精细展开 · 递推渐近 · 调和和 · Riemann 和 · 含参积分</p>
       </div>
       <div class="problem-grid">
         <article class="problem">
-          <div class="problem-top"><span class="num">L01</span><span class="type">三角渐近</span></div>
+          <div class="problem-top"><span class="num">L01</span></div>
           <div class="question"><div class="display">\[
             \lim_{x\to0}\left(\frac1{x^2}-\frac1{\sin^2x}\right)
           \]</div></div>
           <details class="solution"><summary>查看解析</summary><div class="answer">
+            <p class="strategy"><strong>思路与技巧：</strong>这是“同阶无穷大相减”，通分后仍会抵掉 \(x^{-2}\) 与常数项，必须展开到四阶。计算时保留 \(\sin^2x\) 的首个修正项，成本最低；直接对两项分别做洛必达容易越算越乱。</p>
             <p>展开到四阶：</p>
             <div class="display">\[
               \sin^2x=\left(x-\frac{x^3}{6}+o(x^3)\right)^2
@@ -254,12 +261,13 @@
         </article>
 
         <article class="problem">
-          <div class="problem-top"><span class="num">L02</span><span class="type">二阶 Euler 修正项</span></div>
+          <div class="problem-top"><span class="num">L02</span></div>
           <div class="question"><div class="display">\[
             \lim_{x\to0}
             \frac{(1+x)^{1/x}-e+\frac e2x}{x^2}
           \]</div></div>
           <details class="solution"><summary>查看解析</summary><div class="answer">
+            <p class="strategy"><strong>思路与技巧：</strong>题目已经给出一阶修正 \(e-\frac e2x\)，所以要在 \(x^2\) 阶比较系数。把幂指函数先取对数化为普通指数，再套 \(e^u\) 的展开，可避免重复求导。</p>
             <p>写</p>
             <div class="display">\[
               (1+x)^{1/x}
@@ -277,12 +285,13 @@
         </article>
 
         <article class="problem">
-          <div class="problem-top"><span class="num">L03</span><span class="type">嵌套三角 · 七阶</span></div>
+          <div class="problem-top"><span class="num">L03</span></div>
           <div class="question"><div class="display">\[
             \lim_{x\to0}
             \frac{\tan(\sin x)-\sin(\tan x)}{x^7}
           \]</div></div>
           <details class="solution"><summary>查看解析</summary><div class="answer">
+            <p class="strategy"><strong>思路与技巧：</strong>两个函数在较低奇数阶的展开会完全抵消，真正的信息藏在七阶系数。先分别展开内、外函数，再只保留到 \(x^7\)，比连续洛必达七次更可靠。</p>
             <p>复合展开至七阶：</p>
             <div class="display">\[
               \tan(\sin x)
@@ -304,7 +313,7 @@
         </article>
 
         <article class="problem">
-          <div class="problem-top"><span class="num">L04</span><span class="type">递推数列渐近</span></div>
+          <div class="problem-top"><span class="num">L04</span></div>
           <div class="question">
             <p>设 \(x_1=1,\ x_{n+1}=\sin x_n\)。证明极限存在，并求</p>
             <div class="display">\[
@@ -312,6 +321,7 @@
             \]</div>
           </div>
           <details class="solution"><summary>查看解析</summary><div class="answer">
+            <p class="strategy"><strong>思路与技巧：</strong>先证明数列趋零，再利用“越靠近零，迭代减小的速度越慢”这一点。对 \(1/x_n^2\) 作差，可以把局部非线性迭代转化为近似等差增量，最后由 Cesàro 平均得到渐近式。</p>
             <p>当 \(x>0\) 时，\(0<\sin x<x\)，所以 \(\{x_n\}\) 单调递减且下有界，设极限为 \(\ell\)。由连续性，\(\ell=\sin\ell\)，故 \(\ell=0\)。</p>
             <p>令 \(a_n=x_n^{-2}\)。由带 Peano 余项的展开，</p>
             <div class="display">\[
@@ -330,11 +340,12 @@
         </article>
 
         <article class="problem">
-          <div class="problem-top"><span class="num">L05</span><span class="type">阶乘的 \(n\) 次根</span></div>
+          <div class="problem-top"><span class="num">L05</span></div>
           <div class="question"><div class="display">\[
             \lim_{n\to\infty}\left(\frac{n!}{n^n}\right)^{1/n}
           \]</div></div>
           <details class="solution"><summary>查看解析</summary><div class="answer">
+            <p class="strategy"><strong>思路与技巧：</strong>乘积或阶乘的 \(n\) 次根，优先取对数，把乘积转成和。随后把每一项写成 \(k/n\) 的函数，寻找积分区间；即使 \(0\) 处无定义，也不妨碍广义积分使用。</p>
             <p>设所求为 \(a_n\)。取对数：</p>
             <div class="display">\[
               \ln a_n
@@ -350,7 +361,7 @@
         </article>
 
         <article class="problem">
-          <div class="problem-top"><span class="num">L06</span><span class="type">调和和的二阶项</span></div>
+          <div class="problem-top"><span class="num">L06</span></div>
           <div class="question"><div class="display">\[
             \lim_{n\to\infty}
             n\left[
@@ -358,6 +369,7 @@
             \right]
           \]</div></div>
           <details class="solution"><summary>查看解析</summary><div class="answer">
+            <p class="strategy"><strong>思路与技巧：</strong>目标乘了 \(n\)，因此不能只使用 \(H_n=\ln n+\gamma+o(1)\)；必须看到 \(1/n\) 阶项。用调和数展开直接提取 \(H_{2n}-H_n\) 的 \(1/n\) 系数，是此类题最稳定的做法。</p>
             <p>记 \(H_n=\sum_{k=1}^n1/k\)，则题中和式为 \(H_{2n}-H_n\)。Euler 展开为</p>
             <div class="display">\[
               H_n=\ln n+\gamma+\frac1{2n}-\frac1{12n^2}+O(n^{-3}).
@@ -373,12 +385,13 @@
         </article>
 
         <article class="problem">
-          <div class="problem-top"><span class="num">L07</span><span class="type">反正切尾部</span></div>
+          <div class="problem-top"><span class="num">L07</span></div>
           <div class="question"><div class="display">\[
             \lim_{x\to+\infty}
             \left(\frac2\pi\arctan x\right)^x
           \]</div></div>
           <details class="solution"><summary>查看解析</summary><div class="answer">
+            <p class="strategy"><strong>思路与技巧：</strong>底数趋 \(1\)、指数趋于无穷，应取对数。关键是用 \(\arctan x+\arctan(1/x)=\pi/2\) 把底数改写为 \(1+\) 小量；若直接用原式求导，极限结构不够清楚。</p>
             <p>利用当 \(x>0\) 时 \(\arctan x+\arctan(1/x)=\pi/2\)：</p>
             <div class="display">\[
               \frac2\pi\arctan x
@@ -395,13 +408,14 @@
         </article>
 
         <article class="problem">
-          <div class="problem-top"><span class="num">L08</span><span class="type">非标准 Riemann 和</span></div>
+          <div class="problem-top"><span class="num">L08</span></div>
           <div class="question"><div class="display">\[
             \lim_{n\to\infty}
             \frac1n\sum_{k=1}^n
             \tan\frac{k\pi}{4n}
           \]</div></div>
           <details class="solution"><summary>查看解析</summary><div class="answer">
+            <p class="strategy"><strong>思路与技巧：</strong>先将和式整理成 \(\frac1n\sum f(k/n)\)，这一步决定积分区间和步长。出现 \(\tan\) 时往往不必先猜原函数，直接积分后再利用三角函数值化简。</p>
             <p>将和式视为 \(f(x)=\tan(\pi x/4)\) 在 \([0,1]\) 上的右端点 Riemann 和：</p>
             <div class="display">\[
               \lim_{n\to\infty}
@@ -419,12 +433,13 @@
         </article>
 
         <article class="problem">
-          <div class="problem-top"><span class="num">L09</span><span class="type">\(1^\infty\) 型</span></div>
+          <div class="problem-top"><span class="num">L09</span></div>
           <div class="question"><div class="display">\[
             \lim_{x\to0}
             \left(\frac{\sin x}{x}\right)^{1/(1-\cos x)}
           \]</div></div>
           <details class="solution"><summary>查看解析</summary><div class="answer">
+            <p class="strategy"><strong>思路与技巧：</strong>这是标准的 \(1^\infty\) 型。先取对数，再把指数分母与 \(\sin x/x\) 的首个非零偏差都展开到 \(x^2\)；不能把二者分别替换后直接相除而忽略对数的一阶展开。</p>
             <p>取对数。利用 \(\sin x/x=1-x^2/6+O(x^4)\) 与 \(1-\cos x=x^2/2+O(x^4)\)：</p>
             <div class="display">\[
               \frac{\ln(\sin x/x)}{1-\cos x}
@@ -437,7 +452,7 @@
         </article>
 
         <article class="problem">
-          <div class="problem-top"><span class="num">L10</span><span class="type">积分的高阶余项</span></div>
+          <div class="problem-top"><span class="num">L10</span></div>
           <div class="question"><div class="display">\[
             \lim_{x\to0}
             \frac{
@@ -446,6 +461,7 @@
             }{x^7}
           \]</div></div>
           <details class="solution"><summary>查看解析</summary><div class="answer">
+            <p class="strategy"><strong>思路与技巧：</strong>分母是 \(x^7\)，说明恰好要取到积分展开的 \(x^7\) 项。先展开被积函数，再逐项积分；前面写出的低阶项是用于精确抵消的，不能省略。</p>
             <p>展开被积函数：</p>
             <div class="display">\[
               e^{-t^2}=1-t^2+\frac{t^4}{2}-\frac{t^6}{6}+O(t^8).
@@ -465,11 +481,10 @@
     <section class="section" id="derivatives">
       <div class="section-head">
         <h2><span class="section-no">二</span>导数计算</h2>
-        <p class="section-note">含参积分 · 隐函数 · 参数方程 · 有理函数高阶导 · 奇点分析</p>
       </div>
       <div class="problem-grid">
         <article class="problem">
-          <div class="problem-top"><span class="num">D01</span><span class="type">积分变量统一</span></div>
+          <div class="problem-top"><span class="num">D01</span></div>
           <div class="question">
             <p>设</p>
             <div class="display">\[
@@ -478,6 +493,7 @@
             <p>求 \(F'(x)\)。</p>
           </div>
           <details class="solution"><summary>查看解析</summary><div class="answer">
+            <p class="strategy"><strong>思路与技巧：</strong>被积函数中的 \(x\) 与积分上限同时变化，直接套变上限公式会错。先令 \(u=xt\) 把参数从积分核中移走，再对普通变上限积分求导；还要单独检查 \(0\) 点。</p>
             <p>当 \(x\ne0\) 时令 \(u=xt\)，则 \(dt=du/x\)，</p>
             <div class="display">\[
               F(x)=\int_0^{x^3}\frac{\sin u}{u}\,du.
@@ -500,11 +516,12 @@
         </article>
 
         <article class="problem">
-          <div class="problem-top"><span class="num">D02</span><span class="type">隐函数二阶导</span></div>
+          <div class="problem-top"><span class="num">D02</span></div>
           <div class="question">
             <p>由 \(e^{xy}+y^2+x=2\) 确定 \(y=y(x)\)。求 \(y'(0)\) 与 \(y''(0)\)。</p>
           </div>
           <details class="solution"><summary>查看解析</summary><div class="answer">
+            <p class="strategy"><strong>思路与技巧：</strong>隐函数的高阶导不要从显式反解出发。每求导一次，立即代入定点以缩短计算；第二次求导时必须保留一次求导时产生的平方项，这是常见漏项位置。</p>
             <p>点 \((0,1)\) 满足方程。对 \(x\) 求导：</p>
             <div class="display">\[
               e^{xy}(y+xy')+2yy'+1=0. \tag{1}
@@ -525,7 +542,7 @@
         </article>
 
         <article class="problem">
-          <div class="problem-top"><span class="num">D03</span><span class="type">参数方程</span></div>
+          <div class="problem-top"><span class="num">D03</span></div>
           <div class="question">
             <div class="display">\[
               x=t+e^t,\qquad y=\sin t.
@@ -533,6 +550,7 @@
             <p>求 \(\dfrac{d^2y}{dx^2}\)。</p>
           </div>
           <details class="solution"><summary>查看解析</summary><div class="answer">
+            <p class="strategy"><strong>思路与技巧：</strong>参数方程的二阶导不是把 \(y''(t)/x''(t)\)。应先求 \(dy/dx\)，再对 \(t\) 求导并除以 \(dx/dt\)，体现“对 \(x\) 求导”的链式法则。</p>
             <p>先求一阶导数：</p>
             <div class="display">\[
               \frac{dy}{dx}
@@ -553,7 +571,7 @@
         </article>
 
         <article class="problem">
-          <div class="problem-top"><span class="num">D04</span><span class="type">广义幂函数</span></div>
+          <div class="problem-top"><span class="num">D04</span></div>
           <div class="question">
             <p>设 \(0<x<1\)，求导数：</p>
             <div class="display">\[
@@ -561,6 +579,7 @@
             \]</div>
           </div>
           <details class="solution"><summary>查看解析</summary><div class="answer">
+            <p class="strategy"><strong>思路与技巧：</strong>底数和指数都含 \(x\)，取对数可把乘法分成两项。分别处理 \(\ln(\arcsin x)\) 与 \(\ln(1+x)\) 的链式导数，最后再乘回原函数。</p>
             <p>两边取对数：</p>
             <div class="display">\[
               \ln y=\ln(1+x)\ln(\arcsin x).
@@ -582,11 +601,12 @@
         </article>
 
         <article class="problem">
-          <div class="problem-top"><span class="num">D05</span><span class="type">有理函数 \(n\) 阶导</span></div>
+          <div class="problem-top"><span class="num">D05</span></div>
           <div class="question">
             <p>设 \(y=\dfrac{x}{1-x^2}\)，求 \(y^{(n)}\)。</p>
           </div>
           <details class="solution"><summary>查看解析</summary><div class="answer">
+            <p class="strategy"><strong>思路与技巧：</strong>有理函数求 \(n\) 阶导，先做部分分式，把分母不同的因子拆开。之后利用 \(\frac1{1-x}\) 的导数规律；注意 \(\frac1{1+x}\) 每次求导会产生 \((-1)^n\)。</p>
             <p>部分分式：</p>
             <div class="display">\[
               \frac{x}{1-x^2}
@@ -613,7 +633,7 @@
         </article>
 
         <article class="problem">
-          <div class="problem-top"><span class="num">D06</span><span class="type">齐次积分</span></div>
+          <div class="problem-top"><span class="num">D06</span></div>
           <div class="question">
             <p>设</p>
             <div class="display">\[
@@ -622,6 +642,7 @@
             <p>求 \(F'(x)\)。</p>
           </div>
           <details class="solution"><summary>查看解析</summary><div class="answer">
+            <p class="strategy"><strong>思路与技巧：</strong>被积式和上限都依赖 \(x\)，但用 \(t=xu\) 可把积分化成“常数乘 \(x^2\)”。先做齐次代换，再做变上限求导，比直接套含参积分公式更简洁。</p>
             <p>令 \(t=xu\)，则 \(dt=x\,du\)，且</p>
             <div class="display">\[
               \sqrt[3]{x^3-t^3}
@@ -639,7 +660,7 @@
         </article>
 
         <article class="problem">
-          <div class="problem-top"><span class="num">D07</span><span class="type">Leibniz 积分公式</span></div>
+          <div class="problem-top"><span class="num">D07</span></div>
           <div class="question">
             <p>设</p>
             <div class="display">\[
@@ -648,6 +669,7 @@
             <p>求 \(F'(x)\)。</p>
           </div>
           <details class="solution"><summary>查看解析</summary><div class="answer">
+            <p class="strategy"><strong>思路与技巧：</strong>这是 Leibniz 积分公式的典型场景：边界贡献与被积函数内部的参数偏导都要计入。令被积函数为 \(g(x,t)=e^{-xt^2}\)，则 \(F'(x)=g(x,x)+\int_0^xg_xdt\)。</p>
             <p>被积函数同时依赖 \(x\)，且上限也依赖 \(x\)。由 Leibniz 公式，</p>
             <div class="display">\[
               F'(x)
@@ -664,7 +686,7 @@
         </article>
 
         <article class="problem">
-          <div class="problem-top"><span class="num">D08</span><span class="type">三重幂塔</span></div>
+          <div class="problem-top"><span class="num">D08</span></div>
           <div class="question">
             <p>设 \(x>0\)，求导数：</p>
             <div class="display">\[
@@ -672,6 +694,7 @@
             \]</div>
           </div>
           <details class="solution"><summary>查看解析</summary><div class="answer">
+            <p class="strategy"><strong>思路与技巧：</strong>三层幂塔不能直接套 \(x^a\) 的公式；必须从最外层开始取对数。化简时先求 \(x^x\) 的导数，再把 \(x^x\ln x\) 的导数写成两项，最后把 \(y\) 乘回。</p>
             <p>取对数：</p>
             <div class="display">\[
               \ln y=x^x\ln x.
@@ -691,12 +714,13 @@
         </article>
 
         <article class="problem">
-          <div class="problem-top"><span class="num">D09</span><span class="type">反函数二阶导</span></div>
+          <div class="problem-top"><span class="num">D09</span></div>
           <div class="question">
             <p>设 \(f(x)=x+\sin x\)，反函数为 \(g=f^{-1}\)。求
             \(g'(\frac\pi2+1)\) 与 \(g''(\frac\pi2+1)\)。</p>
           </div>
           <details class="solution"><summary>查看解析</summary><div class="answer">
+            <p class="strategy"><strong>思路与技巧：</strong>反函数求导先从 \(f\) 的函数值反查原变量，再使用 \(g'=1/f'\) 和 \(g''=-f''/(f')^3\)。务必确认 \(f'\) 在对应点非零。</p>
             <p>因为 \(f(\pi/2)=\pi/2+1\)，所以对应点处的自变量为 \(x=\pi/2\)。并且</p>
             <div class="display">\[
               f'(\pi/2)=1+\cos\frac\pi2=1,\qquad
@@ -715,7 +739,7 @@
         </article>
 
         <article class="problem">
-          <div class="problem-top"><span class="num">D10</span><span class="type">奇异振荡函数的可导性</span></div>
+          <div class="problem-top"><span class="num">D10</span></div>
           <div class="question">
             <p>设</p>
             <div class="display">\[
@@ -728,6 +752,7 @@
             <p>分别求使 \(f'(0)\) 存在、以及 \(f'\) 在 \(x=0\) 处连续的参数 \(\alpha\) 范围。</p>
           </div>
           <details class="solution"><summary>查看解析</summary><div class="answer">
+            <p class="strategy"><strong>思路与技巧：</strong>这里的关键不是机械求导，而是抓住幂函数因子与振荡因子谁占优势。先用 \(f'(0)\) 的极限定义得到存在门槛，再考察 \(x\ne0\) 时导数表达式中的振荡项是否趋于零。</p>
             <p>按定义：</p>
             <div class="display">\[
               \frac{f(x)-f(0)}x
@@ -751,15 +776,15 @@
     <section class="section" id="integrals">
       <div class="section-head">
         <h2><span class="section-no">三</span>积分计算</h2>
-        <p class="section-note">有理化 · 对称与换元 · 参数积分 · 反常积分 · 级数求值</p>
       </div>
       <div class="problem-grid">
         <article class="problem">
-          <div class="problem-top"><span class="num">I01</span><span class="type">四次分式</span></div>
+          <div class="problem-top"><span class="num">I01</span></div>
           <div class="question"><div class="display">\[
             \int\frac{dx}{1+x^4}
           \]</div></div>
           <details class="solution"><summary>查看解析</summary><div class="answer">
+            <p class="strategy"><strong>思路与技巧：</strong>\(1+x^4\) 没有实根，不能拆成一次因式；应将它配成两个不可约二次式。拆分之后，对数项负责覆盖一次项、arctan 项负责覆盖剩余常数项，最后可用求导快速验算。</p>
             <p>作分解</p>
             <div class="display">\[
               \frac2{1+x^4}
@@ -783,11 +808,12 @@
         </article>
 
         <article class="problem">
-          <div class="problem-top"><span class="num">I02</span><span class="type">对称分子</span></div>
+          <div class="problem-top"><span class="num">I02</span></div>
           <div class="question"><div class="display">\[
             \int\frac{x^2+1}{x^4+1}\,dx
           \]</div></div>
           <details class="solution"><summary>查看解析</summary><div class="answer">
+            <p class="strategy"><strong>思路与技巧：</strong>分子和分母关于 \(x\mapsto1/x\) 的结构相配时，考虑同除 \(x^2\)。这样 \(1+x^{-2}\,dx\) 正好成为 \(d(x-1/x)\)，分母也随之化为平方加常数。</p>
             <p>分子、分母同除以 \(x^2\)：</p>
             <div class="display">\[
               \frac{x^2+1}{x^4+1}
@@ -807,11 +833,12 @@
         </article>
 
         <article class="problem">
-          <div class="problem-top"><span class="num">I03</span><span class="type">六次分式</span></div>
+          <div class="problem-top"><span class="num">I03</span></div>
           <div class="question"><div class="display">\[
             \int\frac{x^2+1}{x^4+x^2+1}\,dx
           \]</div></div>
           <details class="solution"><summary>查看解析</summary><div class="answer">
+            <p class="strategy"><strong>思路与技巧：</strong>先因式分解，不要急着使用万能代换。两个二次因子只差 \(x\) 的符号，利用对称性各取一半，可把长除法化为两个配方 arctan。</p>
             <p>因式分解：</p>
             <div class="display">\[
               x^4+x^2+1=(x^2+x+1)(x^2-x+1).
@@ -838,11 +865,12 @@
         </article>
 
         <article class="problem">
-          <div class="problem-top"><span class="num">I04</span><span class="type">经典对数积分</span></div>
+          <div class="problem-top"><span class="num">I04</span></div>
           <div class="question"><div class="display">\[
             \int_0^{\pi/2}\ln(\sin x)\,dx
           \]</div></div>
           <details class="solution"><summary>查看解析</summary><div class="answer">
+            <p class="strategy"><strong>思路与技巧：</strong>经典对数三角积分的关键是利用 \(x\mapsto\pi/2-x\) 的对称性，将 \(\sin x\) 与 \(\cos x\) 的积分联系起来；再用倍角公式把 \(\sin x\cos x\) 换成 \(\sin 2x\)。换元后积分限要相应处理。</p>
             <p>记 \(I=\int_0^{\pi/2}\ln(\sin x)dx\)，
             \(J=\int_0^{\pi/2}\ln(\cos x)dx\)。作 \(x=\pi/2-t\) 得 \(I=J\)。</p>
             <p>因此</p>
@@ -860,11 +888,12 @@
         </article>
 
         <article class="problem">
-          <div class="problem-top"><span class="num">I05</span><span class="type">三角换元与对称</span></div>
+          <div class="problem-top"><span class="num">I05</span></div>
           <div class="question"><div class="display">\[
             \int_0^1\frac{\ln(1+x)}{1+x^2}\,dx
           \]</div></div>
           <details class="solution"><summary>查看解析</summary><div class="answer">
+            <p class="strategy"><strong>思路与技巧：</strong>看到 \(1+x^2\) 首先想到 \(x=\tan\theta\)。代换后会出现 \(1+\tan\theta\)，把它写成 \(\sqrt2\cos(\theta-\pi/4)/\cos\theta\)，再利用余弦对数积分的对称抵消。</p>
             <p>令 \(x=\tan\theta\)，则</p>
             <div class="display">\[
               I=\int_0^{\pi/4}\ln(1+\tan\theta)d\theta.
@@ -886,11 +915,12 @@
         </article>
 
         <article class="problem">
-          <div class="problem-top"><span class="num">I06</span><span class="type">分母配方</span></div>
+          <div class="problem-top"><span class="num">I06</span></div>
           <div class="question"><div class="display">\[
             \int_0^{\pi/4}\frac{x}{1+\sin2x}\,dx
           \]</div></div>
           <details class="solution"><summary>查看解析</summary><div class="answer">
+            <p class="strategy"><strong>思路与技巧：</strong>分母 \(1+\sin2x\) 可配方为 \((\sin x+\cos x)^2\)，从而改写成 \(\sec^2(x-\pi/4)\)。平移后原积分拆成一个倍数项和一个 \(\sec^2\) 积分，常数项会相消。</p>
             <p>利用 \(1+\sin2x=(\sin x+\cos x)^2\)，有</p>
             <div class="display">\[
               \frac1{1+\sin2x}
@@ -907,7 +937,7 @@
         </article>
 
         <article class="problem">
-          <div class="problem-top"><span class="num">I07</span><span class="type">含参积分</span></div>
+          <div class="problem-top"><span class="num">I07</span></div>
           <div class="question">
             <p>设 \(a,b>-1\)。计算</p>
             <div class="display">\[
@@ -915,6 +945,7 @@
             \]</div>
           </div>
           <details class="solution"><summary>查看解析</summary><div class="answer">
+            <p class="strategy"><strong>思路与技巧：</strong>积分号内出现两个幂函数的差除以 \(\ln x\)，这是典型的“把商转成参数积分”结构。将差用参数 \(s\in[a,b]\) 表示后交换积分次序，原来的难点就被化为 \(\int_0^1x^sdx\)。</p>
             <p>利用</p>
             <div class="display">\[
               \frac{x^a-x^b}{\ln x}
@@ -933,11 +964,12 @@
         </article>
 
         <article class="problem">
-          <div class="problem-top"><span class="num">I08</span><span class="type">反常积分 · 级数</span></div>
+          <div class="problem-top"><span class="num">I08</span></div>
           <div class="question"><div class="display">\[
             \int_0^{+\infty}\frac{\ln x}{x^2-1}\,dx
           \]</div></div>
           <details class="solution"><summary>查看解析</summary><div class="answer">
+            <p class="strategy"><strong>思路与技巧：</strong>先观察到 \(x=1\) 处是可去奇点，再寻找 \(x\mapsto1/x\) 的自对称性，把无穷区间压回单位区间。单位区间上再用几何级数展开，并用 \(\int_0^1x^{2n}(-\ln x)\) 的标准值。</p>
             <p>在 \(x=1\) 处补定义为 \(\ln x/(x^2-1)\to1/2\)。令 \(x=1/t\) 可证
             \([1,+\infty)\) 上积分等于 \((0,1]\) 上积分，因此</p>
             <div class="display">\[
@@ -956,11 +988,12 @@
         </article>
 
         <article class="problem">
-          <div class="problem-top"><span class="num">I09</span><span class="type">权函数对称</span></div>
+          <div class="problem-top"><span class="num">I09</span></div>
           <div class="question"><div class="display">\[
             \int_0^{\pi/2}\frac{x}{\sin x+\cos x}\,dx
           \]</div></div>
           <details class="solution"><summary>查看解析</summary><div class="answer">
+            <p class="strategy"><strong>思路与技巧：</strong>被积函数中 \(x/(\sin x+\cos x)\) 的“权”在 \(\pi/2-x\) 变换下会变成 \((\pi/2-x)\)，与原积分相加可以消去难处理的部分，只剩分母积分。</p>
             <p>令原积分为 \(I\)，作 \(x=\pi/2-t\)：</p>
             <div class="display">\[
               I=\frac\pi2\int_0^{\pi/2}
@@ -982,11 +1015,12 @@
         </article>
 
         <article class="problem">
-          <div class="problem-top"><span class="num">I10</span><span class="type">对数权级数积分</span></div>
+          <div class="problem-top"><span class="num">I10</span></div>
           <div class="question"><div class="display">\[
             \int_0^1\frac{x\ln x}{1+x^2}\,dx
           \]</div></div>
           <details class="solution"><summary>查看解析</summary><div class="answer">
+            <p class="strategy"><strong>思路与技巧：</strong>先令 \(u=x^2\) 把当前积分化成 \(\ln u/(1+u)\) 的形式，再用几何级数把分母去掉。由于 \(u=1\) 处不展开但仍可逐项积分，最后利用交错平方和得到常数。</p>
             <p>令 \(u=x^2\)，则 \(x\,dx=du/2\)、\(\ln x=\frac12\ln u\)，所以</p>
             <div class="display">\[
               I=\frac14\int_0^1\frac{\ln u}{1+u}\,du.
@@ -1010,15 +1044,15 @@
     <section class="section" id="ode">
       <div class="section-head">
         <h2><span class="section-no">四</span>微分方程</h2>
-        <p class="section-note">恰当方程 · 一阶线性 · Bernoulli · Clairaut · 二阶共振</p>
       </div>
       <div class="problem-grid">
         <article class="problem wide">
-          <div class="problem-top"><span class="num">O01</span><span class="type">恰当方程</span></div>
+          <div class="problem-top"><span class="num">O01</span></div>
           <div class="question"><div class="display">\[
             (e^x\sin y+2x)\,dx+(e^x\cos y+2y)\,dy=0
           \]</div></div>
           <details class="solution"><summary>查看解析</summary><div class="answer">
+            <p class="strategy"><strong>思路与技巧：</strong>这是恰当方程的典型判断：先比较 \(M_y\) 与 \(N_x\)。判断通过后，不必套机械公式，直接观察一个同时满足 \(u_x=M,\ u_y=N\) 的势函数。</p>
             <p>记 \(M=e^x\sin y+2x,\ N=e^x\cos y+2y\)。则</p>
             <div class="display">\[
               M_y=e^x\cos y=N_x,
@@ -1034,11 +1068,12 @@
         </article>
 
         <article class="problem wide">
-          <div class="problem-top"><span class="num">O02</span><span class="type">一阶变系数线性</span></div>
+          <div class="problem-top"><span class="num">O02</span></div>
           <div class="question"><div class="display">\[
             x^2y'+(1-2x)y=x^2,\qquad x>0.
           \]</div></div>
           <details class="solution"><summary>查看解析</summary><div class="answer">
+            <p class="strategy"><strong>思路与技巧：</strong>先除以 \(x^2\) 化为标准线性方程。积分因子会化成 \(x^{-2}e^{-1/x}\)，注意到 \(e^{-1/x}\) 的导数恰好含 \(1/x^2\)，积分时可直接逆用链式法则。</p>
             <p>标准形式为</p>
             <div class="display">\[
               y'+\left(\frac1{x^2}-\frac2x\right)y=1.
@@ -1062,11 +1097,12 @@
         </article>
 
         <article class="problem wide">
-          <div class="problem-top"><span class="num">O03</span><span class="type">Bernoulli</span></div>
+          <div class="problem-top"><span class="num">O03</span></div>
           <div class="question"><div class="display">\[
             y'+\frac yx=y^2\ln x,\qquad y(1)=2\quad(x>0).
           \]</div></div>
           <details class="solution"><summary>查看解析</summary><div class="answer">
+            <p class="strategy"><strong>思路与技巧：</strong>出现 \(y^2\) 时尝试 \(u=1/y\)，把非线性项变成线性项。求解后必须用初值确定常数，并根据 \(1-\ln^2x\ne0\) 与 \(x>0\) 写出包含初值点的最大定义区间。</p>
             <p>令 \(u=1/y\)，方程化为</p>
             <div class="display">\[
               u'-\frac ux=-\ln x.
@@ -1083,13 +1119,14 @@
         </article>
 
         <article class="problem wide">
-          <div class="problem-top"><span class="num">O04</span><span class="type">Clairaut 方程</span></div>
+          <div class="problem-top"><span class="num">O04</span></div>
           <div class="question"><div class="display">\[
             y=xy'+\sqrt{1+(y')^2}
           \]</div>
             <p>求通解，并求除通解外的包络型奇解。</p>
           </div>
           <details class="solution"><summary>查看解析</summary><div class="answer">
+            <p class="strategy"><strong>思路与技巧：</strong>这是 Clairaut 型。令 \(p=y'\)，对两边关于 \(x\) 求导，会出现因子 \(p'\)。令 \(p'=0\) 得到一直线族；令另一因子为零得到包络参数，再消去 \(p\) 得到奇解。</p>
             <p>令 \(p=y'\)。对 \(y=xp+\sqrt{1+p^2}\) 关于 \(x\) 求导：</p>
             <div class="display">\[
               p=p+xp'+\frac{p}{\sqrt{1+p^2}}p'.
@@ -1115,12 +1152,13 @@
         </article>
 
         <article class="problem wide">
-          <div class="problem-top"><span class="num">O05</span><span class="type">二阶共振</span></div>
+          <div class="problem-top"><span class="num">O05</span></div>
           <div class="question"><div class="display">\[
             y''-2y'+2y=e^x\sin x,\qquad
             y(0)=1,\quad y'(0)=0.
           \]</div></div>
           <details class="solution"><summary>查看解析</summary><div class="answer">
+            <p class="strategy"><strong>思路与技巧：</strong>先解特征方程，发现右端与齐次解同频，故需要乘 \(x\) 的共振特解。把方程设成 \(y=e^xY=xY'\) 可以把共轭特征根化成 \(Y''+Y=\sin x\)，既减少代数错误，也直接暴露共振。</p>
             <p>特征根为 \(1\pm i\)，齐次解</p>
             <div class="display">\[
               y_h=e^x(C_1\cos x+C_2\sin x).
@@ -1149,11 +1187,10 @@
     <section class="section" id="proofs">
       <div class="section-head">
         <h2><span class="section-no">五</span>微积分定理证明</h2>
-        <p class="section-note">Rolle · Cauchy 中值 · Taylor 余项 · 积分中值 · 双区间 Lagrange</p>
       </div>
       <div class="problem-grid">
         <article class="problem wide">
-          <div class="problem-top"><span class="num">P01</span><span class="type">Rolle 定理的连续使用</span></div>
+          <div class="problem-top"><span class="num">P01</span></div>
           <div class="question">
             <p>设 \(f\) 在 \([0,1]\) 上连续，在 \((0,1)\) 内二阶可导，且
             \(f(0)=f(1)=0,\ \displaystyle\int_0^1f(x)dx=0\)。证明：存在
@@ -1161,6 +1198,7 @@
           </div>
           <div class="work-space" role="textbox" aria-label="P01 证明作答区"><span class="work-label">证明作答区</span></div>
           <details class="solution"><summary>查看解析</summary><div class="answer">
+            <p class="strategy"><strong>思路与技巧：</strong>积分条件提示构造变上限积分 \(F\)，因为 \(F(0)=F(1)=0\) 可以触发 Rolle。随后分别对 \(f\) 的两段使用 Rolle，再对 \(f'\) 使用一次 Rolle，得到二阶导数的零点。</p>
             <p>令 \(F(x)=\int_0^xf(t)dt\)。则 \(F(0)=F(1)=0\)。由 Rolle 定理，存在
             \(c\in(0,1)\)，使 \(F'(c)=f(c)=0\)。</p>
             <p>于是 \(f(0)=f(c)=0\)，对 \(f\) 在 \([0,c]\) 上用 Rolle 定理，存在
@@ -1174,7 +1212,7 @@
         </article>
 
         <article class="problem wide">
-          <div class="problem-top"><span class="num">P02</span><span class="type">Cauchy 中值定理</span></div>
+          <div class="problem-top"><span class="num">P02</span></div>
           <div class="question">
             <p>设 \(0<a<b\)，\(f\) 在 \([a,b]\) 上连续、在 \((a,b)\) 内可导。证明：存在
             \(\xi\in(a,b)\)，使</p>
@@ -1184,6 +1222,7 @@
           </div>
           <div class="work-space" role="textbox" aria-label="P02 证明作答区"><span class="work-label">证明作答区</span></div>
           <details class="solution"><summary>查看解析</summary><div class="answer">
+            <p class="strategy"><strong>思路与技巧：</strong>目标式中出现 \(\ln(b/a)\)，提示把 \(g(x)=\ln x\) 与 \(f\) 配对使用 Cauchy 中值定理。关键是先验证 \(g'(x)\ne0\)，再整理 \(\xi\) 带来的额外因子。</p>
             <p>取 \(g(x)=\ln x\)。在 \([a,b]\) 上，\(f,g\) 均连续且在 \((a,b)\) 内可导，并且
             \(g'(x)=1/x\ne0\)。</p>
             <p>由 Cauchy 中值定理，存在 \(\xi\in(a,b)\)，使</p>
@@ -1197,7 +1236,7 @@
         </article>
 
         <article class="problem wide">
-          <div class="problem-top"><span class="num">P03</span><span class="type">带余项 Taylor / 插值余项</span></div>
+          <div class="problem-top"><span class="num">P03</span></div>
           <div class="question">
             <p>设 \(f\) 在 \([0,1]\) 上二阶可导，\(f(0)=f(1)=0\)，且
             \(|f''(x)|\le2\)。证明：对任意 \(x\in[0,1]\)，</p>
@@ -1207,6 +1246,7 @@
           </div>
           <div class="work-space" role="textbox" aria-label="P03 证明作答区"><span class="work-label">证明作答区</span></div>
           <details class="solution"><summary>查看解析</summary><div class="answer">
+            <p class="strategy"><strong>思路与技巧：</strong>这是用插值余项控制函数值。固定 \(x\)，构造 \(H(t)=f(t)-At(t-1)\)，并选择 \(A\) 使 \(H(x)=0\)。于是 \(H\) 有三个零点，连续使用两次 Rolle 就能把 \(A\) 与某个 \(f''(\xi)\) 联系起来。</p>
             <p>端点 \(x=0,1\) 时结论显然。固定 \(x\in(0,1)\)，令</p>
             <div class="display">\[
               A=\frac{f(x)}{x(x-1)},\qquad
@@ -1229,7 +1269,7 @@
         </article>
 
         <article class="problem wide">
-          <div class="problem-top"><span class="num">P04</span><span class="type">积分中值定理与极限</span></div>
+          <div class="problem-top"><span class="num">P04</span></div>
           <div class="question">
             <p>设 \(f\) 在 \([0,1]\) 上连续。证明：</p>
             <div class="display">\[
@@ -1239,6 +1279,7 @@
           </div>
           <div class="work-space" role="textbox" aria-label="P04 证明作答区"><span class="work-label">证明作答区</span></div>
           <details class="solution"><summary>查看解析</summary><div class="answer">
+            <p class="strategy"><strong>思路与技巧：</strong>\(x^n\) 的质量随 \(n\) 增大集中在 \(x=1\) 附近。先剥离 \(f(1)\)，再按“远离 \(1\) 的部分”和“靠近 \(1\) 的部分”分区间：前者用幂衰减压掉，后者用连续性和积分中值思想控制。</p>
             <p>先注意</p>
             <div class="display">\[
               n\int_0^1x^n\,dx=\frac n{n+1}\to1.
@@ -1270,7 +1311,7 @@
         </article>
 
         <article class="problem wide">
-          <div class="problem-top"><span class="num">P05</span><span class="type">双区间 Lagrange 中值定理</span></div>
+          <div class="problem-top"><span class="num">P05</span></div>
           <div class="question">
             <p>设 \(f\) 在 \([0,1]\) 上连续，在 \((0,1)\) 内可导，
             \(f(0)=0,\ f(1)=1\)。证明：存在不同的
@@ -1281,6 +1322,7 @@
           </div>
           <div class="work-space" role="textbox" aria-label="P05 证明作答区"><span class="work-label">证明作答区</span></div>
           <details class="solution"><summary>查看解析</summary><div class="answer">
+            <p class="strategy"><strong>思路与技巧：</strong>把区间从 \(1/2\) 处切开，是组合两个增量关系的关键。左半段贡献 \(2f(1/2)\)，右半段贡献 \(2(1-f(1/2))\)，相加时未知量自动消去；两个中值点又落在互不相交的区间内。</p>
             <p>在 \([0,1/2]\) 上用 Lagrange 中值定理，存在
             \(\xi\in(0,1/2)\)，使</p>
             <div class="display">\[
