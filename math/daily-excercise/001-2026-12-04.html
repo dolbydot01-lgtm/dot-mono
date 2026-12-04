@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>高等数学每日练习 · 2026-12-04</title>
+  <title>高等数学竞赛强化练习 · 2026-12-04</title>
   <script>
     window.MathJax = {
       tex: {
@@ -11,8 +11,7 @@
         displayMath: [['\\[', '\\]']],
         tags: 'none'
       },
-      svg: { fontCache: 'global' },
-      options: { skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre'] }
+      svg: { fontCache: 'global' }
     };
   </script>
   <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
@@ -21,690 +20,444 @@
       --ink: #18212b;
       --muted: #66717d;
       --paper: #fffdf9;
-      --surface: #ffffff;
+      --surface: #fff;
       --accent: #176b63;
       --accent-soft: #e8f3f1;
-      --accent-2: #bb5a35;
+      --accent-2: #b45634;
       --line: #dbe2e5;
-      --warm-line: #eadfd5;
       --shadow: 0 14px 40px rgba(24, 33, 43, .08);
-      --radius: 16px;
       --content: 1120px;
     }
-
     * { box-sizing: border-box; }
-
     html { scroll-behavior: smooth; }
-
     body {
       margin: 0;
       color: var(--ink);
       background:
-        radial-gradient(circle at 8% 0%, rgba(23, 107, 99, .09), transparent 27rem),
+        radial-gradient(circle at 8% 0%, rgba(23, 107, 99, .10), transparent 27rem),
         linear-gradient(180deg, #f7f5ef 0, #fbfaf6 22rem, #f7f8f6 100%);
       font-family: "Noto Serif SC", "Songti SC", "STSong", "SimSun", serif;
       line-height: 1.78;
-      text-rendering: optimizeLegibility;
     }
-
-    a { color: var(--accent); }
-
     .toolbar {
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      max-width: var(--content);
-      margin: 0 auto;
-      padding: 12px 22px;
-      background: rgba(255, 253, 249, .92);
-      border-bottom: 1px solid rgba(219, 226, 229, .86);
+      position: sticky; top: 0; z-index: 20;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+      max-width: var(--content); margin: 0 auto; padding: 12px 22px;
+      background: rgba(255,253,249,.93); border-bottom: 1px solid rgba(219,226,229,.9);
       backdrop-filter: blur(14px);
     }
-
     .toolbar-title {
-      overflow: hidden;
-      color: var(--muted);
-      font: 600 13px/1.4 ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      letter-spacing: .08em;
-      text-overflow: ellipsis;
-      white-space: nowrap;
+      overflow: hidden; color: var(--muted);
+      font: 600 13px/1.4 ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+      letter-spacing: .08em; text-overflow: ellipsis; white-space: nowrap;
     }
-
-    .toolbar-actions {
-      display: flex;
-      flex: 0 0 auto;
-      gap: 8px;
-    }
-
+    .toolbar-actions { display: flex; flex: 0 0 auto; gap: 8px; }
     button {
-      padding: 8px 14px;
-      color: var(--accent);
-      font: 600 13px/1.4 ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      background: var(--surface);
-      border: 1px solid #c9d9d6;
-      border-radius: 999px;
-      cursor: pointer;
-      transition: transform .16s ease, background .16s ease, box-shadow .16s ease;
+      padding: 8px 14px; color: var(--accent);
+      font: 600 13px/1.4 ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+      background: var(--surface); border: 1px solid #c9d9d6; border-radius: 999px; cursor: pointer;
     }
-
-    button:hover {
-      transform: translateY(-1px);
-      background: var(--accent-soft);
-      box-shadow: 0 5px 16px rgba(23, 107, 99, .11);
-    }
-
-    .hero {
-      max-width: var(--content);
-      margin: 0 auto;
-      padding: 66px 22px 34px;
-    }
-
+    button:hover { background: var(--accent-soft); }
+    .hero { max-width: var(--content); margin: 0 auto; padding: 64px 22px 34px; }
     .eyebrow {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      margin: 0 0 12px;
-      color: var(--accent);
-      font: 700 12px/1.4 ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      letter-spacing: .16em;
-      text-transform: uppercase;
+      display: flex; align-items: center; gap: 10px; margin: 0 0 12px; color: var(--accent);
+      font: 700 12px/1.4 ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+      letter-spacing: .16em; text-transform: uppercase;
     }
-
-    .eyebrow::before {
-      width: 34px;
-      height: 2px;
-      content: "";
-      background: var(--accent);
-    }
-
+    .eyebrow::before { width: 34px; height: 2px; content: ""; background: var(--accent); }
     h1 {
-      max-width: 900px;
-      margin: 0;
-      font-size: clamp(34px, 5vw, 62px);
-      font-weight: 800;
-      line-height: 1.13;
-      letter-spacing: -.035em;
+      max-width: 920px; margin: 0; font-size: clamp(34px,5vw,62px);
+      font-weight: 800; line-height: 1.13; letter-spacing: -.035em;
     }
-
-    .subtitle {
-      max-width: 780px;
-      margin: 18px 0 28px;
-      color: #53616c;
-      font-size: 17px;
-    }
-
-    .meta {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-
+    .subtitle { max-width: 810px; margin: 18px 0 28px; color: #53616c; font-size: 17px; }
+    .meta { display: flex; flex-wrap: wrap; gap: 10px; }
     .meta span {
-      padding: 7px 13px;
-      color: #48545e;
-      font: 600 13px/1.35 ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      background: rgba(255, 255, 255, .78);
-      border: 1px solid var(--line);
-      border-radius: 999px;
+      padding: 7px 13px; color: #48545e;
+      font: 600 13px/1.35 ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+      background: rgba(255,255,255,.78); border: 1px solid var(--line); border-radius: 999px;
     }
-
-    main {
-      max-width: var(--content);
-      margin: 0 auto;
-      padding: 0 22px 72px;
-    }
-
+    main { max-width: var(--content); margin: 0 auto; padding: 0 22px 72px; }
     .guide {
-      display: grid;
-      grid-template-columns: 1.25fr .75fr;
-      gap: 22px;
-      margin: 18px 0 34px;
-      padding: 24px 26px;
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      box-shadow: var(--shadow);
+      display: grid; grid-template-columns: 1.25fr .75fr; gap: 22px;
+      margin: 18px 0 34px; padding: 24px 26px; background: var(--surface);
+      border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow);
     }
-
-    .guide h2 {
-      margin: 0 0 7px;
-      font-size: 18px;
-    }
-
+    .guide h2 { margin: 0 0 7px; font-size: 18px; }
     .guide p { margin: 0; color: var(--muted); }
-
-    .rules {
-      padding-left: 18px;
-      margin: 0;
-      color: var(--muted);
-      font-size: 14px;
-    }
-
+    .rules { padding-left: 18px; margin: 0; color: var(--muted); font-size: 14px; }
     .rules li + li { margin-top: 5px; }
-
-    .section {
-      margin-top: 42px;
-      scroll-margin-top: 78px;
-    }
-
+    .section { margin-top: 42px; scroll-margin-top: 78px; }
     .section-head {
-      display: flex;
-      align-items: end;
-      justify-content: space-between;
-      gap: 18px;
-      margin-bottom: 16px;
-      padding-bottom: 11px;
-      border-bottom: 2px solid var(--ink);
+      display: flex; align-items: end; justify-content: space-between; gap: 18px;
+      margin-bottom: 16px; padding-bottom: 11px; border-bottom: 2px solid var(--ink);
     }
-
-    .section-head h2 {
-      margin: 0;
-      font-size: clamp(23px, 3vw, 31px);
-      line-height: 1.25;
-    }
-
+    .section-head h2 { margin: 0; font-size: clamp(23px,3vw,31px); line-height: 1.25; }
     .section-no {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 34px;
-      height: 34px;
-      margin-right: 9px;
-      color: var(--surface);
-      font: 700 15px/1 ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      vertical-align: 4px;
-      background: var(--accent);
-      border-radius: 50%;
+      display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px;
+      margin-right: 9px; color: var(--surface);
+      font: 700 15px/1 ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+      vertical-align: 4px; background: var(--accent); border-radius: 50%;
     }
-
     .section-note {
-      margin: 0;
-      color: var(--muted);
-      font: 500 13px/1.5 ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      margin: 0; color: var(--muted);
+      font: 500 13px/1.5 ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
       text-align: right;
     }
-
-    .problem-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 14px;
-    }
-
+    .problem-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 14px; }
     .problem {
-      display: flex;
-      flex-direction: column;
-      min-width: 0;
-      padding: 20px 21px;
-      background: rgba(255, 255, 255, .93);
-      border: 1px solid var(--line);
-      border-radius: 13px;
-      break-inside: avoid;
+      display: flex; flex-direction: column; min-width: 0; padding: 20px 21px;
+      background: rgba(255,255,255,.94); border: 1px solid var(--line);
+      border-radius: 13px; break-inside: avoid;
     }
-
     .problem.wide { grid-column: 1 / -1; }
-
-    .problem-top {
-      display: flex;
-      align-items: baseline;
-      gap: 10px;
-      margin-bottom: 7px;
-    }
-
+    .problem-top { display: flex; align-items: baseline; gap: 10px; margin-bottom: 7px; }
     .num {
       color: var(--accent-2);
-      font: 800 13px/1.3 ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font: 800 13px/1.3 ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
       letter-spacing: .05em;
     }
-
     .type {
       color: #87919a;
-      font: 500 12px/1.3 ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font: 500 12px/1.3 ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
     }
-
-    .question {
-      margin: 0;
-      font-size: 16px;
-      line-height: 1.9;
-    }
-
+    .question { margin: 0; font-size: 16px; line-height: 1.9; }
     .question p { margin: 0; }
     .question p + p { margin-top: 7px; }
     .display { overflow-x: auto; overflow-y: hidden; padding: 3px 0; }
-
     .work-space {
-      position: relative;
-      min-height: 230px;
-      margin-top: 18px;
-      padding: 16px;
-      background:
-        repeating-linear-gradient(
-          to bottom,
-          transparent 0,
-          transparent 31px,
-          rgba(149, 161, 168, .24) 31px,
-          rgba(149, 161, 168, .24) 32px
-        );
-      border: 1px dashed #c8d0d3;
-      border-radius: 10px;
+      position: relative; min-height: 230px; margin-top: 18px; padding: 16px;
+      background: repeating-linear-gradient(to bottom,transparent 0,transparent 31px,rgba(149,161,168,.24) 31px,rgba(149,161,168,.24) 32px);
+      border: 1px dashed #c8d0d3; border-radius: 10px;
     }
-
     .work-label {
-      position: absolute;
-      top: -11px;
-      left: 12px;
-      padding: 0 6px;
-      color: #8a949b;
-      font: 600 11px/1.5 ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      background: var(--surface);
-      letter-spacing: .08em;
+      position: absolute; top: -11px; left: 12px; padding: 0 6px; color: #8a949b;
+      font: 600 11px/1.5 ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+      background: var(--surface); letter-spacing: .08em;
     }
-
     details.solution {
-      margin-top: 15px;
-      color: #3d4a53;
-      font-size: 14.5px;
-      line-height: 1.86;
+      margin-top: 15px; color: #3d4a53; font-size: 14.5px; line-height: 1.86;
       border-top: 1px solid #e5eaeb;
     }
-
     details.solution > summary {
-      width: fit-content;
-      padding-top: 10px;
-      color: var(--accent);
-      font: 700 12.5px/1.5 ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      cursor: pointer;
-      list-style: none;
-      user-select: none;
+      width: fit-content; padding-top: 10px; color: var(--accent);
+      font: 700 12.5px/1.5 ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+      cursor: pointer; list-style: none; user-select: none;
     }
-
     details.solution > summary::-webkit-details-marker { display: none; }
-
-    details.solution > summary::before {
-      display: inline-block;
-      margin-right: 5px;
-      content: "＋";
-      transition: transform .16s ease;
-    }
-
+    details.solution > summary::before { display: inline-block; margin-right: 5px; content: "＋"; }
     details.solution[open] > summary::before { content: "−"; }
-
     .answer {
-      padding: 7px 13px 13px;
-      margin-top: 8px;
-      background: #f7faf9;
-      border-left: 3px solid #9bc7c0;
-      border-radius: 0 8px 8px 0;
+      padding: 7px 13px 13px; margin-top: 8px; background: #f7faf9;
+      border-left: 3px solid #9bc7c0; border-radius: 0 8px 8px 0;
     }
-
     .answer p { margin: 5px 0; }
-
     .answer .final {
-      margin-top: 10px;
-      padding: 8px 11px;
-      color: #204d47;
-      background: var(--accent-soft);
-      border-radius: 7px;
+      margin-top: 10px; padding: 8px 11px; color: #204d47;
+      background: var(--accent-soft); border-radius: 7px;
     }
-
-    .answer ol, .answer ul { padding-left: 21px; margin: 7px 0; }
-    .answer li + li { margin-top: 4px; }
-
-    .answer-title {
-      color: #32514d;
-      font-weight: 700;
-    }
-
-    .separator {
-      height: 1px;
-      margin: 46px 0 0;
-      background: linear-gradient(90deg, transparent, #cbd4d4 20%, #cbd4d4 80%, transparent);
-    }
-
+    .answer ol,.answer ul { padding-left: 21px; margin: 7px 0; }
     .footer {
-      max-width: var(--content);
-      margin: 0 auto;
-      padding: 24px 22px 46px;
-      color: #7d888f;
-      font: 500 12px/1.7 ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      text-align: center;
-      border-top: 1px solid var(--line);
+      max-width: var(--content); margin: 0 auto; padding: 24px 22px 46px; color: #7d888f;
+      font: 500 12px/1.7 ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+      text-align: center; border-top: 1px solid var(--line);
     }
-
-    @media (max-width: 760px) {
+    @media (max-width:760px) {
       .toolbar { padding: 10px 14px; }
       .toolbar-title { display: none; }
       .toolbar-actions { width: 100%; justify-content: center; }
       .hero { padding-top: 45px; }
       main { padding-inline: 14px; }
-      .guide { grid-template-columns: 1fr; padding: 20px; }
-      .problem-grid { grid-template-columns: 1fr; }
+      .guide,.problem-grid { grid-template-columns: 1fr; }
       .problem.wide { grid-column: auto; }
       .section-note { display: none; }
       .problem { padding: 17px; }
     }
-
     @media print {
       @page { size: A4; margin: 13mm 12mm 14mm; }
-
       :root { --content: 100%; }
-
-      body {
-        color: #000;
-        background: #fff;
-        font-size: 10.5pt;
-        line-height: 1.6;
-      }
-
+      body { color: #000; background: #fff; font-size: 10.5pt; line-height: 1.6; }
       .toolbar { display: none !important; }
       .hero { padding: 0 0 12mm; }
       h1 { font-size: 24pt; }
-      .subtitle { margin: 4mm 0; }
-      .meta span { border-color: #bbb; }
       main { padding: 0; }
       .guide { margin: 0 0 8mm; box-shadow: none; }
       .section { margin-top: 8mm; }
-      .section-head { break-after: avoid; }
       .problem-grid { grid-template-columns: 1fr; gap: 5mm; }
-      .problem {
-        padding: 5mm;
-        box-shadow: none;
-        border-color: #c7c7c7;
-      }
-      .problem, .answer, details.solution { break-inside: avoid; }
+      .problem { padding: 5mm; box-shadow: none; border-color: #c7c7c7; }
       .work-space {
         min-height: 64mm;
-        background:
-          repeating-linear-gradient(
-            to bottom,
-            transparent 0,
-            transparent 8mm,
-            #d7d7d7 8mm,
-            #d7d7d7 8.2mm
-          );
+        background: repeating-linear-gradient(to bottom,transparent 0,transparent 8mm,#d7d7d7 8mm,#d7d7d7 8.2mm);
       }
       details.solution { display: none; }
       body.show-solutions details.solution { display: block; }
       body.show-solutions details.solution > summary { display: none; }
       body.show-solutions .work-space { display: none; }
-      .footer { padding-bottom: 0; }
     }
   </style>
 </head>
 <body>
-  <nav class="toolbar" aria-label="页面工具">
-    <div class="toolbar-title">高等数学 · 每日练习 001</div>
+  <nav class="toolbar">
+    <div class="toolbar-title">高等数学 · 竞赛强化练习 001</div>
     <div class="toolbar-actions">
       <button type="button" id="toggleSolutions">展开全部解析</button>
       <button type="button" id="printPage">打印 / 存为 PDF</button>
     </div>
   </nav>
-
   <header class="hero">
-    <p class="eyebrow">Daily Mathematics · 001</p>
-    <h1>高等数学每日练习</h1>
-    <p class="subtitle">极限、微分、积分、微分方程与中值定理综合训练。整体难度按考研数学中高档设置，并在证明题与综合计算处接入大学生数学竞赛（非数学专业）的常见技巧。</p>
+    <p class="eyebrow">Competition Upgrade · 001</p>
+    <h1>高等数学竞赛强化练习</h1>
+    <p class="subtitle">以全国大学生数学竞赛（非数学专业）常见结构为主线，同时覆盖考研数学的高分题型。重点考查渐近展开、数列递推、守恒量、积分对称性及分析证明，而非重复基础套公式。</p>
     <div class="meta">
       <span>2026 年 12 月 4 日</span>
+      <span>竞赛强化版</span>
       <span>共 40 题</span>
-      <span>建议 180 分钟</span>
-      <span>附完整解析</span>
+      <span>建议 240 分钟</span>
     </div>
   </header>
-
   <main>
     <aside class="guide">
       <div>
         <h2>使用说明</h2>
-        <p>先独立完成题目，再展开对应解析。证明题已保留书写区域；打印时默认只输出试卷与作答区。</p>
+        <p>证明题已留出完整书写区。解析保留关键结构，不省略换元依据、定理适用条件和定义域判断。</p>
       </div>
       <ul class="rules">
-        <li>计算题重在过程完整、分类清楚。</li>
-        <li>证明题须写明定理适用区间及存在点。</li>
-        <li>建议标记未完成题目，次日复盘。</li>
+        <li>先判断题型，再开始计算。</li>
+        <li>高阶题必须写清展开阶数或对称变换。</li>
+        <li>证明题须写出所用定理及区间。</li>
       </ul>
     </aside>
 
     <section class="section" id="limits">
       <div class="section-head">
         <h2><span class="section-no">一</span>极限计算</h2>
-        <p class="section-note">泰勒展开 · 夹逼与 Stolz 思想 · 数列极限 · 变上限积分</p>
+        <p class="section-note">精细展开 · 递推渐近 · 调和和 · Riemann 和 · 含参积分</p>
       </div>
       <div class="problem-grid">
         <article class="problem">
-          <div class="problem-top"><span class="num">L01</span><span class="type">泰勒展开</span></div>
-          <div class="question">
+          <div class="problem-top"><span class="num">L01</span><span class="type">三角渐近</span></div>
+          <div class="question"><div class="display">\[
+            \lim_{x\to0}\left(\frac1{x^2}-\frac1{\sin^2x}\right)
+          \]</div></div>
+          <details class="solution"><summary>查看解析</summary><div class="answer">
+            <p>展开到四阶：</p>
             <div class="display">\[
-              \lim_{x\to 0}\frac{e^x-1-x}{x^2}
+              \sin^2x=\left(x-\frac{x^3}{6}+o(x^3)\right)^2
+              =x^2-\frac{x^4}{3}+o(x^4).
             \]</div>
-          </div>
-          <details class="solution">
-            <summary>查看解析</summary>
-            <div class="answer">
-              <p>由 \(e^x=1+x+\dfrac{x^2}{2}+o(x^2)\)，原式的分子为 \(\dfrac{x^2}{2}+o(x^2)\)。</p>
-              <p class="final">原极限 \(=\dfrac12\)。</p>
-            </div>
-          </details>
+            <div class="display">\[
+              \frac1{\sin^2x}
+              =\frac1{x^2}\left(1-\frac{x^2}{3}+o(x^2)\right)^{-1}
+              =\frac1{x^2}+\frac13+o(1).
+            \]</div>
+            <p class="final">原极限 \(=-\dfrac13\)。</p>
+          </div></details>
         </article>
 
         <article class="problem">
-          <div class="problem-top"><span class="num">L02</span><span class="type">三角恒等变形</span></div>
-          <div class="question">
+          <div class="problem-top"><span class="num">L02</span><span class="type">二阶 Euler 修正项</span></div>
+          <div class="question"><div class="display">\[
+            \lim_{x\to0}
+            \frac{(1+x)^{1/x}-e+\frac e2x}{x^2}
+          \]</div></div>
+          <details class="solution"><summary>查看解析</summary><div class="answer">
+            <p>写</p>
             <div class="display">\[
-              \lim_{x\to0}\frac{\tan x-\sin x}{x^3}
+              (1+x)^{1/x}
+              =\exp\left(1-\frac x2+\frac{x^2}{3}+O(x^3)\right).
             \]</div>
-          </div>
-          <details class="solution">
-            <summary>查看解析</summary>
-            <div class="answer">
-              <p>\(\tan x-\sin x=\tan x(1-\cos x)\)。当 \(x\to0\) 时，\(\tan x\sim x\)，且 \(1-\cos x\sim \dfrac{x^2}{2}\)。</p>
-              <p class="final">因此原极限 \(=\lim_{x\to0}\dfrac{x\cdot x^2/2}{x^3}=\dfrac12\)。</p>
-            </div>
-          </details>
+            <p>利用 \(e^u=1+u+u^2/2+O(u^3)\)，其中
+            \(u=-x/2+x^2/3+O(x^3)\)：</p>
+            <div class="display">\[
+              (1+x)^{1/x}
+              =e\left(1-\frac x2+\frac{11x^2}{24}+O(x^3)\right).
+            \]</div>
+            <p>因此分子等于 \(e(11/24)x^2+O(x^3)\)。</p>
+            <p class="final">原极限 \(=\dfrac{11e}{24}\)。</p>
+          </div></details>
         </article>
 
         <article class="problem">
-          <div class="problem-top"><span class="num">L03</span><span class="type">高阶泰勒系数</span></div>
-          <div class="question">
+          <div class="problem-top"><span class="num">L03</span><span class="type">嵌套三角 · 七阶</span></div>
+          <div class="question"><div class="display">\[
+            \lim_{x\to0}
+            \frac{\tan(\sin x)-\sin(\tan x)}{x^7}
+          \]</div></div>
+          <details class="solution"><summary>查看解析</summary><div class="answer">
+            <p>复合展开至七阶：</p>
             <div class="display">\[
-              \lim_{x\to0}\frac{\ln(1+x^2)-x\sin x}{x^4}
+              \tan(\sin x)
+              =x+\frac{x^3}{6}-\frac{x^5}{40}
+              -\frac{107x^7}{5040}+O(x^9),
             \]</div>
-          </div>
-          <details class="solution">
-            <summary>查看解析</summary>
-            <div class="answer">
-              <p>展开到四阶：</p>
-              <div class="display">\[
-                \ln(1+x^2)=x^2-\frac{x^4}{2}+o(x^4),\qquad
-                x\sin x=x^2-\frac{x^4}{6}+o(x^4).
-              \]</div>
-              <p>相减得 \(\ln(1+x^2)-x\sin x=-\dfrac{x^4}{3}+o(x^4)\)。</p>
-              <p class="final">原极限 \(=-\dfrac13\)。</p>
-            </div>
-          </details>
+            <div class="display">\[
+              \sin(\tan x)
+              =x+\frac{x^3}{6}-\frac{x^5}{40}
+              -\frac{55x^7}{1008}+O(x^9).
+            \]</div>
+            <p>两者相减，七阶系数为</p>
+            <div class="display">\[
+              -\frac{107}{5040}+\frac{55}{1008}
+              =\frac1{30}.
+            \]</div>
+            <p class="final">原极限 \(=\dfrac1{30}\)。</p>
+          </div></details>
         </article>
 
         <article class="problem">
-          <div class="problem-top"><span class="num">L04</span><span class="type">反三角函数展开</span></div>
+          <div class="problem-top"><span class="num">L04</span><span class="type">递推数列渐近</span></div>
           <div class="question">
+            <p>设 \(x_1=1,\ x_{n+1}=\sin x_n\)。证明极限存在，并求</p>
             <div class="display">\[
-              \lim_{x\to0}\frac{\arcsin x-x\cos x}{x^3}
+              \lim_{n\to\infty}nx_n^2.
             \]</div>
           </div>
-          <details class="solution">
-            <summary>查看解析</summary>
-            <div class="answer">
-              <p>使用 \(\arcsin x=x+\dfrac{x^3}{6}+o(x^3)\)，且 \(x\cos x=x-\dfrac{x^3}{2}+o(x^3)\)。</p>
-              <div class="display">\[
-                \arcsin x-x\cos x
-                =\left(\frac16+\frac12\right)x^3+o(x^3)
-                =\frac23x^3+o(x^3).
-              \]</div>
-              <p class="final">原极限 \(=\dfrac23\)。</p>
-            </div>
-          </details>
+          <details class="solution"><summary>查看解析</summary><div class="answer">
+            <p>当 \(x>0\) 时，\(0<\sin x<x\)，所以 \(\{x_n\}\) 单调递减且下有界，设极限为 \(\ell\)。由连续性，\(\ell=\sin\ell\)，故 \(\ell=0\)。</p>
+            <p>令 \(a_n=x_n^{-2}\)。由带 Peano 余项的展开，</p>
+            <div class="display">\[
+              x_{n+1}=x_n-\frac{x_n^3}{6}+o(x_n^3)
+              =x_n\left(1-\frac{x_n^2}{6}+o(x_n^2)\right).
+            \]</div>
+            <p>因此</p>
+            <div class="display">\[
+              a_{n+1}
+              =\frac1{x_{n+1}^2}
+              =a_n+\frac13+o(1).
+            \]</div>
+            <p>由 Cesàro 定理，\(\lim a_n/n=1/3\)。</p>
+            <p class="final">故 \(\lim_{n\to\infty}nx_n^2=3\)。</p>
+          </div></details>
         </article>
 
         <article class="problem">
-          <div class="problem-top"><span class="num">L05</span><span class="type">幂指函数 · 单侧极限</span></div>
-          <div class="question">
+          <div class="problem-top"><span class="num">L05</span><span class="type">阶乘的 \(n\) 次根</span></div>
+          <div class="question"><div class="display">\[
+            \lim_{n\to\infty}\left(\frac{n!}{n^n}\right)^{1/n}
+          \]</div></div>
+          <details class="solution"><summary>查看解析</summary><div class="answer">
+            <p>设所求为 \(a_n\)。取对数：</p>
             <div class="display">\[
-              \lim_{x\to0^+}x^x
+              \ln a_n
+              =\frac1n\sum_{k=1}^n\ln\frac kn.
             \]</div>
-          </div>
-          <details class="solution">
-            <summary>查看解析</summary>
-            <div class="answer">
-              <p>将幂指函数化为指数形式：</p>
-              <div class="display">\[
-                x^x=e^{x\ln x}.
-              \]</div>
-              <p>利用 \(\lim_{x\to0^+}x\ln x=0\)，并由指数函数连续性，</p>
-              <div class="display">\[
-                \lim_{x\to0^+}x^x=e^0=1.
-              \]</div>
-              <p class="final">原极限 \(=1\)。</p>
-            </div>
-          </details>
+            <p>这是 \(f(x)=\ln x\) 在 \([0,1]\) 上的 Riemann 和。尽管函数在 \(0\) 处无定义，但该定积分仍收敛。</p>
+            <div class="display">\[
+              \int_0^1\ln x\,dx
+              =\left[x\ln x-x\right]_0^1=-1.
+            \]</div>
+            <p class="final">故 \(a_n\to e^{-1}\)，原极限为 \(\dfrac1e\)。</p>
+          </div></details>
         </article>
 
         <article class="problem">
-          <div class="problem-top"><span class="num">L06</span><span class="type">定积分定义</span></div>
-          <div class="question">
+          <div class="problem-top"><span class="num">L06</span><span class="type">调和和的二阶项</span></div>
+          <div class="question"><div class="display">\[
+            \lim_{n\to\infty}
+            n\left[
+            \sum_{k=1}^n\frac1{n+k}-\ln2
+            \right]
+          \]</div></div>
+          <details class="solution"><summary>查看解析</summary><div class="answer">
+            <p>记 \(H_n=\sum_{k=1}^n1/k\)，则题中和式为 \(H_{2n}-H_n\)。Euler 展开为</p>
             <div class="display">\[
-              \lim_{n\to\infty}\left(
-              \frac1{n+1}+\frac1{n+2}+\cdots+\frac1{2n}
-              \right)
+              H_n=\ln n+\gamma+\frac1{2n}-\frac1{12n^2}+O(n^{-3}).
             \]</div>
-          </div>
-          <details class="solution">
-            <summary>查看解析</summary>
-            <div class="answer">
-              <p>把和式写成 Riemann 和：</p>
-              <div class="display">\[
-                \sum_{k=1}^{n}\frac1{n+k}
-                =\frac1n\sum_{k=1}^{n}\frac1{1+k/n}.
-              \]</div>
-              <p>它对应函数 \(f(t)=\dfrac1{1+t}\) 在 \([0,1]\) 上的右端点 Riemann 和。</p>
-              <div class="display">\[
-                \lim_{n\to\infty}\sum_{k=1}^{n}\frac1{n+k}
-                =\int_0^1\frac{dt}{1+t}
-                =\ln2.
-              \]</div>
-              <p class="final">原极限 \(=\ln2\)。</p>
-            </div>
-          </details>
+            <p>代入得</p>
+            <div class="display">\[
+              H_{2n}-H_n
+              =\ln2-\frac1{4n}+\frac1{16n^2}+O(n^{-3}).
+            \]</div>
+            <p>括号内乘以 \(n\) 后，常数项消失。</p>
+            <p class="final">原极限 \(=-\dfrac14\)。</p>
+          </div></details>
         </article>
 
         <article class="problem">
-          <div class="problem-top"><span class="num">L07</span><span class="type">无穷大之差</span></div>
-          <div class="question">
+          <div class="problem-top"><span class="num">L07</span><span class="type">反正切尾部</span></div>
+          <div class="question"><div class="display">\[
+            \lim_{x\to+\infty}
+            \left(\frac2\pi\arctan x\right)^x
+          \]</div></div>
+          <details class="solution"><summary>查看解析</summary><div class="answer">
+            <p>利用当 \(x>0\) 时 \(\arctan x+\arctan(1/x)=\pi/2\)：</p>
             <div class="display">\[
-              \lim_{x\to0^+}\left(\frac1{x^2}-\frac1{x\tan x}\right)
+              \frac2\pi\arctan x
+              =1-\frac2\pi\arctan\frac1x
+              =1-\frac{2}{\pi x}+O(x^{-3}).
             \]</div>
-          </div>
-          <details class="solution">
-            <summary>查看解析</summary>
-            <div class="answer">
-              <p>由 \(\tan x=x+\dfrac{x^3}{3}+o(x^3)\)，可写</p>
-              <div class="display">\[
-                x\tan x=x^2\left(1+\frac{x^2}{3}+o(x^2)\right).
-              \]</div>
-              <div class="display">\[
-                \frac1{x\tan x}
-                =\frac1{x^2}\left(1-\frac{x^2}{3}+o(x^2)\right)
-                =\frac1{x^2}-\frac13+o(1).
-              \]</div>
-              <p class="final">相减得原极限 \(=\dfrac13\)。</p>
-            </div>
-          </details>
+            <p>取对数：</p>
+            <div class="display">\[
+              x\ln\left(1-\frac{2}{\pi x}+O(x^{-3})\right)
+              \to-\frac2\pi.
+            \]</div>
+            <p class="final">原极限 \(=e^{-2/\pi}\)。</p>
+          </div></details>
         </article>
 
         <article class="problem">
-          <div class="problem-top"><span class="num">L08</span><span class="type">复合三角展开</span></div>
-          <div class="question">
+          <div class="problem-top"><span class="num">L08</span><span class="type">非标准 Riemann 和</span></div>
+          <div class="question"><div class="display">\[
+            \lim_{n\to\infty}
+            \frac1n\sum_{k=1}^n
+            \tan\frac{k\pi}{4n}
+          \]</div></div>
+          <details class="solution"><summary>查看解析</summary><div class="answer">
+            <p>将和式视为 \(f(x)=\tan(\pi x/4)\) 在 \([0,1]\) 上的右端点 Riemann 和：</p>
             <div class="display">\[
-              \lim_{x\to0}\frac{\cos(\sin x)-\cos x}{x^4}
+              \lim_{n\to\infty}
+              \frac1n\sum_{k=1}^n
+              \tan\frac{k\pi}{4n}
+              =\int_0^1\tan\frac{\pi x}{4}\,dx.
             \]</div>
-          </div>
-          <details class="solution">
-            <summary>查看解析</summary>
-            <div class="answer">
-              <p>先展开 \(\sin x=x-\dfrac{x^3}{6}+o(x^3)\)，再利用</p>
-              <div class="display">\[
-                \cos u=1-\frac{u^2}{2}+\frac{u^4}{24}+o(u^4).
-              \]</div>
-              <p>有</p>
-              <div class="display">\[
-                \cos(\sin x)
-                =1-\frac12\left(x-\frac{x^3}{6}\right)^2
-                +\frac{x^4}{24}+o(x^4)
-                =1-\frac{x^2}{2}-\frac{x^4}{8}+o(x^4).
-              \]</div>
-              <p>又 \(\cos x=1-\dfrac{x^2}{2}+\dfrac{x^4}{24}+o(x^4)\)。</p>
-              <div class="display">\[
-                \cos(\sin x)-\cos x
-                =\left(-\frac18-\frac1{24}\right)x^4+o(x^4)
-                =-\frac{x^4}{6}+o(x^4).
-              \]</div>
-              <p class="final">原极限 \(=-\dfrac16\)。</p>
-            </div>
-          </details>
+            <div class="display">\[
+              \int\tan\frac{\pi x}{4}\,dx
+              =-\frac4\pi\ln\left|\cos\frac{\pi x}{4}\right|+C.
+            \]</div>
+            <p>代入上下限，得到 \(-4/\pi\ln(1/\sqrt2)\)。</p>
+            <p class="final">原极限 \(=\dfrac{2\ln2}{\pi}\)。</p>
+          </div></details>
         </article>
 
         <article class="problem">
-          <div class="problem-top"><span class="num">L09</span><span class="type">\(1^\infty\) 型精细展开</span></div>
-          <div class="question">
+          <div class="problem-top"><span class="num">L09</span><span class="type">\(1^\infty\) 型</span></div>
+          <div class="question"><div class="display">\[
+            \lim_{x\to0}
+            \left(\frac{\sin x}{x}\right)^{1/(1-\cos x)}
+          \]</div></div>
+          <details class="solution"><summary>查看解析</summary><div class="answer">
+            <p>取对数。利用 \(\sin x/x=1-x^2/6+O(x^4)\) 与 \(1-\cos x=x^2/2+O(x^4)\)：</p>
             <div class="display">\[
-              \lim_{x\to+\infty}x\left[\left(1+\frac1x\right)^x-e\right]
+              \frac{\ln(\sin x/x)}{1-\cos x}
+              =
+              \frac{\ln(1-x^2/6+O(x^4))}{x^2/2+O(x^4)}
+              \to-\frac13.
             \]</div>
-          </div>
-          <details class="solution">
-            <summary>查看解析</summary>
-            <div class="answer">
-              <p>令 \(t=1/x\)，则 \(t\to0^+\)。记
-              \(A(t)=(1+t)^{1/t}\)，则</p>
-              <div class="display">\[
-                \ln A(t)=\frac{\ln(1+t)}t
-                =1-\frac t2+\frac{t^2}{3}+o(t^2).
-              \]</div>
-              <p>因此</p>
-              <div class="display">\[
-                A(t)=e\exp\left(-\frac t2+\frac{t^2}{3}+o(t^2)\right)
-                =e\left(1-\frac t2+o(t)\right).
-              \]</div>
-              <p>从而</p>
-              <div class="display">\[
-                x(A(1/x)-e)=\frac{A(t)-e}{t}\to-\frac e2.
-              \]</div>
-              <p class="final">原极限 \(=-\dfrac e2\)。</p>
-            </div>
-          </details>
+            <p class="final">原极限 \(=e^{-1/3}\)。</p>
+          </div></details>
         </article>
 
         <article class="problem">
-          <div class="problem-top"><span class="num">L10</span><span class="type">变上限积分 · 泰勒</span></div>
-          <div class="question">
+          <div class="problem-top"><span class="num">L10</span><span class="type">积分的高阶余项</span></div>
+          <div class="question"><div class="display">\[
+            \lim_{x\to0}
+            \frac{
+            \displaystyle\int_0^x e^{-t^2}dt
+            -x+\frac{x^3}{3}-\frac{x^5}{10}
+            }{x^7}
+          \]</div></div>
+          <details class="solution"><summary>查看解析</summary><div class="answer">
+            <p>展开被积函数：</p>
             <div class="display">\[
-              \lim_{x\to0}
-              \frac{\displaystyle\int_0^x e^{t^2}\,dt-x-\frac{x^3}{3}}{x^5}
+              e^{-t^2}=1-t^2+\frac{t^4}{2}-\frac{t^6}{6}+O(t^8).
             \]</div>
-          </div>
-          <details class="solution">
-            <summary>查看解析</summary>
-            <div class="answer">
-              <p>由 \(e^{t^2}=1+t^2+\dfrac{t^4}{2}+O(t^6)\)，逐项积分：</p>
-              <div class="display">\[
-                \int_0^x e^{t^2}\,dt
-                =x+\frac{x^3}{3}+\frac{x^5}{10}+O(x^7).
-              \]</div>
-              <p>所以分子为 \(\dfrac{x^5}{10}+O(x^7)\)。</p>
-              <p class="final">原极限 \(=\dfrac1{10}\)。</p>
-            </div>
-          </details>
+            <p>逐项积分：</p>
+            <div class="display">\[
+              \int_0^x e^{-t^2}dt
+              =x-\frac{x^3}{3}+\frac{x^5}{10}
+              -\frac{x^7}{42}+O(x^9).
+            \]</div>
+            <p class="final">原极限 \(=-\dfrac1{42}\)。</p>
+          </div></details>
         </article>
       </div>
     </section>
@@ -712,273 +465,285 @@
     <section class="section" id="derivatives">
       <div class="section-head">
         <h2><span class="section-no">二</span>导数计算</h2>
-        <p class="section-note">复合函数 · 隐函数 · 参数方程 · 高阶导数 · 反函数</p>
+        <p class="section-note">含参积分 · 隐函数 · 参数方程 · 有理函数高阶导 · 奇点分析</p>
       </div>
       <div class="problem-grid">
         <article class="problem">
-          <div class="problem-top"><span class="num">D01</span><span class="type">对数求导</span></div>
+          <div class="problem-top"><span class="num">D01</span><span class="type">积分变量统一</span></div>
           <div class="question">
-            <p>设 \(x>1\)，求导数：</p>
+            <p>设</p>
             <div class="display">\[
-              y=\ln\frac{x+\sqrt{x^2+1}}{x+\sqrt{x^2-1}}.
-            \]</div>
-          </div>
-          <details class="solution">
-            <summary>查看解析</summary>
-            <div class="answer">
-              <p>先拆开对数：</p>
-              <div class="display">\[
-                y=\ln(x+\sqrt{x^2+1})-\ln(x+\sqrt{x^2-1}).
-              \]</div>
-              <p>其中</p>
-              <div class="display">\[
-                \left[\ln(x+\sqrt{x^2+1})\right]'=\frac1{\sqrt{x^2+1}},
-              \]</div>
-              <div class="display">\[
-                \left[\ln(x+\sqrt{x^2-1})\right]'=\frac1{\sqrt{x^2-1}}.
-              \]</div>
-              <p class="final">故 \(y'=\dfrac1{\sqrt{x^2+1}}-\dfrac1{\sqrt{x^2-1}}\)。</p>
-            </div>
-          </details>
-        </article>
-
-        <article class="problem">
-          <div class="problem-top"><span class="num">D02</span><span class="type">隐函数二阶导数</span></div>
-          <div class="question">
-            <p>由 \(e^{xy}+x^2-y^3=0\) 确定 \(y=y(x)\)。求曲线在点 \((0,1)\) 处的 \(y'\) 与 \(y''\)。</p>
-          </div>
-          <details class="solution">
-            <summary>查看解析</summary>
-            <div class="answer">
-              <p>对等式两端关于 \(x\) 求导：</p>
-              <div class="display">\[
-                e^{xy}(y+xy')+2x-3y^2y'=0. \tag{1}
-              \]</div>
-              <p>代入 \((0,1)\)，得 \(1+0-3y'=0\)，所以 \(y'=0\)。</p>
-              <p>再对 (1) 求导：</p>
-              <div class="display">\[
-                e^{xy}(y+xy')^2+e^{xy}(2y'+xy'')+2
-                -6y(y')^2-3y^2y''=0.
-              \]</div>
-              <p>代入 \(x=0,\ y=1,\ y'=0,\ y''=y''(0)\)，得</p>
-              <div class="display">\[
-                1+0+2-0-3y''=0.
-              \]</div>
-              <p class="final">所以 \(y'(0)=0,\quad y''(0)=1\)。</p>
-            </div>
-          </details>
-        </article>
-
-        <article class="problem">
-          <div class="problem-top"><span class="num">D03</span><span class="type">参数方程二阶导数</span></div>
-          <div class="question">
-            <div class="display">\[
-              x=t-\sin t,\qquad y=1-\cos t
-            \]</div>
-            <p>求 \(\dfrac{d^2y}{dx^2}\)（\(t\ne2k\pi\)）。</p>
-          </div>
-          <details class="solution">
-            <summary>查看解析</summary>
-            <div class="answer">
-              <p>先求一阶导数：</p>
-              <div class="display">\[
-                \frac{dy}{dx}
-                =\frac{dy/dt}{dx/dt}
-                =\frac{\sin t}{1-\cos t}
-                =\cot\frac t2.
-              \]</div>
-              <p>再对 \(x\) 求导：</p>
-              <div class="display">\[
-                \frac{d^2y}{dx^2}
-                =\frac{1}{1-\cos t}\frac d{dt}\left(\cot\frac t2\right)
-                =-\frac{1}{2(1-\cos t)\sin^2(t/2)}.
-              \]</div>
-              <p>利用 \(1-\cos t=2\sin^2(t/2)\)，可进一步化简。</p>
-              <p class="final">\[
-                \frac{d^2y}{dx^2}=-\frac{1}{(1-\cos t)^2}.
-              \]</p>
-            </div>
-          </details>
-        </article>
-
-        <article class="problem">
-          <div class="problem-top"><span class="num">D04</span><span class="type">幂指函数</span></div>
-          <div class="question">
-            <p>设 \(x>1\)，求导数：</p>
-            <div class="display">\[
-              y=(\ln x)^x.
-            \]</div>
-          </div>
-          <details class="solution">
-            <summary>查看解析</summary>
-            <div class="answer">
-              <p>取对数：\(\ln y=x\ln(\ln x)\)。两边求导：</p>
-              <div class="display">\[
-                \frac{y'}y
-                =\ln(\ln x)+x\cdot\frac{1}{x\ln x}
-                =\ln(\ln x)+\frac1{\ln x}.
-              \]</div>
-              <p class="final">故
-              \[
-                y'=(\ln x)^x\left(\ln(\ln x)+\frac1{\ln x}\right).
-              \]</p>
-            </div>
-          </details>
-        </article>
-
-        <article class="problem">
-          <div class="problem-top"><span class="num">D05</span><span class="type">Leibniz 高阶导数</span></div>
-          <div class="question">
-            <p>设 \(y=x^2e^{2x}\)，求 \(y^{(n)}\)。</p>
-          </div>
-          <details class="solution">
-            <summary>查看解析</summary>
-            <div class="answer">
-              <p>由 Leibniz 公式，并注意 \(x^2\) 的三阶及以上导数为零：</p>
-              <div class="display">\[
-                y^{(n)}
-                =x^2(e^{2x})^{(n)}
-                +n(2x)(e^{2x})^{(n-1)}
-                +\frac{n(n-1)}2\cdot2(e^{2x})^{(n-2)}.
-              \]</div>
-              <p>由于 \((e^{2x})^{(m)}=2^me^{2x}\)，整理得</p>
-              <p class="final">\[
-                y^{(n)}
-                =2^{n-2}e^{2x}
-                \left[4x^2+4nx+n(n-1)\right].
-              \]</p>
-            </div>
-          </details>
-        </article>
-
-        <article class="problem">
-          <div class="problem-top"><span class="num">D06</span><span class="type">变限积分求导</span></div>
-          <div class="question">
-            <div class="display">\[
-              F(x)=\int_{\sin x}^{x^2}\ln(1+t^2)\,dt.
+              F(x)=\int_0^{x^2}\frac{\sin(xt)}t\,dt,\qquad F(0)=0.
             \]</div>
             <p>求 \(F'(x)\)。</p>
           </div>
-          <details class="solution">
-            <summary>查看解析</summary>
-            <div class="answer">
-              <p>令 \(g(t)=\ln(1+t^2)\)。由变上限积分求导公式，</p>
-              <div class="display">\[
-                \frac d{dx}\int_{a(x)}^{b(x)}g(t)\,dt
-                =g(b(x))b'(x)-g(a(x))a'(x).
-              \]</div>
-              <p>取 \(a(x)=\sin x,\ b(x)=x^2\)，得</p>
-              <p class="final">\[
-                F'(x)
-                =2x\ln(1+x^4)-\cos x\,\ln(1+\sin^2x).
-              \]</p>
-            </div>
-          </details>
+          <details class="solution"><summary>查看解析</summary><div class="answer">
+            <p>当 \(x\ne0\) 时令 \(u=xt\)，则 \(dt=du/x\)，</p>
+            <div class="display">\[
+              F(x)=\int_0^{x^3}\frac{\sin u}{u}\,du.
+            \]</div>
+            <p>由变上限积分求导，</p>
+            <div class="display">\[
+              F'(x)=3x^2\frac{\sin(x^3)}{x^3}
+              =\frac{3\sin(x^3)}x\qquad(x\ne0).
+            \]</div>
+            <p>在 \(x=0\) 处，按定义 \(F'(0)=\lim_{h\to0}F(h)/h\)。由于
+            \(\sin u/u\to1\)，所以 \(F(h)=O(h^3)\)，故 \(F'(0)=0\)。</p>
+            <p class="final">\[
+              F'(x)=
+              \begin{cases}
+              \dfrac{3\sin(x^3)}x,&x\ne0,\\[2mm]
+              0,&x=0.
+              \end{cases}
+            \]</p>
+          </div></details>
         </article>
 
         <article class="problem">
-          <div class="problem-top"><span class="num">D07</span><span class="type">恒等变形 · 高阶导数值</span></div>
+          <div class="problem-top"><span class="num">D02</span><span class="type">隐函数二阶导</span></div>
+          <div class="question">
+            <p>由 \(e^{xy}+y^2+x=2\) 确定 \(y=y(x)\)。求 \(y'(0)\) 与 \(y''(0)\)。</p>
+          </div>
+          <details class="solution"><summary>查看解析</summary><div class="answer">
+            <p>点 \((0,1)\) 满足方程。对 \(x\) 求导：</p>
+            <div class="display">\[
+              e^{xy}(y+xy')+2yy'+1=0. \tag{1}
+            \]</div>
+            <p>代入 \((0,1)\) 得 \(1+2y'+1=0\)，故 \(y'=-1\)。</p>
+            <p>再对 (1) 求导：</p>
+            <div class="display">\[
+              e^{xy}(y+xy')^2
+              +e^{xy}(2y'+xy'')
+              +2(y')^2+2yy''=0.
+            \]</div>
+            <p>代入 \(x=0,y=1,y'=-1\)，得</p>
+            <div class="display">\[
+              1-2+2+2y''=0.
+            \]</div>
+            <p class="final">所以 \(y'(0)=-1,\quad y''(0)=-\dfrac12\)。</p>
+          </div></details>
+        </article>
+
+        <article class="problem">
+          <div class="problem-top"><span class="num">D03</span><span class="type">参数方程</span></div>
           <div class="question">
             <div class="display">\[
-              f(x)=\arctan\frac{2x}{1-x^2},\qquad |x|<1.
+              x=t+e^t,\qquad y=\sin t.
             \]</div>
-            <p>求 \(f'''(0)\)。</p>
+            <p>求 \(\dfrac{d^2y}{dx^2}\)。</p>
           </div>
-          <details class="solution">
-            <summary>查看解析</summary>
-            <div class="answer">
-              <p>在 \(|x|<1\) 内，由正切二倍角公式的逆形式，</p>
-              <div class="display">\[
-                \arctan\frac{2x}{1-x^2}=2\arctan x.
-              \]</div>
-              <p>于是</p>
-              <div class="display">\[
-                f'(x)=\frac2{1+x^2},\qquad
-                f''(x)=-\frac{4x}{(1+x^2)^2}.
-              \]</div>
-              <p>再求导并代入 \(x=0\)，得到 \(f'''(0)=-4\)。</p>
-              <p class="final">\(f'''(0)=-4\)。</p>
-            </div>
-          </details>
+          <details class="solution"><summary>查看解析</summary><div class="answer">
+            <p>先求一阶导数：</p>
+            <div class="display">\[
+              \frac{dy}{dx}
+              =\frac{\cos t}{1+e^t}.
+            \]</div>
+            <p>再对 \(x\) 求导，即把结果对 \(t\) 求导后除以 \(1+e^t\)：</p>
+            <div class="display">\[
+              \frac{d^2y}{dx^2}
+              =\frac1{1+e^t}
+              \frac d{dt}\left(\frac{\cos t}{1+e^t}\right)
+              =-\frac{(1+e^t)\sin t+e^t\cos t}{(1+e^t)^3}.
+            \]</div>
+            <p class="final">\[
+              \frac{d^2y}{dx^2}
+              =-\frac{(1+e^t)\sin t+e^t\cos t}{(1+e^t)^3}.
+            \]</p>
+          </div></details>
         </article>
 
         <article class="problem">
-          <div class="problem-top"><span class="num">D08</span><span class="type">分段函数 · 导数连续性</span></div>
+          <div class="problem-top"><span class="num">D04</span><span class="type">广义幂函数</span></div>
           <div class="question">
+            <p>设 \(0<x<1\)，求导数：</p>
+            <div class="display">\[
+              y=(\arcsin x)^{\ln(1+x)}.
+            \]</div>
+          </div>
+          <details class="solution"><summary>查看解析</summary><div class="answer">
+            <p>两边取对数：</p>
+            <div class="display">\[
+              \ln y=\ln(1+x)\ln(\arcsin x).
+            \]</div>
+            <p>求导：</p>
+            <div class="display">\[
+              \frac{y'}y
+              =\frac{\ln(\arcsin x)}{1+x}
+              +\frac{\ln(1+x)}{\sqrt{1-x^2}\arcsin x}.
+            \]</div>
+            <p class="final">\[
+              y'=(\arcsin x)^{\ln(1+x)}
+              \left[
+              \frac{\ln(\arcsin x)}{1+x}
+              +\frac{\ln(1+x)}{\sqrt{1-x^2}\arcsin x}
+              \right].
+            \]</p>
+          </div></details>
+        </article>
+
+        <article class="problem">
+          <div class="problem-top"><span class="num">D05</span><span class="type">有理函数 \(n\) 阶导</span></div>
+          <div class="question">
+            <p>设 \(y=\dfrac{x}{1-x^2}\)，求 \(y^{(n)}\)。</p>
+          </div>
+          <details class="solution"><summary>查看解析</summary><div class="answer">
+            <p>部分分式：</p>
+            <div class="display">\[
+              \frac{x}{1-x^2}
+              =\frac12\left(\frac1{1-x}-\frac1{1+x}\right).
+            \]</div>
+            <p>利用</p>
+            <div class="display">\[
+              \left(\frac1{1-x}\right)^{(n)}
+              =\frac{n!}{(1-x)^{n+1}},
+            \]</div>
+            <div class="display">\[
+              \left(\frac1{1+x}\right)^{(n)}
+              =\frac{(-1)^nn!}{(1+x)^{n+1}}.
+            \]</div>
+            <p class="final">\[
+              y^{(n)}
+              =\frac{n!}{2}
+              \left[
+              \frac1{(1-x)^{n+1}}
+              -\frac{(-1)^n}{(1+x)^{n+1}}
+              \right].
+            \]</p>
+          </div></details>
+        </article>
+
+        <article class="problem">
+          <div class="problem-top"><span class="num">D06</span><span class="type">齐次积分</span></div>
+          <div class="question">
+            <p>设</p>
+            <div class="display">\[
+              F(x)=\int_0^x\sqrt[3]{x^3-t^3}\,dt.
+            \]</div>
+            <p>求 \(F'(x)\)。</p>
+          </div>
+          <details class="solution"><summary>查看解析</summary><div class="answer">
+            <p>令 \(t=xu\)，则 \(dt=x\,du\)，且</p>
+            <div class="display">\[
+              \sqrt[3]{x^3-t^3}
+              =x\sqrt[3]{1-u^3}.
+            \]</div>
+            <p>因此</p>
+            <div class="display">\[
+              F(x)=x^2\int_0^1\sqrt[3]{1-u^3}\,du.
+            \]</div>
+            <p>记常数为 \(C_0=\int_0^1\sqrt[3]{1-u^3}du\)。</p>
+            <p class="final">\[
+              F'(x)=2x\int_0^1\sqrt[3]{1-u^3}\,du.
+            \]</p>
+          </div></details>
+        </article>
+
+        <article class="problem">
+          <div class="problem-top"><span class="num">D07</span><span class="type">Leibniz 积分公式</span></div>
+          <div class="question">
+            <p>设</p>
+            <div class="display">\[
+              F(x)=\int_0^x e^{-xt^2}\,dt.
+            \]</div>
+            <p>求 \(F'(x)\)。</p>
+          </div>
+          <details class="solution"><summary>查看解析</summary><div class="answer">
+            <p>被积函数同时依赖 \(x\)，且上限也依赖 \(x\)。由 Leibniz 公式，</p>
+            <div class="display">\[
+              F'(x)
+              =e^{-x\cdot x^2}
+              +\int_0^x\frac{\partial}{\partial x}
+              \left(e^{-xt^2}\right)dt.
+            \]</div>
+            <p>所以</p>
+            <p class="final">\[
+              F'(x)
+              =e^{-x^3}-\int_0^x t^2e^{-xt^2}\,dt.
+            \]</p>
+          </div></details>
+        </article>
+
+        <article class="problem">
+          <div class="problem-top"><span class="num">D08</span><span class="type">三重幂塔</span></div>
+          <div class="question">
+            <p>设 \(x>0\)，求导数：</p>
+            <div class="display">\[
+              y=x^{(x^x)}.
+            \]</div>
+          </div>
+          <details class="solution"><summary>查看解析</summary><div class="answer">
+            <p>取对数：</p>
+            <div class="display">\[
+              \ln y=x^x\ln x.
+            \]</div>
+            <p>利用 \((x^x)'=x^x(\ln x+1)\)，得到</p>
+            <div class="display">\[
+              \frac{y'}y
+              =x^x(\ln x+1)\ln x+\frac{x^x}{x}.
+            \]</div>
+            <p class="final">\[
+              y'=x^{x^x+x}
+              \left[
+              \ln x(\ln x+1)+\frac1x
+              \right].
+            \]</p>
+          </div></details>
+        </article>
+
+        <article class="problem">
+          <div class="problem-top"><span class="num">D09</span><span class="type">反函数二阶导</span></div>
+          <div class="question">
+            <p>设 \(f(x)=x+\sin x\)，反函数为 \(g=f^{-1}\)。求
+            \(g'(\frac\pi2+1)\) 与 \(g''(\frac\pi2+1)\)。</p>
+          </div>
+          <details class="solution"><summary>查看解析</summary><div class="answer">
+            <p>因为 \(f(\pi/2)=\pi/2+1\)，所以对应点处的自变量为 \(x=\pi/2\)。并且</p>
+            <div class="display">\[
+              f'(\pi/2)=1+\cos\frac\pi2=1,\qquad
+              f''(\pi/2)=-\sin\frac\pi2=-1.
+            \]</div>
+            <p>由反函数求导公式，</p>
+            <div class="display">\[
+              g'(y)=\frac1{f'(g(y))},
+            \]</div>
+            <div class="display">\[
+              g''(y)=-\frac{f''(g(y))}{[f'(g(y))]^3}.
+            \]</div>
+            <p class="final">故 \(g'(\frac\pi2+1)=1,\quad
+            g''(\frac\pi2+1)=1\)。</p>
+          </div></details>
+        </article>
+
+        <article class="problem">
+          <div class="problem-top"><span class="num">D10</span><span class="type">奇异振荡函数的可导性</span></div>
+          <div class="question">
+            <p>设</p>
             <div class="display">\[
               f(x)=
               \begin{cases}
-              x^2\sin\dfrac1x,&x\ne0,\\
+              |x|^\alpha\sin\dfrac1{x^2},&x\ne0,\\
               0,&x=0.
               \end{cases}
             \]</div>
-            <p>求 \(f'(0)\)，并判断 \(f'\) 在 \(x=0\) 处是否连续。</p>
+            <p>分别求使 \(f'(0)\) 存在、以及 \(f'\) 在 \(x=0\) 处连续的参数 \(\alpha\) 范围。</p>
           </div>
-          <details class="solution">
-            <summary>查看解析</summary>
-            <div class="answer">
-              <p>按导数定义：</p>
-              <div class="display">\[
-                f'(0)=\lim_{x\to0}\frac{x^2\sin(1/x)-0}{x}
-                =\lim_{x\to0}x\sin\frac1x=0.
-              \]</div>
-              <p>当 \(x\ne0\) 时，</p>
-              <div class="display">\[
-                f'(x)=2x\sin\frac1x-\cos\frac1x.
-              \]</div>
-              <p>其中 \(2x\sin(1/x)\to0\)，但 \(\cos(1/x)\) 在 \(x\to0\) 时振荡，没有极限。因此 \(\lim_{x\to0}f'(x)\) 不存在。</p>
-              <p class="final">\(f'(0)=0\)，但 \(f'\) 在 \(x=0\) 处不连续。</p>
-            </div>
-          </details>
-        </article>
-
-        <article class="problem">
-          <div class="problem-top"><span class="num">D09</span><span class="type">单调区间</span></div>
-          <div class="question">
-            <p>设 \(y=x^{1/x}\ (x>0)\)。求 \(y'\)，并写出函数的单调区间。</p>
-          </div>
-          <details class="solution">
-            <summary>查看解析</summary>
-            <div class="answer">
-              <p>写成 \(y=e^{\ln x/x}\)，则</p>
-              <div class="display">\[
-                y'=x^{1/x}\cdot\frac{1-\ln x}{x^2}.
-              \]</div>
-              <p>因为 \(x^{1/x}>0,\ x^2>0\)，导数符号由 \(1-\ln x\) 决定。</p>
-              <ul>
-                <li>当 \(0<x<e\) 时，\(y'>0\)，函数递增；</li>
-                <li>当 \(x>e\) 时，\(y'<0\)，函数递减。</li>
-              </ul>
-              <p class="final">在 \((0,e]\) 上递增，在 \([e,+\infty)\) 上递减；在 \(x=e\) 处取得最大值。</p>
-            </div>
-          </details>
-        </article>
-
-        <article class="problem">
-          <div class="problem-top"><span class="num">D10</span><span class="type">反函数导数</span></div>
-          <div class="question">
-            <p>设 \(f(x)=x^3+3x+1\)，其反函数为 \(g=f^{-1}\)。求 \(g'(1)\) 与 \(g''(1)\)。</p>
-          </div>
-          <details class="solution">
-            <summary>查看解析</summary>
-            <div class="answer">
-              <p>由 \(f(0)=1\)，得 \(g(1)=0\)。又</p>
-              <div class="display">\[
-                f'(x)=3x^2+3,\qquad f''(x)=6x.
-              \]</div>
-              <p>反函数求导公式给出</p>
-              <div class="display">\[
-                g'(1)=\frac1{f'(0)}=\frac13.
-              \]</div>
-              <p>进一步，</p>
-              <div class="display">\[
-                g''(y)=-\frac{f''(g(y))}{[f'(g(y))]^3}.
-              \]</div>
-              <p>代入 \(y=1,\ g(1)=0\)，得
-              \(g''(1)=-f''(0)/3^3=0\)。</p>
-              <p class="final">\(g'(1)=\dfrac13,\quad g''(1)=0\)。</p>
-            </div>
-          </details>
+          <details class="solution"><summary>查看解析</summary><div class="answer">
+            <p>按定义：</p>
+            <div class="display">\[
+              \frac{f(x)-f(0)}x
+              =|x|^{\alpha-1}\sin\frac1{x^2}.
+            \]</div>
+            <p>它趋于 \(0\) 当且仅当指数 \(\alpha-1>0\)。因此 \(f'(0)\) 存在且为 \(0\) 的条件是 \(\alpha>2\)。</p>
+            <p>当 \(x\ne0\) 时，</p>
+            <div class="display">\[
+              f'(x)
+              =\alpha x|x|^{\alpha-2}\sin\frac1{x^2}
+              -2|x|^{\alpha-3}\operatorname{sgn}(x)\cos\frac1{x^2}.
+            \]</div>
+            <p>第二项中含有因子 \(|x|^{\alpha-3}\cos(1/x^2)\)，要使其在
+            \(x\to0\) 时趋于 \(0\)，必须有 \(\alpha-3>0\)。</p>
+            <p class="final">所以 \(f'(0)\) 存在当且仅当 \(\alpha>2\)；\(f'\) 在 \(0\) 处连续当且仅当 \(\alpha>3\)。</p>
+          </div></details>
         </article>
       </div>
     </section>
@@ -986,290 +751,258 @@
     <section class="section" id="integrals">
       <div class="section-head">
         <h2><span class="section-no">三</span>积分计算</h2>
-        <p class="section-note">换元 · 分部 · 有理函数 · 对称性 · 反常积分 · 级数</p>
+        <p class="section-note">有理化 · 对称与换元 · 参数积分 · 反常积分 · 级数求值</p>
       </div>
       <div class="problem-grid">
         <article class="problem">
-          <div class="problem-top"><span class="num">I01</span><span class="type">换元积分</span></div>
-          <div class="question">
+          <div class="problem-top"><span class="num">I01</span><span class="type">四次分式</span></div>
+          <div class="question"><div class="display">\[
+            \int\frac{dx}{1+x^4}
+          \]</div></div>
+          <details class="solution"><summary>查看解析</summary><div class="answer">
+            <p>作分解</p>
             <div class="display">\[
-              \int\frac{x^3}{1+x^8}\,dx
+              \frac2{1+x^4}
+              =\frac{x+\sqrt2}{x^2+\sqrt2x+1}
+              -\frac{x-\sqrt2}{x^2-\sqrt2x+1}.
             \]</div>
-          </div>
-          <details class="solution">
-            <summary>查看解析</summary>
-            <div class="answer">
-              <p>令 \(u=x^4\)，则 \(du=4x^3\,dx\)。</p>
-              <div class="display">\[
-                \int\frac{x^3}{1+x^8}\,dx
-                =\frac14\int\frac{du}{1+u^2}
-                =\frac14\arctan(x^4)+C.
-              \]</div>
-              <p class="final">\[
-                \frac14\arctan(x^4)+C.
-              \]</p>
-            </div>
-          </details>
+            <p>分别配方并积分，得到</p>
+            <p class="final">\[
+              \frac1{4\sqrt2}
+              \ln\left|
+              \frac{x^2+\sqrt2x+1}
+              {x^2-\sqrt2x+1}
+              \right|
+              +\frac1{2\sqrt2}
+              \left[
+              \arctan(\sqrt2x+1)
+              +\arctan(\sqrt2x-1)
+              \right]+C.
+            \]</p>
+          </div></details>
         </article>
 
         <article class="problem">
-          <div class="problem-top"><span class="num">I02</span><span class="type">分式变形</span></div>
-          <div class="question">
+          <div class="problem-top"><span class="num">I02</span><span class="type">对称分子</span></div>
+          <div class="question"><div class="display">\[
+            \int\frac{x^2+1}{x^4+1}\,dx
+          \]</div></div>
+          <details class="solution"><summary>查看解析</summary><div class="answer">
+            <p>分子、分母同除以 \(x^2\)：</p>
             <div class="display">\[
-              \int\frac{dx}{1+e^x}
+              \frac{x^2+1}{x^4+1}
+              =\frac{1+x^{-2}}{x^2+x^{-2}}.
             \]</div>
-          </div>
-          <details class="solution">
-            <summary>查看解析</summary>
-            <div class="answer">
-              <p>使用恒等变形</p>
-              <div class="display">\[
-                \frac1{1+e^x}=1-\frac{e^x}{1+e^x}.
-              \]</div>
-              <p>因此</p>
-              <div class="display">\[
-                \int\frac{dx}{1+e^x}
-                =x-\ln(1+e^x)+C.
-              \]</div>
-              <p class="final">\[
-                x-\ln(1+e^x)+C.
-              \]</p>
-            </div>
-          </details>
+            <p>令 \(u=x-1/x\)，则 \(du=(1+x^{-2})dx\)，且
+            \(x^2+x^{-2}=u^2+2\)。</p>
+            <div class="display">\[
+              I=\int\frac{du}{u^2+2}
+              =\frac1{\sqrt2}\arctan\frac u{\sqrt2}+C.
+            \]</div>
+            <p class="final">\[
+              \frac1{\sqrt2}
+              \arctan\left(\frac{x-1/x}{\sqrt2}\right)+C.
+            \]</p>
+          </div></details>
         </article>
 
         <article class="problem">
-          <div class="problem-top"><span class="num">I03</span><span class="type">分部积分</span></div>
-          <div class="question">
+          <div class="problem-top"><span class="num">I03</span><span class="type">六次分式</span></div>
+          <div class="question"><div class="display">\[
+            \int\frac{x^2+1}{x^4+x^2+1}\,dx
+          \]</div></div>
+          <details class="solution"><summary>查看解析</summary><div class="answer">
+            <p>因式分解：</p>
             <div class="display">\[
-              \int x\ln\left(x+\sqrt{x^2+1}\right)\,dx
+              x^4+x^2+1=(x^2+x+1)(x^2-x+1).
             \]</div>
-          </div>
-          <details class="solution">
-            <summary>查看解析</summary>
-            <div class="answer">
-              <p>记 \(\operatorname{arsinh}x=\ln(x+\sqrt{x^2+1})\)，且其导数为
-              \(1/\sqrt{x^2+1}\)。分部积分：</p>
-              <div class="display">\[
-                I=\frac{x^2}{2}\operatorname{arsinh}x
-                -\frac12\int\frac{x^2}{\sqrt{x^2+1}}\,dx.
-              \]</div>
-              <p>又</p>
-              <div class="display">\[
-                \int\frac{x^2}{\sqrt{x^2+1}}\,dx
-                =\frac12\left[x\sqrt{x^2+1}-\operatorname{arsinh}x\right].
-              \]</div>
-              <p>故</p>
-              <p class="final">\[
-                I=\frac14\left[
-                (2x^2+1)\ln(x+\sqrt{x^2+1})
-                -x\sqrt{x^2+1}
-                \right]+C.
-              \]</p>
-            </div>
-          </details>
+            <p>由对称性，</p>
+            <div class="display">\[
+              \frac{x^2+1}{x^4+x^2+1}
+              =\frac12\left(
+              \frac1{x^2+x+1}+\frac1{x^2-x+1}
+              \right).
+            \]</div>
+            <p>分别配方：</p>
+            <div class="display">\[
+              x^2\pm x+1=\left(x\pm\frac12\right)^2+\frac34.
+            \]</div>
+            <p class="final">\[
+              \frac1{\sqrt3}
+              \left[
+              \arctan\frac{2x+1}{\sqrt3}
+              +\arctan\frac{2x-1}{\sqrt3}
+              \right]+C.
+            \]</p>
+          </div></details>
         </article>
 
         <article class="problem">
-          <div class="problem-top"><span class="num">I04</span><span class="type">有理函数</span></div>
-          <div class="question">
+          <div class="problem-top"><span class="num">I04</span><span class="type">经典对数积分</span></div>
+          <div class="question"><div class="display">\[
+            \int_0^{\pi/2}\ln(\sin x)\,dx
+          \]</div></div>
+          <details class="solution"><summary>查看解析</summary><div class="answer">
+            <p>记 \(I=\int_0^{\pi/2}\ln(\sin x)dx\)，
+            \(J=\int_0^{\pi/2}\ln(\cos x)dx\)。作 \(x=\pi/2-t\) 得 \(I=J\)。</p>
+            <p>因此</p>
             <div class="display">\[
-              \int\frac{x^3+1}{x^4-1}\,dx
+              2I
+              =\int_0^{\pi/2}\ln(\sin x\cos x)dx
+              =\int_0^{\pi/2}\ln(\sin2x)dx-\frac\pi2\ln2.
             \]</div>
-          </div>
-          <details class="solution">
-            <summary>查看解析</summary>
-            <div class="answer">
-              <p>先拆成</p>
-              <div class="display">\[
-                \frac{x^3}{x^4-1}+\frac1{x^4-1}.
-              \]</div>
-              <p>第一部分为</p>
-              <div class="display">\[
-                \int\frac{x^3}{x^4-1}\,dx=\frac14\ln|x^4-1|.
-              \]</div>
-              <p>第二部分作部分分式分解：</p>
-              <div class="display">\[
-                \frac1{x^4-1}
-                =\frac14\left(\frac1{x-1}-\frac1{x+1}\right)
-                -\frac12\frac1{x^2+1}.
-              \]</div>
-              <p>逐项积分并合并，得到</p>
-              <p class="final">\[
-                \frac14\ln\left|
-                (x^4-1)\frac{x-1}{x+1}
-                \right|-\frac12\arctan x+C.
-              \]</p>
-            </div>
-          </details>
+            <p>令 \(u=2x\)，则
+            \(\int_0^{\pi/2}\ln(\sin2x)dx
+            =\frac12\int_0^\pi\ln(\sin u)du=I\)。</p>
+            <p>于是 \(2I=I-\frac\pi2\ln2\)。</p>
+            <p class="final">\(I=-\dfrac\pi2\ln2\)。</p>
+          </div></details>
         </article>
 
         <article class="problem">
-          <div class="problem-top"><span class="num">I05</span><span class="type">对称性</span></div>
-          <div class="question">
+          <div class="problem-top"><span class="num">I05</span><span class="type">三角换元与对称</span></div>
+          <div class="question"><div class="display">\[
+            \int_0^1\frac{\ln(1+x)}{1+x^2}\,dx
+          \]</div></div>
+          <details class="solution"><summary>查看解析</summary><div class="answer">
+            <p>令 \(x=\tan\theta\)，则</p>
             <div class="display">\[
-              \int_0^{\pi/2}\frac{x\sin x}{1+\cos^2x}\,dx
+              I=\int_0^{\pi/4}\ln(1+\tan\theta)d\theta.
             \]</div>
-          </div>
-          <details class="solution">
-            <summary>查看解析</summary>
-            <div class="answer">
-              <p>记原积分为 \(I\)。作代换 \(x=\dfrac{\pi}{2}-t\)：</p>
-              <div class="display">\[
-                I=\int_0^{\pi/2}
-                \frac{(\frac\pi2-t)\cos t}{1+\sin^2t}\,dt.
-              \]</div>
-              <p>把第二个积分与原积分相加。因为积分变量名称无关，</p>
-              <div class="display">\[
-                2I=\frac\pi2\int_0^{\pi/2}\frac{\cos t}{1+\sin^2t}\,dt.
-              \]</div>
-              <p>令 \(u=\sin t\)，则</p>
-              <div class="display">\[
-                \int_0^{\pi/2}\frac{\cos t}{1+\sin^2t}\,dt
-                =\int_0^1\frac{du}{1+u^2}=\frac\pi4.
-              \]</div>
-              <p class="final">故 \(I=\dfrac{\pi^2}{16}\)。</p>
-            </div>
-          </details>
+            <p>利用</p>
+            <div class="display">\[
+              1+\tan\theta
+              =\frac{\sqrt2\cos(\theta-\pi/4)}{\cos\theta},
+            \]</div>
+            <p>得到</p>
+            <div class="display">\[
+              I=\frac\pi8\ln2
+              +\int_0^{\pi/4}\ln\cos\left(\frac\pi4-\theta\right)d\theta
+              -\int_0^{\pi/4}\ln\cos\theta\,d\theta.
+            \]</div>
+            <p>最后两个积分经代换 \(u=\pi/4-\theta\) 后相等。</p>
+            <p class="final">\(I=\dfrac\pi8\ln2\)。</p>
+          </div></details>
         </article>
 
         <article class="problem">
-          <div class="problem-top"><span class="num">I06</span><span class="type">反常积分</span></div>
-          <div class="question">
+          <div class="problem-top"><span class="num">I06</span><span class="type">分母配方</span></div>
+          <div class="question"><div class="display">\[
+            \int_0^{\pi/4}\frac{x}{1+\sin2x}\,dx
+          \]</div></div>
+          <details class="solution"><summary>查看解析</summary><div class="answer">
+            <p>利用 \(1+\sin2x=(\sin x+\cos x)^2\)，有</p>
             <div class="display">\[
-              \int_0^{+\infty}\frac{\ln x}{1+x^2}\,dx
+              \frac1{1+\sin2x}
+              =\frac12\sec^2\left(x-\frac\pi4\right).
             \]</div>
-          </div>
-          <details class="solution">
-            <summary>查看解析</summary>
-            <div class="answer">
-              <p>记该积分为 \(I\)。作代换 \(x=1/t\)，则 \(dx=-dt/t^2\)，并且</p>
-              <div class="display">\[
-                I=\int_{+\infty}^{0}
-                \frac{\ln(1/t)}{1+1/t^2}
-                \left(-\frac{dt}{t^2}\right)
-                =-\int_0^{+\infty}\frac{\ln t}{1+t^2}\,dt
-                =-I.
-              \]</div>
-              <p>积分收敛，因为 \(x\to0^+\) 时 \(|\ln x|\) 可积，\(x\to+\infty\) 时
-              \(|\ln x|/(1+x^2)=O(x^{-3/2})\)。</p>
-              <p class="final">由 \(I=-I\)，得 \(I=0\)。</p>
-            </div>
-          </details>
+            <p>令 \(u=x-\pi/4\)：</p>
+            <div class="display">\[
+              I=\frac12\int_{-\pi/4}^0
+              \left(u+\frac\pi4\right)\sec^2u\,du.
+            \]</div>
+            <p>注意 \(\int u\sec^2u\,du=u\tan u-\ln|\sec u|\)。代入上下限后常数项相消。</p>
+            <p class="final">\(I=\dfrac14\ln2\)。</p>
+          </div></details>
         </article>
 
         <article class="problem">
-          <div class="problem-top"><span class="num">I07</span><span class="type">三角换元 · 对称</span></div>
+          <div class="problem-top"><span class="num">I07</span><span class="type">含参积分</span></div>
           <div class="question">
+            <p>设 \(a,b>-1\)。计算</p>
             <div class="display">\[
-              \int_0^1\frac{\ln(1+x)}{1+x^2}\,dx
+              \int_0^1\frac{x^a-x^b}{\ln x}\,dx.
             \]</div>
           </div>
-          <details class="solution">
-            <summary>查看解析</summary>
-            <div class="answer">
-              <p>令 \(x=\tan\theta\)，则 \(\theta\in[0,\pi/4]\)，且</p>
-              <div class="display">\[
-                I=\int_0^{\pi/4}\ln(1+\tan\theta)\,d\theta.
-              \]</div>
-              <p>因为</p>
-              <div class="display">\[
-                1+\tan\theta
-                =\frac{\sin\theta+\cos\theta}{\cos\theta}
-                =\frac{\sqrt2\cos(\theta-\pi/4)}{\cos\theta},
-              \]</div>
-              <p>所以</p>
-              <div class="display">\[
-                I=\frac{\pi}{8}\ln2
-                +\int_0^{\pi/4}\ln\cos\left(\frac\pi4-\theta\right)d\theta
-                -\int_0^{\pi/4}\ln\cos\theta\,d\theta.
-              \]</div>
-              <p>后两项作代换 \(u=\dfrac\pi4-\theta\) 后恰好抵消。</p>
-              <p class="final">故 \(I=\dfrac{\pi}{8}\ln2\)。</p>
-            </div>
-          </details>
+          <details class="solution"><summary>查看解析</summary><div class="answer">
+            <p>利用</p>
+            <div class="display">\[
+              \frac{x^a-x^b}{\ln x}
+              =\int_a^b x^s\,ds.
+            \]</div>
+            <p>交换积分次序（绝对可积）：</p>
+            <div class="display">\[
+              \int_0^1\frac{x^a-x^b}{\ln x}dx
+              =\int_a^b\int_0^1x^s\,dx\,ds
+              =\int_a^b\frac{ds}{s+1}.
+            \]</div>
+            <p class="final">\[
+              \ln\frac{b+1}{a+1}.
+            \]</p>
+          </div></details>
         </article>
 
         <article class="problem">
-          <div class="problem-top"><span class="num">I08</span><span class="type">Gamma 积分</span></div>
-          <div class="question">
+          <div class="problem-top"><span class="num">I08</span><span class="type">反常积分 · 级数</span></div>
+          <div class="question"><div class="display">\[
+            \int_0^{+\infty}\frac{\ln x}{x^2-1}\,dx
+          \]</div></div>
+          <details class="solution"><summary>查看解析</summary><div class="answer">
+            <p>在 \(x=1\) 处补定义为 \(\ln x/(x^2-1)\to1/2\)。令 \(x=1/t\) 可证
+            \([1,+\infty)\) 上积分等于 \((0,1]\) 上积分，因此</p>
             <div class="display">\[
-              \int_0^{+\infty}x^2e^{-2x}\,dx
+              I=2\int_0^1\frac{\ln x}{x^2-1}\,dx.
             \]</div>
-          </div>
-          <details class="solution">
-            <summary>查看解析</summary>
-            <div class="answer">
-              <p>令 \(u=2x\)，则 \(x^2=u^2/4,\ dx=du/2\)。</p>
-              <div class="display">\[
-                \int_0^{+\infty}x^2e^{-2x}\,dx
-                =\frac18\int_0^{+\infty}u^2e^{-u}\,du
-                =\frac{\Gamma(3)}8.
-              \]</div>
-              <p>利用 \(\Gamma(n+1)=n!\)，得 \(\Gamma(3)=2\)。</p>
-              <p class="final">原积分 \(=\dfrac14\)。</p>
-            </div>
-          </details>
+            <p>在 \((0,1)\) 内展开 \(1/(1-x^2)=\sum_{n=0}^\infty x^{2n}\)：</p>
+            <div class="display">\[
+              -\int_0^1\frac{\ln x}{1-x^2}dx
+              =\sum_{n=0}^\infty
+              \int_0^1x^{2n}(-\ln x)dx
+              =\sum_{n=0}^\infty\frac1{(2n+1)^2}
+              =\frac{\pi^2}{8}.
+            \]</div>
+            <p class="final">故 \(I=\dfrac{\pi^2}{4}\)。</p>
+          </div></details>
         </article>
 
         <article class="problem">
-          <div class="problem-top"><span class="num">I09</span><span class="type">定积分 · 三角换元</span></div>
-          <div class="question">
+          <div class="problem-top"><span class="num">I09</span><span class="type">权函数对称</span></div>
+          <div class="question"><div class="display">\[
+            \int_0^{\pi/2}\frac{x}{\sin x+\cos x}\,dx
+          \]</div></div>
+          <details class="solution"><summary>查看解析</summary><div class="answer">
+            <p>令原积分为 \(I\)，作 \(x=\pi/2-t\)：</p>
             <div class="display">\[
-              \int_0^1x^2\sqrt{1-x^2}\,dx
+              I=\frac\pi2\int_0^{\pi/2}
+              \frac{dt}{\sin t+\cos t}-I.
             \]</div>
-          </div>
-          <details class="solution">
-            <summary>查看解析</summary>
-            <div class="answer">
-              <p>令 \(x=\sin\theta\)，则 \(dx=\cos\theta\,d\theta\)，且 \(\theta\in[0,\pi/2]\)。</p>
-              <div class="display">\[
-                \int_0^1x^2\sqrt{1-x^2}\,dx
-                =\int_0^{\pi/2}\sin^2\theta\cos^2\theta\,d\theta.
-              \]</div>
-              <p>由于 \(\sin^2\theta\cos^2\theta=\dfrac14\sin^2 2\theta\)，</p>
-              <div class="display">\[
-                I=\frac14\int_0^{\pi/2}\sin^2 2\theta\,d\theta
-                =\frac14\cdot\frac\pi4
-                =\frac\pi{16}.
-              \]</div>
-              <p class="final">原积分 \(=\dfrac\pi{16}\)。</p>
-            </div>
-          </details>
+            <p>因此</p>
+            <div class="display">\[
+              I=\frac\pi4\int_0^{\pi/2}\frac{dx}{\sin x+\cos x}.
+            \]</div>
+            <p>又 \(\sin x+\cos x=\sqrt2\cos(x-\pi/4)\)，</p>
+            <div class="display">\[
+              \int_0^{\pi/2}\frac{dx}{\sin x+\cos x}
+              =\sqrt2\ln(1+\sqrt2).
+            \]</div>
+            <p class="final">\[
+              I=\frac{\pi}{2\sqrt2}\ln(1+\sqrt2).
+            \]</p>
+          </div></details>
         </article>
 
         <article class="problem">
-          <div class="problem-top"><span class="num">I10</span><span class="type">级数逐项积分</span></div>
-          <div class="question">
+          <div class="problem-top"><span class="num">I10</span><span class="type">对数权级数积分</span></div>
+          <div class="question"><div class="display">\[
+            \int_0^1\frac{x\ln x}{1+x^2}\,dx
+          \]</div></div>
+          <details class="solution"><summary>查看解析</summary><div class="answer">
+            <p>令 \(u=x^2\)，则 \(x\,dx=du/2\)、\(\ln x=\frac12\ln u\)，所以</p>
             <div class="display">\[
-              \int_0^1\frac{x\ln x}{1+x^2}\,dx
+              I=\frac14\int_0^1\frac{\ln u}{1+u}\,du.
             \]</div>
-          </div>
-          <details class="solution">
-            <summary>查看解析</summary>
-            <div class="answer">
-              <p>在 \(0\le x<1\) 内展开</p>
-              <div class="display">\[
-                \frac1{1+x^2}=\sum_{n=0}^{\infty}(-1)^nx^{2n}.
-              \]</div>
-              <p>由于对数因子保证了绝对可积性，可逐项积分：</p>
-              <div class="display">\[
-                I=\sum_{n=0}^{\infty}(-1)^n
-                \int_0^1x^{2n+1}\ln x\,dx.
-              \]</div>
-              <p>而</p>
-              <div class="display">\[
-                \int_0^1x^p\ln x\,dx=-\frac1{(p+1)^2}.
-              \]</div>
-              <p>取 \(p=2n+1\)，得</p>
-              <div class="display">\[
-                I=-\frac14\sum_{n=0}^{\infty}\frac{(-1)^n}{(n+1)^2}
-                =-\frac14\left(1-\frac1{2^2}+\frac1{3^2}-\cdots\right).
-              \]</div>
-              <p>又 \(\sum_{n=1}^{\infty}(-1)^{n-1}/n^2=\pi^2/12\)。</p>
-              <p class="final">故原积分 \(=-\dfrac{\pi^2}{48}\)。</p>
-            </div>
-          </details>
+            <p>展开 \(1/(1+u)=\sum_{n=0}^\infty(-1)^nu^n\)，并利用</p>
+            <div class="display">\[
+              \int_0^1u^n\ln u\,du=-\frac1{(n+1)^2},
+            \]</div>
+            <p>得</p>
+            <div class="display">\[
+              I=-\frac14\sum_{n=0}^\infty
+              \frac{(-1)^n}{(n+1)^2}
+              =-\frac14\cdot\frac{\pi^2}{12}.
+            \]</div>
+            <p class="final">\(I=-\dfrac{\pi^2}{48}\)。</p>
+          </div></details>
         </article>
       </div>
     </section>
@@ -1277,383 +1010,321 @@
     <section class="section" id="ode">
       <div class="section-head">
         <h2><span class="section-no">四</span>微分方程</h2>
-        <p class="section-note">可分离变量 · 一阶线性 · Bernoulli · 齐次 · 二阶共振</p>
+        <p class="section-note">恰当方程 · 一阶线性 · Bernoulli · Clairaut · 二阶共振</p>
       </div>
       <div class="problem-grid">
         <article class="problem wide">
-          <div class="problem-top"><span class="num">O01</span><span class="type">可分离变量</span></div>
-          <div class="question">
-            <p>求初值问题</p>
+          <div class="problem-top"><span class="num">O01</span><span class="type">恰当方程</span></div>
+          <div class="question"><div class="display">\[
+            (e^x\sin y+2x)\,dx+(e^x\cos y+2y)\,dy=0
+          \]</div></div>
+          <details class="solution"><summary>查看解析</summary><div class="answer">
+            <p>记 \(M=e^x\sin y+2x,\ N=e^x\cos y+2y\)。则</p>
             <div class="display">\[
-              y'=x(1+y^2),\qquad y(0)=1.
+              M_y=e^x\cos y=N_x,
             \]</div>
-          </div>
-          <details class="solution">
-            <summary>查看解析</summary>
-            <div class="answer">
-              <p>分离变量：</p>
-              <div class="display">\[
-                \frac{dy}{1+y^2}=x\,dx.
-              \]</div>
-              <p>积分得</p>
-              <div class="display">\[
-                \arctan y=\frac{x^2}{2}+C.
-              \]</div>
-              <p>由 \(y(0)=1\)，得 \(C=\dfrac\pi4\)。</p>
-              <p class="final">\[
-                y=\tan\left(\frac{x^2}{2}+\frac\pi4\right),
-                \qquad |x|<\sqrt{\frac\pi2}.
-              \]</p>
-              <p>后一区间是包含初值点、且解保持有限的最长区间。</p>
-            </div>
-          </details>
+            <p>所以方程为恰当方程。取势函数</p>
+            <div class="display">\[
+              u(x,y)=e^x\sin y+x^2+y^2.
+            \]</div>
+            <p>验证 \(u_x=M,\ u_y=N\)。</p>
+            <p class="final">隐式通解为
+            \(e^x\sin y+x^2+y^2=C\)。</p>
+          </div></details>
         </article>
 
         <article class="problem wide">
-          <div class="problem-top"><span class="num">O02</span><span class="type">一阶线性方程</span></div>
-          <div class="question">
-            <p>求方程的通解：</p>
+          <div class="problem-top"><span class="num">O02</span><span class="type">一阶变系数线性</span></div>
+          <div class="question"><div class="display">\[
+            x^2y'+(1-2x)y=x^2,\qquad x>0.
+          \]</div></div>
+          <details class="solution"><summary>查看解析</summary><div class="answer">
+            <p>标准形式为</p>
             <div class="display">\[
-              y'-2y=\frac{e^{2x}}{1+x^2}.
+              y'+\left(\frac1{x^2}-\frac2x\right)y=1.
             \]</div>
-          </div>
-          <details class="solution">
-            <summary>查看解析</summary>
-            <div class="answer">
-              <p>这是一阶线性方程，积分因子为</p>
-              <div class="display">\[
-                \mu(x)=e^{\int(-2)\,dx}=e^{-2x}.
-              \]</div>
-              <p>两边乘以 \(e^{-2x}\)：</p>
-              <div class="display">\[
-                (e^{-2x}y)'=\frac1{1+x^2}.
-              \]</div>
-              <p>积分得</p>
-              <div class="display">\[
-                e^{-2x}y=\arctan x+C.
-              \]</div>
-              <p class="final">故通解
-              \[
-                y=e^{2x}\left(\arctan x+C\right),\qquad C\in\mathbb R.
-              \]</p>
-            </div>
-          </details>
+            <p>积分因子：</p>
+            <div class="display">\[
+              \mu(x)
+              =\exp\int\left(\frac1{x^2}-\frac2x\right)dx
+              =x^{-2}e^{-1/x}.
+            \]</div>
+            <p>于是</p>
+            <div class="display">\[
+              \left(x^{-2}e^{-1/x}y\right)'=x^{-2}e^{-1/x}.
+            \]</div>
+            <p>令 \(u=-1/x\)，则右侧积分为 \(e^{-1/x}\)。</p>
+            <p class="final">\[
+              y=x^2e^{1/x}\left(e^{-1/x}+C\right)
+              =x^2+Cx^2e^{1/x}.
+            \]</p>
+          </div></details>
         </article>
 
         <article class="problem wide">
-          <div class="problem-top"><span class="num">O03</span><span class="type">Bernoulli 方程</span></div>
-          <div class="question">
-            <p>求初值问题（\(x>0\)）：</p>
+          <div class="problem-top"><span class="num">O03</span><span class="type">Bernoulli</span></div>
+          <div class="question"><div class="display">\[
+            y'+\frac yx=y^2\ln x,\qquad y(1)=2\quad(x>0).
+          \]</div></div>
+          <details class="solution"><summary>查看解析</summary><div class="answer">
+            <p>令 \(u=1/y\)，方程化为</p>
             <div class="display">\[
-              y'+\frac yx=y^2\ln x,\qquad y(1)=2.
+              u'-\frac ux=-\ln x.
             \]</div>
-          </div>
-          <details class="solution">
-            <summary>查看解析</summary>
-            <div class="answer">
-              <p>这是 \(n=2\) 的 Bernoulli 方程。令 \(u=1/y\)，则
-              \(y'=-u'/u^2\)，两边除以 \(y^2=1/u^2\) 后得到</p>
-              <div class="display">\[
-                u'-\frac ux=-\ln x.
-              \]</div>
-              <p>该线性方程的积分因子为 \(\mu=1/x\)，于是</p>
-              <div class="display">\[
-                \left(\frac ux\right)'=-\frac{\ln x}{x}.
-              \]</div>
-              <p>积分得
-              \(u/x=C-\frac12\ln^2x\)，即</p>
-              <div class="display">\[
-                y=\frac1{x\left(C-\frac12\ln^2x\right)}.
-              \]</div>
-              <p>由 \(y(1)=2\)，得 \(C=1/2\)。</p>
-              <p class="final">\[
-                y=\frac2{x(1-\ln^2x)},\qquad e^{-1}<x<e.
-              \]</p>
-              <p>该区间是包含初值点 \(x=1\) 的最长存在区间。</p>
-            </div>
-          </details>
+            <p>取积分因子 \(1/x\)，得</p>
+            <div class="display">\[
+              \left(\frac ux\right)'=-\frac{\ln x}{x}.
+            \]</div>
+            <p>积分：\(u/x=C-\frac12\ln^2x\)。由 \(y(1)=2\)，得 \(C=1/2\)。</p>
+            <p class="final">\[
+              y=\frac2{x(1-\ln^2x)},\qquad e^{-1}<x<e.
+            \]</p>
+          </div></details>
         </article>
 
         <article class="problem wide">
-          <div class="problem-top"><span class="num">O04</span><span class="type">齐次方程</span></div>
-          <div class="question">
-            <p>求初值问题：</p>
-            <div class="display">\[
-              xy'=y+x\sec\frac yx,\qquad y(1)=0\quad(x>0).
-            \]</div>
+          <div class="problem-top"><span class="num">O04</span><span class="type">Clairaut 方程</span></div>
+          <div class="question"><div class="display">\[
+            y=xy'+\sqrt{1+(y')^2}
+          \]</div>
+            <p>求通解，并求除通解外的包络型奇解。</p>
           </div>
-          <details class="solution">
-            <summary>查看解析</summary>
-            <div class="answer">
-              <p>令 \(v=y/x\)，即 \(y=xv\)。则
-              \(y'=v+xv'\)。代入原方程：</p>
-              <div class="display">\[
-                x(v+xv')=xv+x\sec v.
-              \]</div>
-              <p>化简得</p>
-              <div class="display">\[
-                xv'=\sec v,\qquad
-                \cos v\,dv=\frac{dx}{x}.
-              \]</div>
-              <p>积分得到</p>
-              <div class="display">\[
-                \sin v=\ln x+C,\qquad
-                \sin\frac yx=\ln x+C.
-              \]</div>
-              <p>由 \(y(1)=0\)，得 \(C=0\)。在初值附近取主值分支。</p>
-              <p class="final">\[
-                y=x\arcsin(\ln x),\qquad e^{-1}<x<e.
-              \]</p>
-            </div>
-          </details>
+          <details class="solution"><summary>查看解析</summary><div class="answer">
+            <p>令 \(p=y'\)。对 \(y=xp+\sqrt{1+p^2}\) 关于 \(x\) 求导：</p>
+            <div class="display">\[
+              p=p+xp'+\frac{p}{\sqrt{1+p^2}}p'.
+            \]</div>
+            <p>整理得</p>
+            <div class="display">\[
+              p'\left(x+\frac p{\sqrt{1+p^2}}\right)=0.
+            \]</div>
+            <p>若 \(p'=0\)，则 \(p=C\)，得到通解</p>
+            <div class="display">\[
+              y=Cx+\sqrt{1+C^2}.
+            \]</div>
+            <p>若第二个因子为零，则可写成参数形式</p>
+            <div class="display">\[
+              x=-\frac p{\sqrt{1+p^2}},
+              \qquad
+              y=\frac1{\sqrt{1+p^2}}.
+            \]</div>
+            <p>消去 \(p\)，得到 \(x^2+y^2=1\)。</p>
+            <p class="final">奇解为上半单位圆
+            \(x^2+y^2=1,\ y>0\)。</p>
+          </div></details>
         </article>
 
         <article class="problem wide">
-          <div class="problem-top"><span class="num">O05</span><span class="type">二阶常系数 · 共振</span></div>
-          <div class="question">
-            <p>求初值问题：</p>
+          <div class="problem-top"><span class="num">O05</span><span class="type">二阶共振</span></div>
+          <div class="question"><div class="display">\[
+            y''-2y'+2y=e^x\sin x,\qquad
+            y(0)=1,\quad y'(0)=0.
+          \]</div></div>
+          <details class="solution"><summary>查看解析</summary><div class="answer">
+            <p>特征根为 \(1\pm i\)，齐次解</p>
             <div class="display">\[
-              y''+4y=\sin2x,\qquad y(0)=0,\quad y'(0)=1.
+              y_h=e^x(C_1\cos x+C_2\sin x).
             \]</div>
-          </div>
-          <details class="solution">
-            <summary>查看解析</summary>
-            <div class="answer">
-              <p>齐次方程特征根为 \(\pm2i\)，所以</p>
-              <div class="display">\[
-                y_h=C_1\cos2x+C_2\sin2x.
-              \]</div>
-              <p>右端 \(\sin2x\) 与齐次解共振，设特解</p>
-              <div class="display">\[
-                y_p=x(A\cos2x+B\sin2x).
-              \]</div>
-              <p>代入方程，可得</p>
-              <div class="display">\[
-                y_p''+4y_p=-4A\sin2x+4B\cos2x=\sin2x.
-              \]</div>
-              <p>于是 \(A=-\dfrac14,\ B=0\)，即
-              \(y_p=-\dfrac x4\cos2x\)。</p>
-              <p>通解为</p>
-              <div class="display">\[
-                y=C_1\cos2x+C_2\sin2x-\frac x4\cos2x.
-              \]</div>
-              <p>由 \(y(0)=0\)，得 \(C_1=0\)。再由</p>
-              <div class="display">\[
-                y'=2C_2\cos2x-\frac14\cos2x+\frac x2\sin2x,
-              \]</div>
-              <p>代入 \(y'(0)=1\)，得 \(2C_2-\dfrac14=1\)，故 \(C_2=\dfrac58\)。</p>
-              <p class="final">\[
-                y=\frac58\sin2x-\frac x4\cos2x.
-              \]</p>
-            </div>
-          </details>
+            <p>令 \(y=e^xY\)，则 \(Y''+Y=\sin x\)。与齐次方程共振，特解</p>
+            <div class="display">\[
+              Y_p=-\frac x2\cos x.
+            \]</div>
+            <p>因此</p>
+            <div class="display">\[
+              y=e^x\left(C_1\cos x+C_2\sin x-\frac x2\cos x\right).
+            \]</div>
+            <p>由 \(y(0)=1\) 得 \(C_1=1\)。又
+            \(y'(0)=Y(0)+Y'(0)\)，而 \(Y(0)=1,\ Y'(0)=C_2-1/2\)。
+            由 \(y'(0)=0\) 得 \(C_2=-1/2\)。</p>
+            <p class="final">\[
+              y=e^x\left[
+              \left(1-\frac x2\right)\cos x-\frac12\sin x
+              \right].
+            \]</p>
+          </div></details>
         </article>
       </div>
     </section>
 
     <section class="section" id="proofs">
       <div class="section-head">
-        <h2><span class="section-no">五</span>中值定理证明</h2>
-        <p class="section-note">Lagrange 中值定理 · Rolle 定理 · 辅助函数 · 双点问题</p>
+        <h2><span class="section-no">五</span>微积分定理证明</h2>
+        <p class="section-note">Rolle · Cauchy 中值 · Taylor 余项 · 积分中值 · 双区间 Lagrange</p>
       </div>
       <div class="problem-grid">
         <article class="problem wide">
-          <div class="problem-top"><span class="num">P01</span><span class="type">对数不等式</span></div>
+          <div class="problem-top"><span class="num">P01</span><span class="type">Rolle 定理的连续使用</span></div>
           <div class="question">
-            <p>设 \(0&lt;a&lt;b\)。证明：</p>
-            <div class="display">\[
-              \frac{b-a}{b}<\ln\frac ba<\frac{b-a}{a}.
-            \]</div>
+            <p>设 \(f\) 在 \([0,1]\) 上连续，在 \((0,1)\) 内二阶可导，且
+            \(f(0)=f(1)=0,\ \displaystyle\int_0^1f(x)dx=0\)。证明：存在
+            \(\xi\in(0,1)\)，使 \(f''(\xi)=0\)。</p>
           </div>
           <div class="work-space" role="textbox" aria-label="P01 证明作答区"><span class="work-label">证明作答区</span></div>
-          <details class="solution">
-            <summary>查看解析</summary>
-            <div class="answer">
-              <p>令 \(f(x)=\ln x\)。它在 \([a,b]\) 上连续，在 \((a,b)\) 内可导，且
-              \(f'(x)=1/x\)。</p>
-              <p>由 Lagrange 中值定理，存在 \(\xi\in(a,b)\)，使</p>
-              <div class="display">\[
-                \ln b-\ln a=\frac1\xi(b-a).
-              \]</div>
-              <p>因为 \(a<\xi<b\)，所以</p>
-              <div class="display">\[
-                \frac1b<\frac1\xi<\frac1a.
-              \]</div>
-              <p>两边乘以 \(b-a>0\)，即得</p>
-              <div class="display">\[
-                \frac{b-a}{b}<\ln\frac ba<\frac{b-a}{a}.
-              \]</div>
-            </div>
-          </details>
+          <details class="solution"><summary>查看解析</summary><div class="answer">
+            <p>令 \(F(x)=\int_0^xf(t)dt\)。则 \(F(0)=F(1)=0\)。由 Rolle 定理，存在
+            \(c\in(0,1)\)，使 \(F'(c)=f(c)=0\)。</p>
+            <p>于是 \(f(0)=f(c)=0\)，对 \(f\) 在 \([0,c]\) 上用 Rolle 定理，存在
+            \(u\in(0,c)\)，使 \(f'(u)=0\)。</p>
+            <p>同理，由 \(f(c)=f(1)=0\)，存在 \(v\in(c,1)\)，使
+            \(f'(v)=0\)。</p>
+            <p>现在对 \(f'\) 在 \([u,v]\) 上再用 Rolle 定理，存在
+            \(\xi\in(u,v)\subset(0,1)\)，使 \(f''(\xi)=0\)。</p>
+            <p class="final">结论得证。</p>
+          </div></details>
         </article>
 
         <article class="problem wide">
-          <div class="problem-top"><span class="num">P02</span><span class="type">反正切 Lipschitz 估计</span></div>
+          <div class="problem-top"><span class="num">P02</span><span class="type">Cauchy 中值定理</span></div>
           <div class="question">
-            <p>证明：对任意实数 \(x,y\)，有</p>
-            <div class="display">\[
-              |\arctan x-\arctan y|\le |x-y|.
-            \]</div>
-            <p>并说明等号何时成立。</p>
-          </div>
-          <div class="work-space" role="textbox" aria-label="P02 证明作答区"><span class="work-label">证明作答区</span></div>
-          <details class="solution">
-            <summary>查看解析</summary>
-            <div class="answer">
-              <p>当 \(x=y\) 时结论显然。以下设 \(x<y\)。函数
-              \(f(t)=\arctan t\) 在 \([x,y]\) 上连续，在 \((x,y)\) 内可导。</p>
-              <p>由 Lagrange 中值定理，存在 \(\xi\in(x,y)\)，使</p>
-              <div class="display">\[
-                \arctan y-\arctan x=\frac{y-x}{1+\xi^2}.
-              \]</div>
-              <p>因为 \(0<\dfrac1{1+\xi^2}\le1\)，所以</p>
-              <div class="display">\[
-                0<\arctan y-\arctan x\le y-x.
-              \]</div>
-              <p>当 \(x>y\) 时同理，交换两点即可；当 \(x=y\) 时等号显然成立。</p>
-              <p>若 \(x\ne y\)，则等号成立当且仅当 \(\xi=0\)。由
-              \(\xi\in(x,y)\)，这等价于 \(x<0<y\)。再结合中值式，为使
-              \(\arctan y-\arctan x=y-x\)，由于 \(\arctan x=x\) 和
-              \(\arctan y=y\) 不可能同时成立，实际上非平凡等号不能成立。</p>
-              <p class="final">因此严格地说，等号当且仅当 \(x=y\)。</p>
-            </div>
-          </details>
-        </article>
-
-        <article class="problem wide">
-          <div class="problem-top"><span class="num">P03</span><span class="type">定理区间估计</span></div>
-          <div class="question">
-            <p>证明：当 \(x&gt;0\) 时，</p>
-            <div class="display">\[
-              \frac{x}{1+x^2}<\arctan x<x.
-            \]</div>
-          </div>
-          <div class="work-space" role="textbox" aria-label="P03 证明作答区"><span class="work-label">证明作答区</span></div>
-          <details class="solution">
-            <summary>查看解析</summary>
-            <div class="answer">
-              <p>令 \(f(t)=\arctan t\)。在区间 \([0,x]\) 上应用 Lagrange 中值定理，存在
-              \(\xi\in(0,x)\)，使</p>
-              <div class="display">\[
-                \arctan x-\arctan0
-                =\frac{x}{1+\xi^2}.
-              \]</div>
-              <p>因为 \(0<\xi<x\)，所以
-              \(0<1/(1+x^2)<1/(1+\xi^2)<1\)。两边乘以 \(x>0\)，得到</p>
-              <div class="display">\[
-                \frac{x}{1+x^2}<\arctan x<x.
-              \]</div>
-            </div>
-          </details>
-        </article>
-
-        <article class="problem wide">
-          <div class="problem-top"><span class="num">P04</span><span class="type">辅助函数构造</span></div>
-          <div class="question">
-            <p>设 \(0&lt;a&lt;b\)，函数 \(f\) 在 \([a,b]\) 上连续，在 \((a,b)\) 内可导。证明：存在
-            \(\xi\in(a,b)\)，使得</p>
+            <p>设 \(0<a<b\)，\(f\) 在 \([a,b]\) 上连续、在 \((a,b)\) 内可导。证明：存在
+            \(\xi\in(a,b)\)，使</p>
             <div class="display">\[
               f(b)-f(a)=\xi f'(\xi)\ln\frac ba.
             \]</div>
           </div>
-          <div class="work-space" role="textbox" aria-label="P04 证明作答区"><span class="work-label">证明作答区</span></div>
-          <details class="solution">
-            <summary>查看解析</summary>
-            <div class="answer">
-              <p>令</p>
-              <div class="display">\[
-                k=\frac{f(b)-f(a)}{\ln b-\ln a},
-                \qquad
-                G(x)=f(x)-k\ln x.
-              \]</div>
-              <p>由于 \(\ln b-\ln a>0\)，常数 \(k\) 有定义。函数 \(G\) 在
-              \([a,b]\) 上连续，在 \((a,b)\) 内可导，并且</p>
-              <div class="display">\[
-                G(a)=f(a)-k\ln a
-                =f(b)-k\ln b=G(b).
-              \]</div>
-              <p>由 Rolle 中值定理，存在 \(\xi\in(a,b)\)，使 \(G'(\xi)=0\)。于是</p>
-              <div class="display">\[
-                0=G'(\xi)=f'(\xi)-\frac{k}{\xi}.
-              \]</div>
-              <p>即 \(k=\xi f'(\xi)\)。代回 \(k\) 的定义，便得</p>
-              <div class="display">\[
-                f(b)-f(a)=\xi f'(\xi)\ln\frac ba.
-              \]</div>
-            </div>
-          </details>
+          <div class="work-space" role="textbox" aria-label="P02 证明作答区"><span class="work-label">证明作答区</span></div>
+          <details class="solution"><summary>查看解析</summary><div class="answer">
+            <p>取 \(g(x)=\ln x\)。在 \([a,b]\) 上，\(f,g\) 均连续且在 \((a,b)\) 内可导，并且
+            \(g'(x)=1/x\ne0\)。</p>
+            <p>由 Cauchy 中值定理，存在 \(\xi\in(a,b)\)，使</p>
+            <div class="display">\[
+              \frac{f(b)-f(a)}{\ln b-\ln a}
+              =\frac{f'(\xi)}{1/\xi}
+              =\xi f'(\xi).
+            \]</div>
+            <p>两边乘以 \(\ln(b/a)\)，即得所需结论。</p>
+          </div></details>
         </article>
 
         <article class="problem wide">
-          <div class="problem-top"><span class="num">P05</span><span class="type">双点中值问题</span></div>
+          <div class="problem-top"><span class="num">P03</span><span class="type">带余项 Taylor / 插值余项</span></div>
           <div class="question">
-            <p>设 \(f\) 在 \([0,1]\) 上连续，在 \((0,1)\) 内可导，且
-            \(f(0)=0,\ f(1)=1\)。证明：存在两个不同的点
+            <p>设 \(f\) 在 \([0,1]\) 上二阶可导，\(f(0)=f(1)=0\)，且
+            \(|f''(x)|\le2\)。证明：对任意 \(x\in[0,1]\)，</p>
+            <div class="display">\[
+              |f(x)|\le x(1-x).
+            \]</div>
+          </div>
+          <div class="work-space" role="textbox" aria-label="P03 证明作答区"><span class="work-label">证明作答区</span></div>
+          <details class="solution"><summary>查看解析</summary><div class="answer">
+            <p>端点 \(x=0,1\) 时结论显然。固定 \(x\in(0,1)\)，令</p>
+            <div class="display">\[
+              A=\frac{f(x)}{x(x-1)},\qquad
+              H(t)=f(t)-At(t-1).
+            \]</div>
+            <p>因为 \(f(0)=f(1)=0\)，所以 \(H(0)=H(1)=0\)；按 \(A\) 的取法又有
+            \(H(x)=0\)。</p>
+            <p>对 \(H\) 在 \([0,x]\) 与 \([x,1]\) 上分别用 Rolle 定理，存在
+            \(u\in(0,x),v\in(x,1)\)，使 \(H'(u)=H'(v)=0\)。再对 \(H'\) 在
+            \([u,v]\) 上用 Rolle 定理，存在 \(\xi\in(u,v)\)，使</p>
+            <div class="display">\[
+              H''(\xi)=f''(\xi)-2A=0.
+            \]</div>
+            <p>因此 \(A=f''(\xi)/2\)，从而</p>
+            <div class="display">\[
+              f(x)=Ax(x-1)=-\frac12f''(\xi)x(1-x).
+            \]</div>
+            <p>由 \(|f''(\xi)|\le2\)，得到 \(|f(x)|\le x(1-x)\)。</p>
+          </div></details>
+        </article>
+
+        <article class="problem wide">
+          <div class="problem-top"><span class="num">P04</span><span class="type">积分中值定理与极限</span></div>
+          <div class="question">
+            <p>设 \(f\) 在 \([0,1]\) 上连续。证明：</p>
+            <div class="display">\[
+              \lim_{n\to\infty}
+              n\int_0^1x^nf(x)\,dx=f(1).
+            \]</div>
+          </div>
+          <div class="work-space" role="textbox" aria-label="P04 证明作答区"><span class="work-label">证明作答区</span></div>
+          <details class="solution"><summary>查看解析</summary><div class="answer">
+            <p>先注意</p>
+            <div class="display">\[
+              n\int_0^1x^n\,dx=\frac n{n+1}\to1.
+            \]</div>
+            <p>因此只需证明</p>
+            <div class="display">\[
+              A_n=n\int_0^1x^n[f(x)-f(1)]dx\to0.
+            \]</div>
+            <p>任给 \(\varepsilon>0\)。由 \(f\) 在 \(1\) 处连续，存在
+            \(\delta>0\)，使当 \(1-\delta\le x\le1\) 时
+            \(|f(x)-f(1)|<\varepsilon\)。</p>
+            <p>设 \(M=\max_{[0,1]}|f(x)-f(1)|\)。在 \([0,1-\delta]\) 上，</p>
+            <div class="display">\[
+              \left|
+              n\int_0^{1-\delta}x^n[f(x)-f(1)]dx
+              \right|
+              \le2Mn(1-\delta)^n\to0.
+            \]</div>
+            <p>在 \([1-\delta,1]\) 上，</p>
+            <div class="display">\[
+              \left|
+              n\int_{1-\delta}^1x^n[f(x)-f(1)]dx
+              \right|
+              \le\varepsilon\frac n{n+1}<2\varepsilon.
+            \]</div>
+            <p>令 \(n\to\infty\) 后，再由 \(\varepsilon\) 任意，可知 \(A_n\to0\)。</p>
+            <p class="final">所以 \(\displaystyle\lim_{n\to\infty}n\int_0^1x^nf(x)dx=f(1)\)。</p>
+          </div></details>
+        </article>
+
+        <article class="problem wide">
+          <div class="problem-top"><span class="num">P05</span><span class="type">双区间 Lagrange 中值定理</span></div>
+          <div class="question">
+            <p>设 \(f\) 在 \([0,1]\) 上连续，在 \((0,1)\) 内可导，
+            \(f(0)=0,\ f(1)=1\)。证明：存在不同的
             \(\xi,\eta\in(0,1)\)，使</p>
             <div class="display">\[
               f'(\xi)+f'(\eta)=2.
             \]</div>
           </div>
           <div class="work-space" role="textbox" aria-label="P05 证明作答区"><span class="work-label">证明作答区</span></div>
-          <details class="solution">
-            <summary>查看解析</summary>
-            <div class="answer">
-              <p>在 \([0,\tfrac12]\) 上应用 Lagrange 中值定理，存在
-              \(\xi\in(0,\tfrac12)\)，使</p>
-              <div class="display">\[
-                f'(\xi)
-                =\frac{f(1/2)-f(0)}{1/2}
-                =2f\left(\frac12\right).
-              \]</div>
-              <p>再在 \([\tfrac12,1]\) 上应用 Lagrange 中值定理，存在
-              \(\eta\in(\tfrac12,1)\)，使</p>
-              <div class="display">\[
-                f'(\eta)
-                =\frac{f(1)-f(1/2)}{1/2}
-                =2\left(1-f\left(\frac12\right)\right).
-              \]</div>
-              <p>因为 \(\xi\in(0,\tfrac12)\)，\(\eta\in(\tfrac12,1)\)，所以
-              \(\xi\ne\eta\)。</p>
-              <p>将两式相加：</p>
-              <div class="display">\[
-                f'(\xi)+f'(\eta)
-                =2f\left(\frac12\right)
-                +2\left(1-f\left(\frac12\right)\right)=2.
-              \]</div>
-              <p class="final">结论得证。</p>
-            </div>
-          </details>
+          <details class="solution"><summary>查看解析</summary><div class="answer">
+            <p>在 \([0,1/2]\) 上用 Lagrange 中值定理，存在
+            \(\xi\in(0,1/2)\)，使</p>
+            <div class="display">\[
+              f'(\xi)
+              =\frac{f(1/2)-f(0)}{1/2}
+              =2f\left(\frac12\right).
+            \]</div>
+            <p>在 \([1/2,1]\) 上再用 Lagrange 中值定理，存在
+            \(\eta\in(1/2,1)\)，使</p>
+            <div class="display">\[
+              f'(\eta)
+              =\frac{f(1)-f(1/2)}{1/2}
+              =2\left(1-f\left(\frac12\right)\right).
+            \]</div>
+            <p>两式相加，得</p>
+            <div class="display">\[
+              f'(\xi)+f'(\eta)=2.
+            \]</div>
+            <p>又 \(\xi<1/2<\eta\)，所以 \(\xi\ne\eta\)。</p>
+          </div></details>
         </article>
       </div>
     </section>
   </main>
-
-  <footer class="footer">
-    每日练习 001 · 2026-12-04 · 先思考，再对照解析
-  </footer>
-
+  <footer class="footer">每日练习 001 · 竞赛强化版 · 2026-12-04</footer>
   <script>
     (() => {
-      const toggleButton = document.getElementById('toggleSolutions');
+      const toggle = document.getElementById('toggleSolutions');
       const printButton = document.getElementById('printPage');
       const solutions = Array.from(document.querySelectorAll('details.solution'));
-
-      const syncToggleLabel = () => {
-        const allOpen = solutions.every((item) => item.open);
-        toggleButton.textContent = allOpen ? '收起全部解析' : '展开全部解析';
+      const syncLabel = () => {
+        toggle.textContent = solutions.every((item) => item.open)
+          ? '收起全部解析' : '展开全部解析';
       };
-
-      toggleButton.addEventListener('click', () => {
-        const allOpen = solutions.every((item) => item.open);
-        solutions.forEach((item) => { item.open = !allOpen; });
-        syncToggleLabel();
+      toggle.addEventListener('click', () => {
+        const openAll = !solutions.every((item) => item.open);
+        solutions.forEach((item) => { item.open = openAll; });
+        syncLabel();
       });
-
-      solutions.forEach((item) => item.addEventListener('toggle', syncToggleLabel));
-      syncToggleLabel();
-
+      solutions.forEach((item) => item.addEventListener('toggle', syncLabel));
+      syncLabel();
       printButton.addEventListener('click', () => {
         const showSolutions = solutions.some((item) => item.open);
+        if (showSolutions) solutions.forEach((item) => { item.open = true; });
         document.body.classList.toggle('show-solutions', showSolutions);
         window.print();
         window.setTimeout(() => document.body.classList.remove('show-solutions'), 500);
