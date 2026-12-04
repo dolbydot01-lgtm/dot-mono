@@ -1,0 +1,662 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <title>The Daily Ledger — 4 December 2026</title>
+  <style>
+    :root {
+      --paper: #f4efe5;
+      --ink: #171512;
+      --muted: #625d54;
+      --rule: #28241f;
+      --wash: #e6ddca;
+      --wash-strong: #d9cbb2;
+      --accent: #7b2019;
+      --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, "Times New Roman", serif;
+      --sans: "Avenir Next", Avenir, "Helvetica Neue", Helvetica, Arial, sans-serif;
+    }
+
+    html[data-theme="dark"] {
+      --paper: #171717;
+      --ink: #f0eadf;
+      --muted: #bdb5a8;
+      --rule: #d7cfc2;
+      --wash: #292723;
+      --wash-strong: #3a352e;
+      --accent: #e48d7f;
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      background: var(--paper);
+      color: var(--ink);
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background:
+        linear-gradient(90deg, color-mix(in srgb, var(--paper) 96%, black 4%) 0, var(--paper) 9%, var(--paper) 91%, color-mix(in srgb, var(--paper) 96%, black 4%) 100%);
+      color: var(--ink);
+      font-family: var(--serif);
+      line-height: 1.52;
+      text-rendering: optimizeLegibility;
+    }
+
+    .edition {
+      width: min(1180px, 100%);
+      margin: 0 auto;
+      padding:
+        max(1rem, env(safe-area-inset-top))
+        max(1rem, env(safe-area-inset-right))
+        max(2rem, env(safe-area-inset-bottom))
+        max(1rem, env(safe-area-inset-left));
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: .55rem;
+      margin-bottom: .75rem;
+      font-family: var(--sans);
+    }
+
+    button {
+      appearance: none;
+      border: 1px solid var(--rule);
+      background: transparent;
+      color: var(--ink);
+      min-height: 42px;
+      padding: .55rem .9rem;
+      font: 700 .78rem/1 var(--sans);
+      letter-spacing: .05em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    button:hover,
+    button:focus-visible {
+      background: var(--ink);
+      color: var(--paper);
+    }
+
+    .masthead {
+      text-align: center;
+      border-top: 5px solid var(--rule);
+      border-bottom: 6px double var(--rule);
+      padding: .5rem 0 .9rem;
+    }
+
+    .kicker {
+      margin: 0 0 .25rem;
+      font: 700 clamp(.66rem, 1.2vw, .82rem)/1.2 var(--sans);
+      letter-spacing: .18em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(3.4rem, 10.7vw, 8.4rem);
+      font-weight: 900;
+      line-height: .8;
+      letter-spacing: -.055em;
+      text-transform: uppercase;
+    }
+
+    .strap {
+      max-width: 780px;
+      margin: .7rem auto 0;
+      font-size: clamp(1rem, 2vw, 1.25rem);
+      font-style: italic;
+    }
+
+    .dateline {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: .5rem 1.25rem;
+      margin: .85rem 0 1.25rem;
+      padding: .48rem 0;
+      border-bottom: 1px solid var(--rule);
+      font: 700 .72rem/1.3 var(--sans);
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    .section {
+      margin: 0 0 1.75rem;
+    }
+
+    .section-banner {
+      margin: 0 0 .9rem;
+      padding: .55rem .8rem;
+      background: var(--ink);
+      color: var(--paper);
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 1rem;
+      break-after: avoid;
+    }
+
+    .section-banner h2 {
+      margin: 0;
+      font: 900 clamp(1.45rem, 4vw, 2.55rem)/1 var(--serif);
+      letter-spacing: .045em;
+      text-transform: uppercase;
+    }
+
+    .section-banner span {
+      font: 700 .65rem/1.25 var(--sans);
+      letter-spacing: .11em;
+      text-align: right;
+      text-transform: uppercase;
+    }
+
+    .story {
+      column-count: 2;
+      column-gap: 2rem;
+      column-rule: 1px solid color-mix(in srgb, var(--rule) 65%, transparent);
+      orphans: 3;
+      widows: 3;
+    }
+
+    .story > * {
+      margin-top: 0;
+    }
+
+    .headline,
+    .dek,
+    .byline,
+    .source,
+    .watch {
+      column-span: all;
+    }
+
+    .headline {
+      margin-bottom: .35rem;
+      font-size: clamp(2rem, 5vw, 4.15rem);
+      font-weight: 900;
+      line-height: .98;
+      letter-spacing: -.03em;
+      text-wrap: balance;
+    }
+
+    .dek {
+      margin-bottom: .45rem;
+      color: var(--muted);
+      font-size: clamp(1.05rem, 2.3vw, 1.45rem);
+      font-style: italic;
+      line-height: 1.3;
+    }
+
+    .byline {
+      margin-bottom: .95rem;
+      padding-bottom: .65rem;
+      border-bottom: 1px solid var(--rule);
+      font: 700 .7rem/1.4 var(--sans);
+      letter-spacing: .07em;
+      text-transform: uppercase;
+    }
+
+    .story p {
+      margin: 0 0 .75rem;
+      text-align: justify;
+      hyphens: auto;
+    }
+
+    .story p.dropcap::first-letter {
+      float: left;
+      margin: .08em .11em 0 0;
+      color: var(--accent);
+      font-size: 4.3em;
+      font-weight: 900;
+      line-height: .72;
+    }
+
+    .data-box {
+      break-inside: avoid;
+      margin: .25rem 0 1rem;
+      padding: .8rem .9rem;
+      border: 1px solid var(--rule);
+      border-top: 5px solid var(--rule);
+      background: var(--wash);
+      font-family: var(--sans);
+    }
+
+    .data-box h3 {
+      margin: 0 0 .45rem;
+      font-size: .78rem;
+      line-height: 1.2;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+
+    .data-box dl {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: .3rem .7rem;
+      margin: 0;
+      font-size: .79rem;
+      line-height: 1.25;
+    }
+
+    .data-box dt { font-weight: 700; }
+    .data-box dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; }
+
+    .data-box small {
+      display: block;
+      margin-top: .55rem;
+      font-size: .62rem;
+      line-height: 1.35;
+      color: var(--muted);
+    }
+
+    .watch {
+      margin: .2rem 0 .75rem;
+      padding: .68rem .8rem;
+      border-left: 5px solid var(--accent);
+      background: color-mix(in srgb, var(--wash) 72%, transparent);
+      font-size: .93rem;
+      line-height: 1.35;
+      break-inside: avoid;
+    }
+
+    .source {
+      margin: .2rem 0 0;
+      padding-top: .6rem;
+      border-top: 1px solid var(--rule);
+      color: var(--muted);
+      font: 600 .66rem/1.45 var(--sans);
+      letter-spacing: .035em;
+    }
+
+    .inside {
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap: 1rem;
+      margin-bottom: 1.2rem;
+      padding: .9rem 0;
+      border-top: 1px solid var(--rule);
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .inside p { margin: 0; }
+    .inside .lead { font-size: 1.12rem; }
+    .inside .note { color: var(--muted); font-style: italic; }
+
+    footer {
+      margin-top: 2rem;
+      padding-top: .8rem;
+      border-top: 5px double var(--rule);
+      font-family: var(--sans);
+      font-size: .69rem;
+      line-height: 1.45;
+      color: var(--muted);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      html:not([data-theme]) {
+        --paper: #171717;
+        --ink: #f0eadf;
+        --muted: #bdb5a8;
+        --rule: #d7cfc2;
+        --wash: #292723;
+        --wash-strong: #3a352e;
+        --accent: #e48d7f;
+      }
+    }
+
+    @media (max-width: 700px) {
+      .edition {
+        padding-left: max(.75rem, env(safe-area-inset-left));
+        padding-right: max(.75rem, env(safe-area-inset-right));
+      }
+
+      .controls { justify-content: stretch; }
+      .controls button { flex: 1 1 45%; }
+      .story { column-count: 1; }
+      .dateline { display: block; }
+      .dateline span { display: block; margin-top: .3rem; }
+      .section-banner { align-items: flex-start; flex-direction: column; gap: .35rem; }
+      .section-banner span { text-align: left; }
+      .inside { grid-template-columns: 1fr; }
+      .story p { text-align: left; }
+    }
+
+    @page {
+      size: A4;
+      margin: 11mm;
+    }
+
+    @media print {
+      .section + .section {
+        break-before: page;
+        page-break-before: always;
+      }
+      :root,
+      html,
+      html[data-theme],
+      html:not([data-theme]) {
+        --paper: #fff;
+        --ink: #000;
+        --muted: #222;
+        --rule: #000;
+        --wash: #eee;
+        --wash-strong: #ddd;
+        --accent: #000;
+        color-scheme: light;
+      }
+
+      html, body {
+        background: #fff !important;
+        color: #000 !important;
+      }
+
+      body {
+        font-size: 9.65pt;
+        line-height: 1.34;
+      }
+
+      .edition {
+        width: 100%;
+        max-width: none;
+        padding: 0;
+      }
+
+      .controls,
+      .inside {
+        display: none !important;
+      }
+
+      .masthead {
+        border-top-width: 3px;
+        border-bottom: 5px double #000;
+        padding-top: 0;
+      }
+
+      h1 {
+        font-size: 54pt;
+        line-height: .85;
+      }
+
+      .strap {
+        font-size: 10pt;
+      }
+
+      .dateline {
+        margin: 3mm 0 4mm;
+        font-size: 6.2pt;
+      }
+
+      .section { margin-bottom: 5mm; }
+
+      .section-banner {
+        margin-bottom: 3mm;
+        padding: 1.4mm 2mm;
+        break-after: avoid;
+      }
+
+      .section-banner h2 {
+        font-size: 17pt;
+      }
+
+      .section-banner span {
+        font-size: 5.8pt;
+      }
+
+      .story {
+        column-count: 2;
+        column-gap: 7mm;
+        column-rule: .4pt solid #000;
+      }
+
+      .headline {
+        font-size: 25pt;
+        line-height: 1;
+        break-after: avoid;
+      }
+
+      .dek {
+        font-size: 10pt;
+        break-after: avoid;
+      }
+
+      .byline {
+        font-size: 6pt;
+        margin-bottom: 2.5mm;
+      }
+
+      .story p {
+        font-size: 9.65pt;
+        text-align: justify;
+      }
+
+      .story p.dropcap::first-letter {
+        font-size: 4em;
+      }
+
+      .data-box {
+        border: .8pt solid #000;
+        border-top-width: 3pt;
+        background: #eee !important;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      .data-box dl { font-size: 7.3pt; }
+      .data-box h3 { font-size: 7.2pt; }
+      .data-box small { font-size: 5.8pt; color: #222; }
+
+      .watch {
+        border-left: 2.5pt solid #000;
+        background: #f1f1f1 !important;
+        font-size: 8.6pt;
+        break-inside: avoid;
+      }
+
+      .source {
+        font-size: 6pt;
+        color: #222;
+      }
+
+      footer {
+        font-size: 6.2pt;
+        color: #222;
+      }
+    }
+
+    .subhead {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 1rem;
+      margin: 1.15rem 0 .9rem;
+      padding-top: .9rem;
+      border-top: 5px double var(--rule);
+      break-before: avoid;
+    }
+    .subhead h2 {
+      margin: 0;
+      font-size: clamp(1.75rem, 4vw, 3rem);
+      line-height: 1;
+      text-transform: uppercase;
+    }
+    .subhead span {
+      font: 700 .65rem/1.25 var(--sans);
+      letter-spacing: .11em;
+      text-align: right;
+      text-transform: uppercase;
+    }
+    @media (max-width: 700px) {
+      .subhead { align-items: flex-start; flex-direction: column; }
+      .subhead span { text-align: left; }
+    }
+  </style>
+</head>
+<body>
+  <main class="edition">
+    <nav class="controls" aria-label="Edition controls">
+      <button type="button" id="theme-toggle">Dark theme</button>
+      <button type="button" onclick="window.print()">Print this edition</button>
+    </nav>
+    <header class="masthead">
+      <p class="kicker">Independent daily digest · Verified close to publication</p>
+      <h1>The Daily Ledger</h1>
+      <p class="strap">The world, the markets and the streets beyond the closing bell</p>
+    </header>
+    <div class="dateline">
+      <span>Friday, 4 December 2026</span>
+      <span>Edition compiled in London</span>
+      <span>All story times are stated at source</span>
+    </div>
+    <div class="inside">
+      <p class="lead"><strong>Today at a glance:</strong> Anthropic wins fast-track entry to the Nasdaq-100, with investors focused on Friday’s US jobs report. Senators confront Nvidia’s chief executive, a crocodile attack injures a tourist in Mexico, and TfL advances the DLR extension toward Thamesmead.</p>
+      <p class="note">This edition uses bylined reports with visible dates and articles that were opened and read in full. Market figures are labelled by session; official claims and unresolved damage reports are identified as such.</p>
+    </div>
+
+    <section class="section" aria-labelledby="markets">
+      <header class="section-banner">
+        <h2 id="markets">Markets &amp; Technology</h2>
+        <span>Markets · Index inclusion</span>
+      </header>
+
+      <article class="story" data-story="markets">
+        <h2 class="headline">Anthropic wins accelerated entry to the Nasdaq-100</h2>
+        <p class="dek">The AI company will join the index on 21 December, bringing billions of dollars of tracker-fund demand just weeks after its record IPO.</p>
+        <p class="byline">Markets desk · CNBC report published 4 December 2026 at 01:18 GMT</p>
+        <p class="dropcap">Anthropic will join the Nasdaq-100 on 21 December, only weeks after completing the largest initial public offering on record. Nasdaq’s fast-entry provisions let qualifying new listings enter the benchmark sooner than the normal annual reconstitution. The company follows SpaceX, another newly public business with a trillion-dollar valuation, through the same accelerated route.</p>
+        <p>The practical effect is significant because more than $800 billion of assets track the Nasdaq-100. Inclusion forces index funds and exchange-traded funds to buy shares, creating demand independent of an active manager’s view of Anthropic’s business. That can support the share price around the change, although index-driven purchases are also a one-off technical event rather than a permanent change in the company’s earnings.</p>
+        <p>Anthropic’s shares rose 8% on 3 December to close at $121.04, above the $111.50 opening price in its Nasdaq debut. They gained about another 2% in extended trading. The gain did not erase the volatility of the first weeks after listing, but it put the stock above its first-day opening level and strengthened the case that investors would absorb a large new AI listing.</p>
+        <p>The index committee will announce the full December reconstitution after the close on 11 December, including other additions and removals. Anthropic’s entry is already set for the opening on 21 December. The limited window means funds have to adjust positions quickly, which can increase trading volumes for the company and its largest technology peers.</p>
+        <p>Passive ownership does not validate Anthropic’s valuation. The company still must report revenue, manage the cost of advanced computing and justify a market capitalisation measured in trillions. Inclusion can broaden its shareholder base and reduce dependence on a narrow group of early investors. Whether that base remains after the index rebalancing depends on the results the company delivers over the next several quarters.</p>
+        <aside class="data-box" aria-label="Anthropic index entry">
+          <h3>Anthropic index entry</h3>
+          <dl><dt>Index entry date</dt><dd>21 December 2026</dd><dt>Anthropic close</dt><dd>$121.04</dd><dt>Gain on 3 December</dt><dd>+8%</dd><dt>Opening IPO price</dt><dd>$111.50</dd><dt>Assets tracking Nasdaq-100</dt><dd>more than $800bn</dd><dt>Minimum trading days under fast entry</dt><dd>15</dd></dl>
+          <small>CNBC report published 4 December 2026. The IPO opening price and later closing price are different market measures.</small>
+        </aside>
+        <p class="watch"><strong>What to watch —</strong> Watch trading around 21 December and Anthropic’s first post-IPO results; index demand may lift the shares temporarily, but revenue and compute costs will determine whether passive investors stay invested.</p>
+        <p class="source">Source: CNBC, “Anthropic to join Nasdaq-100 Index under fast-entry rules for newly listed companies,” by Jenny Lee, published 4 December 2026 and read in full.</p>
+      </article>
+    </section>
+    <section class="section" aria-labelledby="rates">
+      <header class="section-banner">
+        <h2 id="rates">Interest Rates &amp; Economy</h2>
+        <span>US labour market · Federal Reserve</span>
+      </header>
+
+      <article class="story" data-story="rates">
+        <h2 class="headline">A steady jobs report could still push the Fed to act faster</h2>
+        <p class="dek">Economists expect 86,000 new jobs and 4.1% unemployment, while wages lag inflation and traders weigh another aggressive rate rise.</p>
+        <p class="byline">Economy desk · CNBC report published 3 December 2026 at 21:28 GMT</p>
+        <p class="dropcap">The November US employment report is expected to show nonfarm payroll growth of 86,000, almost exactly the monthly average through 2026. Economists expect unemployment to remain at 4.1%, tied for the lowest rate of the year, and average hourly earnings to rise 0.3% from the previous month and 3% from a year earlier.</p>
+        <p>Those headline numbers describe a labour market that is neither collapsing nor booming. Dan North of Allianz Trade called it low-churn and stable. Employers are adding enough jobs to keep unemployment near full-employment levels, but the pace is slow enough to limit bargaining power and avoid the sort of hiring surge that might force the Fed to respond immediately.</p>
+        <p>Wage growth is falling behind prices. Annual pay growth of 3% would trail inflation of 3.8%, meaning workers could lose purchasing power even while unemployment remains low. Economists will look at which industries are hiring, whether AI investment is displacing particular roles and whether wage pressure is building in services or health care.</p>
+        <p>The Federal Reserve is expected to raise rates by a quarter point next week. Inflation has exceeded its 2% target for five and a half years, and officials consider that a bigger problem than the current pace of hiring. Market pricing implies an 8.5% chance of a half-point increase and strong odds of consecutive quarter-point moves in December and January.</p>
+        <p>Ed Yardeni of Yardeni Research argued that unemployment could fall towards 3.5% in 2027 as the labour force shrinks and AI-related hiring freezes thaw. If Friday’s payroll gain beats expectations and prior months are revised higher, the Fed could face pressure to move faster. The countdown now belongs to a single data release, which can resolve the tension between stable employment and persistent inflation.</p>
+        <aside class="data-box" aria-label="US jobs preview">
+          <h3>US jobs preview</h3>
+          <dl><dt>Expected payroll growth</dt><dd>86,000</dd><dt>October payroll growth</dt><dd>165,000</dd><dt>Expected unemployment rate</dt><dd>4.1%</dd><dt>Expected annual wage growth</dt><dd>3.0%</dd><dt>Latest annual inflation</dt><dd>3.8%</dd><dt>Market odds of 50bp hike</dt><dd>8.5%</dd></dl>
+          <small>CNBC report published 3 December 2026. Consensus estimates are not the official employment figures, which were due Friday.</small>
+        </aside>
+        <p class="watch"><strong>What to watch —</strong> Watch the payroll revision, unemployment and wage growth together. A low jobless rate with accelerating wages would sharpen the case for a half-point Fed increase.</p>
+        <p class="source">Source: CNBC, “The big November jobs report will be released Friday. Here’s what to expect,” by Jeff Cox, published 3 December 2026 and read in full.</p>
+      </article>
+    </section>
+    <section class="section" aria-labelledby="world">
+      <header class="section-banner">
+        <h2 id="world">World</h2>
+        <span>Mexico · Cozumel</span>
+      </header>
+
+      <article class="story" data-story="world">
+        <h2 class="headline">Crocodile mauls tourist on a crowded Caribbean beach</h2>
+        <p class="dek">Bystanders fought the animal with their hands and a beach chair after it seized a swimmer and tried to pull him underwater.</p>
+        <p class="byline">World desk · Metro report published 3 December 2026 at 20:52 GMT</p>
+        <p class="dropcap">A tourist was seriously injured when a crocodile seized his hand and tried to pull him underwater at a crowded beach in Cozumel, Mexico. Video recorded by other beachgoers showed the animal attacking in front of the Occidental Cozumel resort. The victim, believed to be an American in his late 50s or early 60s, suffered serious injuries to one hand; reports said two fingers were lost.</p>
+        <p>Several people intervened. One swimmer struck the crocodile on the snout while other tourists pulled the man toward shore. Someone threw a beach chair into the water, which appeared to make the animal release him. Beachgoers continued throwing objects in case it resurfaced. Safety officials and the resort were asked for comment, but the immediate response came from bystanders rather than trained wildlife crews.</p>
+        <p>The attack was not an isolated encounter. An Ironman athlete was bitten on the island last month. In April, a 72-year-old scuba diver from Washington state was attacked during a late-afternoon swim and described fighting an animal more than nine feet long. His arm had severed tendons and an artery, but surgeons saved it.</p>
+        <p>Cozumel lies off the Yucatán Peninsula, where American and Morelet crocodiles live in coastal lagoons and saltwater habitats. The American species can grow large and tolerate marine environments. The presence of crocodiles near popular beaches creates a difficult safety problem because warning signs and barriers can keep people away from wildlife habitats but cannot eliminate encounters when animals move into swimming areas.</p>
+        <p>The tourist’s injuries show how quickly a recreational swim can become a rescue. The beachgoers’ response probably prevented the crocodile from completing a death roll, but the animal’s disappearance left uncertainty about where it went and whether local authorities would close or patrol the shoreline. The incident also raises questions about whether visitors received adequate warnings in an area where crocodile sightings are not unusual.</p>
+        <aside class="data-box" aria-label="Cozumel attack">
+          <h3>Cozumel attack</h3>
+          <dl><dt>Tourist age range</dt><dd>55–60</dd><dt>Nationality reported</dt><dd>American</dd><dt>Serious injury</dt><dd>one hand</dd><dt>Fingers reportedly lost</dt><dd>2</dd><dt>Earlier bite</dt><dd>Ironman athlete, previous month</dd><dt>Other April victim age</dt><dd>72</dd></dl>
+          <small>Metro report published 3 December 2026. The tourist’s identity was not released and the resort had not commented at publication.</small>
+        </aside>
+        <p class="watch"><strong>What to watch —</strong> Watch whether Cozumel authorities close the beach or publish tracking and warning measures; repeated encounters suggest the issue is habitat management as much as individual tourist behaviour.</p>
+        <p class="source">Source: Metro, “Crocodile mauls tourist and tries to drag him underwater,” published 3 December 2026 and read in full.</p>
+      </article>
+    </section>
+    <section class="section" aria-labelledby="us">
+      <header class="section-banner">
+        <h2 id="us">United States</h2>
+        <span>Washington · Nvidia</span>
+      </header>
+
+      <article class="story" data-story="us">
+        <h2 class="headline">Senators hammer Huang over China, affairs and oversight</h2>
+        <p class="dek">Republicans and Democrats alike challenged Nvidia’s chief executive in a three-hour hearing that widened investigations into the company.</p>
+        <p class="byline">US desk · CNBC report published 3 December 2026 at 20:55 GMT</p>
+        <p class="dropcap">Nvidia chief executive Jensen Huang faced three hours of hostile questioning from senators of both parties. Senate Banking Committee chairman Tim Scott interrupted his opening statement and called the prospect of unrestricted advanced-chip sales to China a colossal mistake. Other Republicans demanded direct answers and accused Huang of arrogance and willful blindness.</p>
+        <p>The hearing expanded the focus beyond export controls. Huang acknowledged affairs with a senior Nvidia employee and Alice Huang, the Megaspeed executive suspected of being a Chinese spy. He said his relationship with her began in the second half of 2024 and continued into early 2026. He denied giving her unsupervised access to his phone and computer but conceded that he should have been more careful.</p>
+        <p>Huang said Nvidia had created a chief compliance officer role that would extend beyond export controls and reported directly to him. He also announced a global intelligence and national-security team staffed by former US intelligence personnel to share information with the government. Lawmakers questioned whether those officials could be independent when they reported to the chief executive whose conduct was under scrutiny.</p>
+        <p>Democrats framed the investigation as two connected problems: potential diversion of Nvidia chips to China and political interference by the Trump administration. They want Commerce Secretary Howard Lutnick to explain whether his department moved slowly on Megaspeed and how his former firm’s Nvidia holdings affected the response. The committee authorised a subpoena if Lutnick fails to appear on 17 December.</p>
+        <p>The panel signalled that Nvidia’s board and other employees may also be called to testify. The inquiry is now examining books, records, personal communications and the network of chip buyers, cloud providers and distributors. Huang’s standing ovation at Nvidia’s headquarters contrasts sharply with his reception in Washington, but it does not resolve questions about how restricted technology left the United States and who knew about it.</p>
+        <aside class="data-box" aria-label="Nvidia Senate hearing">
+          <h3>Nvidia Senate hearing</h3>
+          <dl><dt>Hearing duration</dt><dd>3 hours</dd><dt>Relationship began</dt><dd>second half of 2024</dd><dt>Relationship ended</dt><dd>early 2026</dd><dt>Next expected witness</dt><dd>Howard Lutnick</dd><dt>Lutnick hearing date</dt><dd>17 December 2026</dd></dl>
+          <small>CNBC report published 3 December 2026. Personal details come from Huang’s public testimony; investigations remain ongoing.</small>
+        </aside>
+        <p class="watch"><strong>What to watch —</strong> Watch Lutnick’s testimony and whether congressional investigators obtain board communications; the answers will determine whether the controversy remains a governance failure or expands into an export-control and political scandal.</p>
+        <p class="source">Source: CNBC, “‘You sold out your country’: Six takeaways from the Nvidia CEO’s Senate hearing,” by Kevin Breuninger, published 3 December 2026 and read in full.</p>
+      </article>
+    </section>
+    <section class="section" aria-labelledby="uk">
+      <header class="section-banner">
+        <h2 id="uk">United Kingdom</h2>
+        <span>London · Transport</span>
+      </header>
+
+      <article class="story" data-story="uk">
+        <h2 class="headline">DLR extension to Thamesmead moves closer to construction</h2>
+        <p class="dek">Funding principles are agreed and TfL will seek legal approval in spring 2027 for two new stations serving a major housing plan.</p>
+        <p class="byline">UK desk · Time Out London report published 3 December 2026 at 12:47 GMT</p>
+        <p class="dropcap">Transport for London has taken what it calls a significant step towards extending the Docklands Light Railway from Gallions Reach to Beckton Riverside and Thamesmead. The principles of a funding package are now agreed with City Hall, the government, Newham and Greenwich councils and other partners. TfL’s board has also approved submitting an application for a Transport and Works Act Order.</p>
+        <p>Thamesmead is poorly connected despite lying relatively close to central London. It has no direct railway station. The proposed DLR branch would add stations at Beckton Riverside and Thamesmead, giving residents a rail link to the Docklands and the wider transport network. TfL estimates that the extension could support up to 30,000 homes and 10,000 jobs.</p>
+        <p>The legal application is unusual in scale because a Transport and Works Act Order authorises construction, operation and maintenance of new rail infrastructure. TfL plans to submit it in spring 2027. If approved, construction could begin in 2028–29 and services could start in the early 2030s. The final public consultation was completed in July, but statutory approval and detailed design still lie ahead.</p>
+        <p>The project is part of a wider effort to unlock housing in an area where new homes have been constrained by transport capacity. A rail link can make development financially viable, but it also raises questions about affordability, local services and whether new residents will be able to use the railway before large housing schemes are completed. Those sequencing questions will shape the project’s social value.</p>
+        <p>The timeline means construction remains years away. Agreement on funding principles reduces one major uncertainty, but it does not guarantee the order will be granted or that costs will remain within budget. TfL will need to convert political support into a detailed financing and procurement plan while maintaining existing services through a difficult fiscal period.</p>
+        <aside class="data-box" aria-label="DLR extension timeline">
+          <h3>DLR extension timeline</h3>
+          <dl><dt>New stations</dt><dd>2</dd><dt>Potential homes supported</dt><dd>up to 30,000</dd><dt>Potential jobs supported</dt><dd>10,000</dd><dt>Legal application</dt><dd>spring 2027</dd><dt>Potential construction start</dt><dd>2028–29</dd><dt>Potential opening</dt><dd>early 2030s</dd></dl>
+          <small>Time Out London report published 3 December 2026. Dates are project estimates and depend on legal approval.</small>
+        </aside>
+        <p class="watch"><strong>What to watch —</strong> Watch the funding agreement, the spring 2027 application and the housing timetable; the rail extension must arrive before car-dependent development hardens around the new stations.</p>
+        <p class="source">Source: Time Out London, “When will the DLR extension to Thamesmead open? TfL reveals major timeline update,” by Ed Cunningham, published 3 December 2026 and read in full.</p>
+      </article>
+    </section>
+    <footer>
+      <strong>Editorial note.</strong> Stories were selected only when the complete article could be read and its publication time checked. Figures retain their source dates and attribution. The employment report figures are consensus expectations, the Nvidia allegations are attributed to testimony and investigators, and the DLR dates remain dependent on legal approval. No unverified political round-up was added merely to fill the UK section.
+    </footer>
+  </main>
+  <script>
+    (() => {
+      const root = document.documentElement;
+      const button = document.getElementById("theme-toggle");
+      const media = window.matchMedia("(prefers-color-scheme: dark)");
+      const current = () => root.dataset.theme || (media.matches ? "dark" : "light");
+      const label = () => { button.textContent = current() === "dark" ? "Light theme" : "Dark theme"; };
+      button.addEventListener("click", () => {
+        root.dataset.theme = current() === "dark" ? "light" : "dark";
+        label();
+      });
+      media.addEventListener("change", label);
+      label();
+    })();
+  </script>
+</body>
+</html>
