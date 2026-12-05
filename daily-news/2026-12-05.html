@@ -1,0 +1,662 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <title>The Daily Ledger — 5 December 2026</title>
+  <style>
+    :root {
+      --paper: #f4efe5;
+      --ink: #171512;
+      --muted: #625d54;
+      --rule: #28241f;
+      --wash: #e6ddca;
+      --wash-strong: #d9cbb2;
+      --accent: #7b2019;
+      --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, "Times New Roman", serif;
+      --sans: "Avenir Next", Avenir, "Helvetica Neue", Helvetica, Arial, sans-serif;
+    }
+
+    html[data-theme="dark"] {
+      --paper: #171717;
+      --ink: #f0eadf;
+      --muted: #bdb5a8;
+      --rule: #d7cfc2;
+      --wash: #292723;
+      --wash-strong: #3a352e;
+      --accent: #e48d7f;
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      background: var(--paper);
+      color: var(--ink);
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background:
+        linear-gradient(90deg, color-mix(in srgb, var(--paper) 96%, black 4%) 0, var(--paper) 9%, var(--paper) 91%, color-mix(in srgb, var(--paper) 96%, black 4%) 100%);
+      color: var(--ink);
+      font-family: var(--serif);
+      line-height: 1.52;
+      text-rendering: optimizeLegibility;
+    }
+
+    .edition {
+      width: min(1180px, 100%);
+      margin: 0 auto;
+      padding:
+        max(1rem, env(safe-area-inset-top))
+        max(1rem, env(safe-area-inset-right))
+        max(2rem, env(safe-area-inset-bottom))
+        max(1rem, env(safe-area-inset-left));
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: .55rem;
+      margin-bottom: .75rem;
+      font-family: var(--sans);
+    }
+
+    button {
+      appearance: none;
+      border: 1px solid var(--rule);
+      background: transparent;
+      color: var(--ink);
+      min-height: 42px;
+      padding: .55rem .9rem;
+      font: 700 .78rem/1 var(--sans);
+      letter-spacing: .05em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    button:hover,
+    button:focus-visible {
+      background: var(--ink);
+      color: var(--paper);
+    }
+
+    .masthead {
+      text-align: center;
+      border-top: 5px solid var(--rule);
+      border-bottom: 6px double var(--rule);
+      padding: .5rem 0 .9rem;
+    }
+
+    .kicker {
+      margin: 0 0 .25rem;
+      font: 700 clamp(.66rem, 1.2vw, .82rem)/1.2 var(--sans);
+      letter-spacing: .18em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(3.4rem, 10.7vw, 8.4rem);
+      font-weight: 900;
+      line-height: .8;
+      letter-spacing: -.055em;
+      text-transform: uppercase;
+    }
+
+    .strap {
+      max-width: 780px;
+      margin: .7rem auto 0;
+      font-size: clamp(1rem, 2vw, 1.25rem);
+      font-style: italic;
+    }
+
+    .dateline {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: .5rem 1.25rem;
+      margin: .85rem 0 1.25rem;
+      padding: .48rem 0;
+      border-bottom: 1px solid var(--rule);
+      font: 700 .72rem/1.3 var(--sans);
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    .section {
+      margin: 0 0 1.75rem;
+    }
+
+    .section-banner {
+      margin: 0 0 .9rem;
+      padding: .55rem .8rem;
+      background: var(--ink);
+      color: var(--paper);
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 1rem;
+      break-after: avoid;
+    }
+
+    .section-banner h2 {
+      margin: 0;
+      font: 900 clamp(1.45rem, 4vw, 2.55rem)/1 var(--serif);
+      letter-spacing: .045em;
+      text-transform: uppercase;
+    }
+
+    .section-banner span {
+      font: 700 .65rem/1.25 var(--sans);
+      letter-spacing: .11em;
+      text-align: right;
+      text-transform: uppercase;
+    }
+
+    .story {
+      column-count: 2;
+      column-gap: 2rem;
+      column-rule: 1px solid color-mix(in srgb, var(--rule) 65%, transparent);
+      orphans: 3;
+      widows: 3;
+    }
+
+    .story > * {
+      margin-top: 0;
+    }
+
+    .headline,
+    .dek,
+    .byline,
+    .source,
+    .watch {
+      column-span: all;
+    }
+
+    .headline {
+      margin-bottom: .35rem;
+      font-size: clamp(2rem, 5vw, 4.15rem);
+      font-weight: 900;
+      line-height: .98;
+      letter-spacing: -.03em;
+      text-wrap: balance;
+    }
+
+    .dek {
+      margin-bottom: .45rem;
+      color: var(--muted);
+      font-size: clamp(1.05rem, 2.3vw, 1.45rem);
+      font-style: italic;
+      line-height: 1.3;
+    }
+
+    .byline {
+      margin-bottom: .95rem;
+      padding-bottom: .65rem;
+      border-bottom: 1px solid var(--rule);
+      font: 700 .7rem/1.4 var(--sans);
+      letter-spacing: .07em;
+      text-transform: uppercase;
+    }
+
+    .story p {
+      margin: 0 0 .75rem;
+      text-align: justify;
+      hyphens: auto;
+    }
+
+    .story p.dropcap::first-letter {
+      float: left;
+      margin: .08em .11em 0 0;
+      color: var(--accent);
+      font-size: 4.3em;
+      font-weight: 900;
+      line-height: .72;
+    }
+
+    .data-box {
+      break-inside: avoid;
+      margin: .25rem 0 1rem;
+      padding: .8rem .9rem;
+      border: 1px solid var(--rule);
+      border-top: 5px solid var(--rule);
+      background: var(--wash);
+      font-family: var(--sans);
+    }
+
+    .data-box h3 {
+      margin: 0 0 .45rem;
+      font-size: .78rem;
+      line-height: 1.2;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+
+    .data-box dl {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: .3rem .7rem;
+      margin: 0;
+      font-size: .79rem;
+      line-height: 1.25;
+    }
+
+    .data-box dt { font-weight: 700; }
+    .data-box dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; }
+
+    .data-box small {
+      display: block;
+      margin-top: .55rem;
+      font-size: .62rem;
+      line-height: 1.35;
+      color: var(--muted);
+    }
+
+    .watch {
+      margin: .2rem 0 .75rem;
+      padding: .68rem .8rem;
+      border-left: 5px solid var(--accent);
+      background: color-mix(in srgb, var(--wash) 72%, transparent);
+      font-size: .93rem;
+      line-height: 1.35;
+      break-inside: avoid;
+    }
+
+    .source {
+      margin: .2rem 0 0;
+      padding-top: .6rem;
+      border-top: 1px solid var(--rule);
+      color: var(--muted);
+      font: 600 .66rem/1.45 var(--sans);
+      letter-spacing: .035em;
+    }
+
+    .inside {
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap: 1rem;
+      margin-bottom: 1.2rem;
+      padding: .9rem 0;
+      border-top: 1px solid var(--rule);
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .inside p { margin: 0; }
+    .inside .lead { font-size: 1.12rem; }
+    .inside .note { color: var(--muted); font-style: italic; }
+
+    footer {
+      margin-top: 2rem;
+      padding-top: .8rem;
+      border-top: 5px double var(--rule);
+      font-family: var(--sans);
+      font-size: .69rem;
+      line-height: 1.45;
+      color: var(--muted);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      html:not([data-theme]) {
+        --paper: #171717;
+        --ink: #f0eadf;
+        --muted: #bdb5a8;
+        --rule: #d7cfc2;
+        --wash: #292723;
+        --wash-strong: #3a352e;
+        --accent: #e48d7f;
+      }
+    }
+
+    @media (max-width: 700px) {
+      .edition {
+        padding-left: max(.75rem, env(safe-area-inset-left));
+        padding-right: max(.75rem, env(safe-area-inset-right));
+      }
+
+      .controls { justify-content: stretch; }
+      .controls button { flex: 1 1 45%; }
+      .story { column-count: 1; }
+      .dateline { display: block; }
+      .dateline span { display: block; margin-top: .3rem; }
+      .section-banner { align-items: flex-start; flex-direction: column; gap: .35rem; }
+      .section-banner span { text-align: left; }
+      .inside { grid-template-columns: 1fr; }
+      .story p { text-align: left; }
+    }
+
+    @page {
+      size: A4;
+      margin: 11mm;
+    }
+
+    @media print {
+      .section + .section {
+        break-before: page;
+        page-break-before: always;
+      }
+      :root,
+      html,
+      html[data-theme],
+      html:not([data-theme]) {
+        --paper: #fff;
+        --ink: #000;
+        --muted: #222;
+        --rule: #000;
+        --wash: #eee;
+        --wash-strong: #ddd;
+        --accent: #000;
+        color-scheme: light;
+      }
+
+      html, body {
+        background: #fff !important;
+        color: #000 !important;
+      }
+
+      body {
+        font-size: 9.65pt;
+        line-height: 1.34;
+      }
+
+      .edition {
+        width: 100%;
+        max-width: none;
+        padding: 0;
+      }
+
+      .controls,
+      .inside {
+        display: none !important;
+      }
+
+      .masthead {
+        border-top-width: 3px;
+        border-bottom: 5px double #000;
+        padding-top: 0;
+      }
+
+      h1 {
+        font-size: 54pt;
+        line-height: .85;
+      }
+
+      .strap {
+        font-size: 10pt;
+      }
+
+      .dateline {
+        margin: 3mm 0 4mm;
+        font-size: 6.2pt;
+      }
+
+      .section { margin-bottom: 5mm; }
+
+      .section-banner {
+        margin-bottom: 3mm;
+        padding: 1.4mm 2mm;
+        break-after: avoid;
+      }
+
+      .section-banner h2 {
+        font-size: 17pt;
+      }
+
+      .section-banner span {
+        font-size: 5.8pt;
+      }
+
+      .story {
+        column-count: 2;
+        column-gap: 7mm;
+        column-rule: .4pt solid #000;
+      }
+
+      .headline {
+        font-size: 25pt;
+        line-height: 1;
+        break-after: avoid;
+      }
+
+      .dek {
+        font-size: 10pt;
+        break-after: avoid;
+      }
+
+      .byline {
+        font-size: 6pt;
+        margin-bottom: 2.5mm;
+      }
+
+      .story p {
+        font-size: 9.65pt;
+        text-align: justify;
+      }
+
+      .story p.dropcap::first-letter {
+        font-size: 4em;
+      }
+
+      .data-box {
+        border: .8pt solid #000;
+        border-top-width: 3pt;
+        background: #eee !important;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      .data-box dl { font-size: 7.3pt; }
+      .data-box h3 { font-size: 7.2pt; }
+      .data-box small { font-size: 5.8pt; color: #222; }
+
+      .watch {
+        border-left: 2.5pt solid #000;
+        background: #f1f1f1 !important;
+        font-size: 8.6pt;
+        break-inside: avoid;
+      }
+
+      .source {
+        font-size: 6pt;
+        color: #222;
+      }
+
+      footer {
+        font-size: 6.2pt;
+        color: #222;
+      }
+    }
+
+    .subhead {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 1rem;
+      margin: 1.15rem 0 .9rem;
+      padding-top: .9rem;
+      border-top: 5px double var(--rule);
+      break-before: avoid;
+    }
+    .subhead h2 {
+      margin: 0;
+      font-size: clamp(1.75rem, 4vw, 3rem);
+      line-height: 1;
+      text-transform: uppercase;
+    }
+    .subhead span {
+      font: 700 .65rem/1.25 var(--sans);
+      letter-spacing: .11em;
+      text-align: right;
+      text-transform: uppercase;
+    }
+    @media (max-width: 700px) {
+      .subhead { align-items: flex-start; flex-direction: column; }
+      .subhead span { text-align: left; }
+    }
+  </style>
+</head>
+<body>
+  <main class="edition">
+    <nav class="controls" aria-label="Edition controls">
+      <button type="button" id="theme-toggle">Dark theme</button>
+      <button type="button" onclick="window.print()">Print this edition</button>
+    </nav>
+    <header class="masthead">
+      <p class="kicker">Independent daily digest · Verified close to publication</p>
+      <h1>The Daily Ledger</h1>
+      <p class="strap">The world, the markets and the streets beyond the closing bell</p>
+    </header>
+    <div class="dateline">
+      <span>Saturday, 5 December 2026</span>
+      <span>Edition compiled in London</span>
+      <span>All story times are stated at source</span>
+    </div>
+    <div class="inside">
+      <p class="lead"><strong>Today at a glance:</strong> Bitcoin falls below $50,000 on quantum-computing fears, while a surprise decline in US payrolls complicates the Federal Reserve’s next move. An unexplained blast kills five at Russia’s Sarov complex, John Bolton is sentenced, and London advances major car-free proposals.</p>
+      <p class="note">This edition uses bylined reports with visible dates and articles that were opened and read in full. Market figures are labelled by session; official claims and unresolved damage reports are identified as such.</p>
+    </div>
+
+    <section class="section" aria-labelledby="markets">
+      <header class="section-banner">
+        <h2 id="markets">Markets &amp; Technology</h2>
+        <span>Cryptocurrency · Quantum risk</span>
+      </header>
+
+      <article class="story" data-story="markets">
+        <h2 class="headline">Bitcoin falls below $50,000 as quantum fears spread</h2>
+        <p class="dek">The network is not yet compromised, but its decentralised governance may struggle to adopt resistant cryptography before the threat matures.</p>
+        <p class="byline">Markets desk · CNBC report published 4 December 2026 at 18:42 GMT</p>
+        <p class="dropcap">Bitcoin fell below $50,000 for the first time in two years after the US National Security Agency urged businesses to accelerate the shift to post-quantum cryptography. There is no public evidence that Bitcoin’s cryptographic protections have been broken, and the gap between current quantum machines and those needed to attack the network remains large. The sell-off nevertheless showed how quickly a distant technical risk can become a present financial one.</p>
+        <p>The problem is not only developing quantum-resistant cryptography. Bitcoin has no central authority able to force developers, miners, exchanges, wallet providers and holders to adopt changes. Its last major upgrade took three years to complete. Analysts warned that a decentralised network may move too slowly to make a complex transition before a sufficiently powerful quantum computer appears.</p>
+        <p>Infrastructure companies can act sooner. Coinbase declared a companywide “Code Red” to accelerate post-quantum protections for wallets, custody and exchange systems. TD Cowen’s Lance Vitanza said the unusually forceful language from US security agencies and the response from major technology companies meant the warning should not be dismissed as another crypto scare.</p>
+        <p>The market pressure extends to companies that hold bitcoin on their balance sheets. Many traded at a premium to their holdings during the boom; some now trade at a discount, making it harder to raise capital to buy more coins and potentially forcing sales to support share prices. Japan’s Metaplanet changed its policy to permit selling up to 15% of its Bitcoin, roughly 6,600 coins.</p>
+        <p>The price has become a prediction market on whether cryptographers can implement a credible upgrade before quantum computing matures. Wallets and custodians can improve their own safeguards, but Bitcoin’s underlying protocol requires broad consensus. Until that process has a clear roadmap, the uncertainty is likely to remain a persistent overhang on the asset even when no attacker is yet capable of exploiting it.</p>
+        <aside class="data-box" aria-label="Bitcoin and quantum risk">
+          <h3>Bitcoin and quantum risk</h3>
+          <dl><dt>Bitcoin level</dt><dd>below $50,000</dd><dt>Prior occurrence</dt><dd>two years earlier</dd><dt>Bitcoin 2021 upgrade duration</dt><dd>3 years</dd><dt>Metaplanet potential sale</dt><dd>up to 15% / about 6,600 BTC</dd><dt>Public evidence of compromise</dt><dd>none</dd></dl>
+          <small>CNBC report published 4 December 2026. The warning concerns a future cryptographic threat; no quantum break was reported.</small>
+        </aside>
+        <p class="watch"><strong>What to watch —</strong> Watch the first concrete post-quantum proposal and the level of support from miners, exchanges and large holders; technical consensus will matter more than any single company’s internal upgrade.</p>
+        <p class="source">Source: CNBC, “Bitcoin faces a race against time to prepare for quantum threat,” by Tanaya Macheel, published 4 December 2026 and read in full.</p>
+      </article>
+    </section>
+    <section class="section" aria-labelledby="rates">
+      <header class="section-banner">
+        <h2 id="rates">Interest Rates &amp; Economy</h2>
+        <span>US labour market · Federal Reserve</span>
+      </header>
+
+      <article class="story" data-story="rates">
+        <h2 class="headline">A surprise 6,000-job decline complicates the Fed’s next move</h2>
+        <p class="dek">Payrolls contracted, unemployment fell to 4% and the labour force shrank, leaving inflation and employment pointing in opposite directions.</p>
+        <p class="byline">Economy desk · CNBC report published 4 December 2026 at 13:30 GMT</p>
+        <p class="dropcap">US nonfarm payrolls fell by a seasonally adjusted 6,000 in November, far below expectations for an 86,000 gain. October’s increase was revised down to 144,000 and September’s figure was reduced by 57,000 to just 3,000. The three-month average now stands at 47,000, less than half its prior level.</p>
+        <p>The unemployment rate nevertheless fell to 4%, while average hourly earnings rose 0.2% from October and 3% from a year earlier. The labour force shrank by 178,000 and participation slipped to 61.8%. The lower jobless rate therefore reflected a smaller workforce as well as changes in employment, not a simple surge in hiring.</p>
+        <p>The report complicates the Federal Reserve’s final meeting of the year. Policymakers have focused on inflation above 2% for about five and a half years, while assuming the labour market was resilient enough to withstand another increase. Weak payrolls challenge that premise, even as the unemployment rate and wage figures remain inconsistent with a severe downturn.</p>
+        <p>Market pricing shifted towards a quarter-point increase next week and away from a larger move. Goldman Sachs’s Lindsay Rosner said the data were disappointing but still consistent with further tightening alongside robust growth and high inflation. Apollo’s Torsten Slok disagreed, arguing the dual mandate now points in opposite directions: inflation favours a hike, while employment favours a cut.</p>
+        <p>The details were uneven. Health care added 17,000 jobs and manufacturing 13,000, while transportation and warehousing lost 13,000, retail shed 6,000 and government fell by 12,000. Household employment rose 22,000, but the average duration of unemployment reached 27.4 weeks. The Fed must now decide whether one weak report is a warning or a temporary statistical swing.</p>
+        <aside class="data-box" aria-label="November US jobs report">
+          <h3>November US jobs report</h3>
+          <dl><dt>Payroll change</dt><dd>−6,000</dd><dt>Consensus expectation</dt><dd>+86,000</dd><dt>Unemployment rate</dt><dd>4.0%</dd><dt>Annual wage growth</dt><dd>3.0%</dd><dt>Labour-force change</dt><dd>−178,000</dd><dt>Three-month average payroll gain</dt><dd>47,000</dd></dl>
+          <small>CNBC report published 4 December 2026, citing Bureau of Labor Statistics data and CME FedWatch.</small>
+        </aside>
+        <p class="watch"><strong>What to watch —</strong> Watch the Fed’s projections and vote split on Wednesday. A divided committee would signal that one payroll decline has made the next rate decision genuinely uncertain.</p>
+        <p class="source">Source: CNBC, “Jobs market hits the brakes with ‘shocking’ 6,000 drop in November, clouding the picture for the Fed,” by Jeff Cox, published 4 December 2026 and read in full.</p>
+      </article>
+    </section>
+    <section class="section" aria-labelledby="world">
+      <header class="section-banner">
+        <h2 id="world">World</h2>
+        <span>Russia · Nuclear complex</span>
+      </header>
+
+      <article class="story" data-story="world">
+        <h2 class="headline">Five killed in an explosion at Russia’s secret Sarov site</h2>
+        <p class="dek">Officials blame a spontaneous gunpowder detonation inside a conventional-munitions production area, not a nuclear release.</p>
+        <p class="byline">World desk · Metro report published 4 December 2026 at 09:02 GMT</p>
+        <p class="dropcap">Five people were killed in an explosion at Russia’s Federal Nuclear Centre in Sarov, a closed city that was the birthplace of the Soviet atomic bomb. The Emergency Situations Ministry said a gunpowder charge detonated spontaneously at a production site for conventional munitions. Officials reported no elevated radiation and said there was no danger to the public or environment.</p>
+        <p>The centre said the incident occurred during scheduled work on Thursday evening. Emergency crews and management reached the scene promptly, but the facility did not identify the victims or explain how the gunpowder exploded. Sarov, once so secret it was absent from Soviet maps, remains central to the design and maintenance of Moscow’s nuclear arsenal and conventional defence research.</p>
+        <p>The blast coincided with a wave of Ukrainian drone attacks on military-industrial targets in the surrounding Nizhny Novgorod region. Ukrainian drones struck the Sverdlov explosives plant in Dzerzhinsk and a defence ministry arsenal in Yuganets. Officials reported damage to industrial and residential buildings, but there was no immediate evidence that the Sarov explosion was caused by a drone or linked to the attacks.</p>
+        <p>Timing matters because an accident during scheduled work is a safety failure, while an external attack on a nuclear site would be an escalation with implications beyond Russia. Russia has not released a full technical account, and independent inspection is unlikely at a closed facility. The lack of radiation readings is reassuring but does not by itself explain the cause of the detonation.</p>
+        <p>The incident evokes earlier mysteries at Sarov and in Russia’s nuclear programme, including a 2019 explosion in the north that killed five nuclear specialists. Without transparent evidence, the safest reading is that the official account remains unverified. The closure of a sensitive site and the war’s proximity to defence facilities make it important to distinguish an industrial accident from a deliberate strike.</p>
+        <aside class="data-box" aria-label="Sarov facility incident">
+          <h3>Sarov facility incident</h3>
+          <dl><dt>People killed</dt><dd>5</dd><dt>Date</dt><dd>Thursday evening</dd><dt>Location</dt><dd>Sarov, closed nuclear city</dd><dt>Reported cause</dt><dd>spontaneous gunpowder detonation</dd><dt>Radiation threat reported</dt><dd>none</dd><dt>Drone link</dt><dd>not established</dd></dl>
+          <small>Metro report published 4 December 2026. The official cause and absence of radiation damage had not been independently verified.</small>
+        </aside>
+        <p class="watch"><strong>What to watch —</strong> Watch for technical disclosures from Rosatom or Sarov, and whether Ukrainian or Russian officials connect the blast to the drone attacks; the distinction between accident and attack remains unresolved.</p>
+        <p class="source">Source: Metro, “Five killed during mystery ‘emergency’ at Putin’s nuclear weapons facility,” published 4 December 2026 and read in full.</p>
+      </article>
+    </section>
+    <section class="section" aria-labelledby="us">
+      <header class="section-banner">
+        <h2 id="us">United States</h2>
+        <span>Washington · National security</span>
+      </header>
+
+      <article class="story" data-story="us">
+        <h2 class="headline">John Bolton sentenced to six months for retaining secrets</h2>
+        <p class="dek">The former national security adviser is fined $2.25 million after admitting he kept and shared classified material for a memoir.</p>
+        <p class="byline">US desk · CNBC report published 4 December 2026 at 16:16 GMT</p>
+        <p class="dropcap">Former national security adviser John Bolton was sentenced to six months in prison and fined $2.25 million for retaining highly sensitive national defence information after leaving the Trump White House in 2019. Bolton, 78, admitted that he kept classified material and used it in his memoir, The Room Where It Happened, which was critical of the president.</p>
+        <p>Judge Theodore Chuang said Bolton had occupied a position of trust and should have known better. Bolton apologised, saying he never intended to hurt his country and accepted sole responsibility. He pleaded guilty in June to one criminal count after initially facing 18 charges involving the retention and transmission of national defence information.</p>
+        <p>The Justice Department said Bolton used personal accounts to send classified information to family members and recorded highly sensitive material in personal diary entries. The information included military plans, covert US actions in foreign countries and intelligence from human sources and intercepted communications. His personal email account was later hacked by an actor allegedly linked to Iran.</p>
+        <p>Bolton told authorities about the hack but did not disclose that the account contained national defence information. As part of his plea, he forfeited his federal pension and health insurance. Prosecutors sought five years, while his lawyers argued for probation and raised concerns about his safety in prison. The judge said his age and long public service justified a shorter term.</p>
+        <p>President Donald Trump welcomed the sentence in a social-media post. Bolton’s case establishes a direct consequence for an official who treated sensitive records as material for a personal account, but it also raises broader questions about how former officials preserve a historical record without placing sources, operations or current intelligence at risk.</p>
+        <aside class="data-box" aria-label="Bolton sentencing">
+          <h3>Bolton sentencing</h3>
+          <dl><dt>Prison sentence</dt><dd>6 months</dd><dt>Fine</dt><dd>$2.25 million</dd><dt>Bolton’s age</dt><dd>78</dd><dt>Original charges</dt><dd>18</dd><dt>Plea counts</dt><dd>1</dd><dt>Prosecution request</dt><dd>5 years</dd></dl>
+          <small>CNBC report published 4 December 2026, citing the court and Department of Justice.</small>
+        </aside>
+        <p class="watch"><strong>What to watch —</strong> Watch whether Bolton appeals and whether the case changes record-keeping practices for former national-security officials, particularly their use of personal email and diaries.</p>
+        <p class="source">Source: CNBC, “John Bolton, former Trump advisor, sentenced to six months in prison for retaining defense info,” by Dan Mangan, published 4 December 2026 and read in full.</p>
+      </article>
+    </section>
+    <section class="section" aria-labelledby="uk">
+      <header class="section-banner">
+        <h2 id="uk">United Kingdom</h2>
+        <span>London · Streets</span>
+      </header>
+
+      <article class="story" data-story="uk">
+        <h2 class="headline">Piccadilly Circus and Regent Street move towards car-free status</h2>
+        <p class="dek">New plans would create 35,000 square metres of pedestrian space, equal to about five football pitches.</p>
+        <p class="byline">UK desk · Time Out London report published 4 December 2026 at 11:13 GMT</p>
+        <p class="dropcap">London Mayor Sadiq Khan is backing proposals to remove traffic from Regent Street St James’s, Waterloo Place and the south side of Piccadilly Circus. Westminster City Council and the Crown Estate want to expand the existing pedestrian area at Piccadilly Circus and run it south toward St James’s Park. The plans have been developed since 2024 and would create 35,000 square metres of public space.</p>
+        <p>The design would make Haymarket two-way to absorb north-south traffic. New green spaces, wider pavements, seating and cycle lanes would replace some road capacity. Those features are intended to make walking and cycling safer around one of the city’s busiest tourist districts, but they will also change access for deliveries, taxis and buses that serve the West End.</p>
+        <p>Greenwich Council is pursuing a separate scheme around the market. College Approach and part of King William Walk would become pedestrian-only from 8am to 7pm, with service and delivery vehicles allowed outside those hours. Pavements around Cutty Sark station would be widened, new public space added and buses rerouted through a two-way system on Greenwich Church Street and Nelson Road.</p>
+        <p>The proposals follow the pedestrianisation of much of Oxford Street and Camden High Street. City Hall says Oxford Street footfall after 6pm rose 19% in the first week, while Camden reported cleaner air and lower crime. Those results are encouraging for supporters, although each district has different traffic patterns and public-transport needs.</p>
+        <p>Formal consultation on the central London scheme is expected in 2027, while the Greenwich consultation is open until 18 January 2027. The projects would change how people reach shops, theatres and transport hubs, so their success depends on whether nearby streets absorb displaced traffic without creating new congestion.</p>
+        <aside class="data-box" aria-label="London car-free proposals">
+          <h3>London car-free proposals</h3>
+          <dl><dt>New central pedestrian space</dt><dd>35,000 sq m</dd><dt>Equivalent football pitches</dt><dd>about 5</dd><dt>Oxford Street post-6pm footfall gain</dt><dd>+19%</dd><dt>Greenwich car-free window</dt><dd>8am–7pm</dd><dt>Greenwich consultation closes</dt><dd>18 January 2027</dd><dt>Central London consultation expected</dt><dd>2027</dd></dl>
+          <small>Time Out London report published 4 December 2026. The schemes remain proposals and the central London consultation had not begun.</small>
+        </aside>
+        <p class="watch"><strong>What to watch —</strong> Watch the consultation responses from residents, businesses and transport operators, especially over deliveries and bus capacity; pedestrian space can improve the public realm while shifting congestion elsewhere.</p>
+        <p class="source">Source: Time Out London, “Huge chunks of Piccadilly Circus, Regent Street and Greenwich are set to go car-free,” by Amy Houghton, published 4 December 2026 and read in full.</p>
+      </article>
+    </section>
+    <footer>
+      <strong>Editorial note.</strong> Stories were selected only when the complete article could be read and its publication time checked. Figures retain their source dates and attribution. Bitcoin has not been shown to be cryptographically compromised, the Sarov blast’s cause is Russia’s official account, and the London traffic plans remain proposals. No unverified political round-up was added merely to fill the UK section.
+    </footer>
+  </main>
+  <script>
+    (() => {
+      const root = document.documentElement;
+      const button = document.getElementById("theme-toggle");
+      const media = window.matchMedia("(prefers-color-scheme: dark)");
+      const current = () => root.dataset.theme || (media.matches ? "dark" : "light");
+      const label = () => { button.textContent = current() === "dark" ? "Light theme" : "Dark theme"; };
+      button.addEventListener("click", () => {
+        root.dataset.theme = current() === "dark" ? "light" : "dark";
+        label();
+      });
+      media.addEventListener("change", label);
+      label();
+    })();
+  </script>
+</body>
+</html>
