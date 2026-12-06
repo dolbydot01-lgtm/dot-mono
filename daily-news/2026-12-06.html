@@ -1,0 +1,662 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <title>The Daily Ledger — 6 December 2026</title>
+  <style>
+    :root {
+      --paper: #f4efe5;
+      --ink: #171512;
+      --muted: #625d54;
+      --rule: #28241f;
+      --wash: #e6ddca;
+      --wash-strong: #d9cbb2;
+      --accent: #7b2019;
+      --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, "Times New Roman", serif;
+      --sans: "Avenir Next", Avenir, "Helvetica Neue", Helvetica, Arial, sans-serif;
+    }
+
+    html[data-theme="dark"] {
+      --paper: #171717;
+      --ink: #f0eadf;
+      --muted: #bdb5a8;
+      --rule: #d7cfc2;
+      --wash: #292723;
+      --wash-strong: #3a352e;
+      --accent: #e48d7f;
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      background: var(--paper);
+      color: var(--ink);
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background:
+        linear-gradient(90deg, color-mix(in srgb, var(--paper) 96%, black 4%) 0, var(--paper) 9%, var(--paper) 91%, color-mix(in srgb, var(--paper) 96%, black 4%) 100%);
+      color: var(--ink);
+      font-family: var(--serif);
+      line-height: 1.52;
+      text-rendering: optimizeLegibility;
+    }
+
+    .edition {
+      width: min(1180px, 100%);
+      margin: 0 auto;
+      padding:
+        max(1rem, env(safe-area-inset-top))
+        max(1rem, env(safe-area-inset-right))
+        max(2rem, env(safe-area-inset-bottom))
+        max(1rem, env(safe-area-inset-left));
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: .55rem;
+      margin-bottom: .75rem;
+      font-family: var(--sans);
+    }
+
+    button {
+      appearance: none;
+      border: 1px solid var(--rule);
+      background: transparent;
+      color: var(--ink);
+      min-height: 42px;
+      padding: .55rem .9rem;
+      font: 700 .78rem/1 var(--sans);
+      letter-spacing: .05em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    button:hover,
+    button:focus-visible {
+      background: var(--ink);
+      color: var(--paper);
+    }
+
+    .masthead {
+      text-align: center;
+      border-top: 5px solid var(--rule);
+      border-bottom: 6px double var(--rule);
+      padding: .5rem 0 .9rem;
+    }
+
+    .kicker {
+      margin: 0 0 .25rem;
+      font: 700 clamp(.66rem, 1.2vw, .82rem)/1.2 var(--sans);
+      letter-spacing: .18em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(3.4rem, 10.7vw, 8.4rem);
+      font-weight: 900;
+      line-height: .8;
+      letter-spacing: -.055em;
+      text-transform: uppercase;
+    }
+
+    .strap {
+      max-width: 780px;
+      margin: .7rem auto 0;
+      font-size: clamp(1rem, 2vw, 1.25rem);
+      font-style: italic;
+    }
+
+    .dateline {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: .5rem 1.25rem;
+      margin: .85rem 0 1.25rem;
+      padding: .48rem 0;
+      border-bottom: 1px solid var(--rule);
+      font: 700 .72rem/1.3 var(--sans);
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    .section {
+      margin: 0 0 1.75rem;
+    }
+
+    .section-banner {
+      margin: 0 0 .9rem;
+      padding: .55rem .8rem;
+      background: var(--ink);
+      color: var(--paper);
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 1rem;
+      break-after: avoid;
+    }
+
+    .section-banner h2 {
+      margin: 0;
+      font: 900 clamp(1.45rem, 4vw, 2.55rem)/1 var(--serif);
+      letter-spacing: .045em;
+      text-transform: uppercase;
+    }
+
+    .section-banner span {
+      font: 700 .65rem/1.25 var(--sans);
+      letter-spacing: .11em;
+      text-align: right;
+      text-transform: uppercase;
+    }
+
+    .story {
+      column-count: 2;
+      column-gap: 2rem;
+      column-rule: 1px solid color-mix(in srgb, var(--rule) 65%, transparent);
+      orphans: 3;
+      widows: 3;
+    }
+
+    .story > * {
+      margin-top: 0;
+    }
+
+    .headline,
+    .dek,
+    .byline,
+    .source,
+    .watch {
+      column-span: all;
+    }
+
+    .headline {
+      margin-bottom: .35rem;
+      font-size: clamp(2rem, 5vw, 4.15rem);
+      font-weight: 900;
+      line-height: .98;
+      letter-spacing: -.03em;
+      text-wrap: balance;
+    }
+
+    .dek {
+      margin-bottom: .45rem;
+      color: var(--muted);
+      font-size: clamp(1.05rem, 2.3vw, 1.45rem);
+      font-style: italic;
+      line-height: 1.3;
+    }
+
+    .byline {
+      margin-bottom: .95rem;
+      padding-bottom: .65rem;
+      border-bottom: 1px solid var(--rule);
+      font: 700 .7rem/1.4 var(--sans);
+      letter-spacing: .07em;
+      text-transform: uppercase;
+    }
+
+    .story p {
+      margin: 0 0 .75rem;
+      text-align: justify;
+      hyphens: auto;
+    }
+
+    .story p.dropcap::first-letter {
+      float: left;
+      margin: .08em .11em 0 0;
+      color: var(--accent);
+      font-size: 4.3em;
+      font-weight: 900;
+      line-height: .72;
+    }
+
+    .data-box {
+      break-inside: avoid;
+      margin: .25rem 0 1rem;
+      padding: .8rem .9rem;
+      border: 1px solid var(--rule);
+      border-top: 5px solid var(--rule);
+      background: var(--wash);
+      font-family: var(--sans);
+    }
+
+    .data-box h3 {
+      margin: 0 0 .45rem;
+      font-size: .78rem;
+      line-height: 1.2;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+
+    .data-box dl {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: .3rem .7rem;
+      margin: 0;
+      font-size: .79rem;
+      line-height: 1.25;
+    }
+
+    .data-box dt { font-weight: 700; }
+    .data-box dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; }
+
+    .data-box small {
+      display: block;
+      margin-top: .55rem;
+      font-size: .62rem;
+      line-height: 1.35;
+      color: var(--muted);
+    }
+
+    .watch {
+      margin: .2rem 0 .75rem;
+      padding: .68rem .8rem;
+      border-left: 5px solid var(--accent);
+      background: color-mix(in srgb, var(--wash) 72%, transparent);
+      font-size: .93rem;
+      line-height: 1.35;
+      break-inside: avoid;
+    }
+
+    .source {
+      margin: .2rem 0 0;
+      padding-top: .6rem;
+      border-top: 1px solid var(--rule);
+      color: var(--muted);
+      font: 600 .66rem/1.45 var(--sans);
+      letter-spacing: .035em;
+    }
+
+    .inside {
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap: 1rem;
+      margin-bottom: 1.2rem;
+      padding: .9rem 0;
+      border-top: 1px solid var(--rule);
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .inside p { margin: 0; }
+    .inside .lead { font-size: 1.12rem; }
+    .inside .note { color: var(--muted); font-style: italic; }
+
+    footer {
+      margin-top: 2rem;
+      padding-top: .8rem;
+      border-top: 5px double var(--rule);
+      font-family: var(--sans);
+      font-size: .69rem;
+      line-height: 1.45;
+      color: var(--muted);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      html:not([data-theme]) {
+        --paper: #171717;
+        --ink: #f0eadf;
+        --muted: #bdb5a8;
+        --rule: #d7cfc2;
+        --wash: #292723;
+        --wash-strong: #3a352e;
+        --accent: #e48d7f;
+      }
+    }
+
+    @media (max-width: 700px) {
+      .edition {
+        padding-left: max(.75rem, env(safe-area-inset-left));
+        padding-right: max(.75rem, env(safe-area-inset-right));
+      }
+
+      .controls { justify-content: stretch; }
+      .controls button { flex: 1 1 45%; }
+      .story { column-count: 1; }
+      .dateline { display: block; }
+      .dateline span { display: block; margin-top: .3rem; }
+      .section-banner { align-items: flex-start; flex-direction: column; gap: .35rem; }
+      .section-banner span { text-align: left; }
+      .inside { grid-template-columns: 1fr; }
+      .story p { text-align: left; }
+    }
+
+    @page {
+      size: A4;
+      margin: 11mm;
+    }
+
+    @media print {
+      .section + .section {
+        break-before: page;
+        page-break-before: always;
+      }
+      :root,
+      html,
+      html[data-theme],
+      html:not([data-theme]) {
+        --paper: #fff;
+        --ink: #000;
+        --muted: #222;
+        --rule: #000;
+        --wash: #eee;
+        --wash-strong: #ddd;
+        --accent: #000;
+        color-scheme: light;
+      }
+
+      html, body {
+        background: #fff !important;
+        color: #000 !important;
+      }
+
+      body {
+        font-size: 9.65pt;
+        line-height: 1.34;
+      }
+
+      .edition {
+        width: 100%;
+        max-width: none;
+        padding: 0;
+      }
+
+      .controls,
+      .inside {
+        display: none !important;
+      }
+
+      .masthead {
+        border-top-width: 3px;
+        border-bottom: 5px double #000;
+        padding-top: 0;
+      }
+
+      h1 {
+        font-size: 54pt;
+        line-height: .85;
+      }
+
+      .strap {
+        font-size: 10pt;
+      }
+
+      .dateline {
+        margin: 3mm 0 4mm;
+        font-size: 6.2pt;
+      }
+
+      .section { margin-bottom: 5mm; }
+
+      .section-banner {
+        margin-bottom: 3mm;
+        padding: 1.4mm 2mm;
+        break-after: avoid;
+      }
+
+      .section-banner h2 {
+        font-size: 17pt;
+      }
+
+      .section-banner span {
+        font-size: 5.8pt;
+      }
+
+      .story {
+        column-count: 2;
+        column-gap: 7mm;
+        column-rule: .4pt solid #000;
+      }
+
+      .headline {
+        font-size: 25pt;
+        line-height: 1;
+        break-after: avoid;
+      }
+
+      .dek {
+        font-size: 10pt;
+        break-after: avoid;
+      }
+
+      .byline {
+        font-size: 6pt;
+        margin-bottom: 2.5mm;
+      }
+
+      .story p {
+        font-size: 9.65pt;
+        text-align: justify;
+      }
+
+      .story p.dropcap::first-letter {
+        font-size: 4em;
+      }
+
+      .data-box {
+        border: .8pt solid #000;
+        border-top-width: 3pt;
+        background: #eee !important;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      .data-box dl { font-size: 7.3pt; }
+      .data-box h3 { font-size: 7.2pt; }
+      .data-box small { font-size: 5.8pt; color: #222; }
+
+      .watch {
+        border-left: 2.5pt solid #000;
+        background: #f1f1f1 !important;
+        font-size: 8.6pt;
+        break-inside: avoid;
+      }
+
+      .source {
+        font-size: 6pt;
+        color: #222;
+      }
+
+      footer {
+        font-size: 6.2pt;
+        color: #222;
+      }
+    }
+
+    .subhead {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 1rem;
+      margin: 1.15rem 0 .9rem;
+      padding-top: .9rem;
+      border-top: 5px double var(--rule);
+      break-before: avoid;
+    }
+    .subhead h2 {
+      margin: 0;
+      font-size: clamp(1.75rem, 4vw, 3rem);
+      line-height: 1;
+      text-transform: uppercase;
+    }
+    .subhead span {
+      font: 700 .65rem/1.25 var(--sans);
+      letter-spacing: .11em;
+      text-align: right;
+      text-transform: uppercase;
+    }
+    @media (max-width: 700px) {
+      .subhead { align-items: flex-start; flex-direction: column; }
+      .subhead span { text-align: left; }
+    }
+  </style>
+</head>
+<body>
+  <main class="edition">
+    <nav class="controls" aria-label="Edition controls">
+      <button type="button" id="theme-toggle">Dark theme</button>
+      <button type="button" onclick="window.print()">Print this edition</button>
+    </nav>
+    <header class="masthead">
+      <p class="kicker">Independent daily digest · Verified close to publication</p>
+      <h1>The Daily Ledger</h1>
+      <p class="strap">The world, the markets and the streets beyond the closing bell</p>
+    </header>
+    <div class="dateline">
+      <span>Sunday, 6 December 2026</span>
+      <span>Edition compiled in London</span>
+      <span>All story times are stated at source</span>
+    </div>
+    <div class="inside">
+      <p class="lead"><strong>Today at a glance:</strong> Bitcoin halves in a month as quantum fears intensify, while Washington rewrites US permitting to speed energy projects. An F-16 crashes near Hormuz amid conflicting explanations, Nidal Hasan is executed at Fort Hood, and Walthamstow’s Pumphouse Museum faces closure.</p>
+      <p class="note">This edition uses bylined reports with visible dates and articles that were opened and read in full. Market figures are labelled by session; official claims and unresolved damage reports are identified as such.</p>
+    </div>
+
+    <section class="section" aria-labelledby="markets">
+      <header class="section-banner">
+        <h2 id="markets">Markets &amp; Technology</h2>
+        <span>Cryptocurrency · Quantum risk</span>
+      </header>
+
+      <article class="story" data-story="markets">
+        <h2 class="headline">Bitcoin halves in a month and briefly falls below $41,000</h2>
+        <p class="dek">Warnings from US security agencies intensify a sell-off in an asset whose decentralised network may move slowly on quantum-resistant encryption.</p>
+        <p class="byline">Markets desk · CNBC report published 5 December 2026 at 15:23 GMT</p>
+        <p class="dropcap">Bitcoin fell as low as $40,906.74 on Saturday before recovering to about $42,886, a decline of roughly 50% from its level a month earlier. The drop followed a National Security Agency warning that advanced AI models were solving problems with implications for digital encryption. Major technology companies amplified the warning, with Cloudflare’s chief executive saying the shift to post-quantum protection was urgent.</p>
+        <p>No public evidence shows that Bitcoin has already been compromised. The fear is that a sufficiently capable quantum computer could eventually expose cryptographic protections that secure ownership and transactions. Bitcoin’s developers are aware of the risk, but its decentralised governance makes a coordinated upgrade difficult. Its last major change took three years to complete.</p>
+        <p>Standard Chartered’s Geoff Kendrick said the network’s independence makes coordination harder than on more centralised blockchains. The bank cut its 2027 Bitcoin forecast by half, to $100,000 from $200,000, warning that the asset’s dominance may decline until it demonstrates that it can mitigate AI and quantum risks. That is a change in valuation based on a technical uncertainty, not evidence of a breach.</p>
+        <p>The sell-off has spread into listed companies that hold Bitcoin. Michael Saylor’s Strategy, a leveraged proxy for the coin, lost about half its value in a month, including a 21% decline in the week. Public crypto firms that once traded at a premium to their holdings may now find it harder to raise capital and may need to sell coins to support their shares.</p>
+        <p>The market is effectively pricing the probability that cryptographers can implement a credible upgrade before the threat becomes operational. Exchanges and wallets can add protection on their own systems, but changing Bitcoin’s core protocol requires broad agreement among miners, node operators, developers and large holders. Until that roadmap is clearer, the uncertainty can exert pressure on the price even in the absence of an attacker.</p>
+        <aside class="data-box" aria-label="Bitcoin market move">
+          <h3>Bitcoin market move</h3>
+          <dl><dt>Saturday low</dt><dd>$40,906.74</dd><dt>Later level</dt><dd>$42,886.86</dd><dt>Approximate one-month decline</dt><dd>50%</dd><dt>Standard Chartered 2027 forecast</dt><dd>$100,000</dd><dt>Prior 2027 forecast</dt><dd>$200,000</dd><dt>Strategy one-month decline</dt><dd>50%</dd></dl>
+          <small>CNBC report published 5 December 2026. Prices are weekend quotes; no quantum compromise had been reported.</small>
+        </aside>
+        <p class="watch"><strong>What to watch —</strong> Watch the first concrete post-quantum proposal and the level of support from miners, exchanges and large holders; technical consensus will matter more than any single company’s internal upgrade.</p>
+        <p class="source">Source: CNBC, “Bitcoin trades below $41,000, cut in half in one month from AI encryption fears,” by John Melloy, published 5 December 2026 and read in full.</p>
+      </article>
+    </section>
+    <section class="section" aria-labelledby="rates">
+      <header class="section-banner">
+        <h2 id="rates">Interest Rates &amp; Economy</h2>
+        <span>Energy · Infrastructure</span>
+      </header>
+
+      <article class="story" data-story="rates">
+        <h2 class="headline">New US permitting law aims to shorten years of project delays</h2>
+        <p class="dek">BAAJA narrows environmental reviews and limits legal challenges, with transmission and data-centre power behind much of the urgency.</p>
+        <p class="byline">Economy desk · CNBC report published 5 December 2026 at 13:54 GMT</p>
+        <p class="dropcap">President Donald Trump signed the Bipartisan American Affordability and Jobs Act, the broadest overhaul of US federal permitting in decades. The law shortens environmental reviews, narrows their scope, restricts the ability to revoke permits and reduces the period in which projects can be challenged in court. Its supporters say the changes will accelerate power lines, mines, pipelines and generation.</p>
+        <p>The need is visible in recent projects. A Rio Tinto copper mine in Arizona received final environmental approval 13 years after filing its documents. The SunZia transmission line took three years to build after almost two decades of permitting. The Mountain Valley Pipeline cost rose from $3.5 billion to $9.6 billion while approvals were contested.</p>
+        <p>Electricity demand is rising because of AI data centres, manufacturing reshoring and electrification, while the grid is ageing. About 70% of US transmission lines are at least 25 years old, according to the American Society of Civil Engineers, and weather-related outages have doubled over the past decade. Faster approvals could help connect new generation and move power across state lines.</p>
+        <p>The law has significant critics. Environmental groups warn that narrower reviews will increase pollution and entrench fossil-fuel projects. The National Congress of American Indians says it will reduce Tribal consultation and threaten sacred sites. Supporters argue that a permitting system in which opponents can delay projects for years has itself become a barrier to cleaner energy and a reliable grid.</p>
+        <p>The practical effects will take time. Agencies must write rules and data centres still face local zoning and air permits. FERC will test the law in March when it proposes new rules for allocating transmission costs. The White House says households could save $178 to $251 a year, while Rhodium estimates a smaller $50 to $78 benefit by 2040, so the consumer savings remain uncertain.</p>
+        <aside class="data-box" aria-label="US permitting law">
+          <h3>US permitting law</h3>
+          <dl><dt>Resolution Copper permitting</dt><dd>13 years</dd><dt>Mountain Valley original cost</dt><dd>$3.5bn</dd><dt>Mountain Valley final cost</dt><dd>$9.6bn</dd><dt>US transmission lines over 25 years old</dt><dd>about 70%</dd><dt>White House household savings estimate</dt><dd>$178–$251/year</dd><dt>Rhodium 2040 savings estimate</dt><dd>$50–$78/year</dd></dl>
+          <small>CNBC report published 5 December 2026. Estimated savings are forecasts and not observed household outcomes.</small>
+        </aside>
+        <p class="watch"><strong>What to watch —</strong> Watch FERC’s March transmission-cost rules and early permitting decisions; they will show whether the law accelerates construction or mainly shifts disputes to implementation and local approvals.</p>
+        <p class="source">Source: CNBC, “Trump just signed a law to speed up energy projects. What it means for consumers and businesses,” by Pippa Stevens, published 5 December 2026 and read in full.</p>
+      </article>
+    </section>
+    <section class="section" aria-labelledby="world">
+      <header class="section-banner">
+        <h2 id="world">World</h2>
+        <span>Iran · Strait of Hormuz</span>
+      </header>
+
+      <article class="story" data-story="world">
+        <h2 class="headline">Iran retracts claim it shot down a US F-16</h2>
+        <p class="dek">A pilot ejected over the Gulf of Oman as Washington and Tehran offered conflicting explanations for the crash.</p>
+        <p class="byline">World desk · Metro report published 5 December 2026 at 12:58 GMT</p>
+        <p class="dropcap">A US F-16 pilot ejected over the Gulf of Oman and was rescued by a US drone boat. Iran’s semi-official Mehr news agency initially said its air defences had shot down the jet, then withdrew the report as inaccurate. An Iranian military spokesperson later told the official IRNA agency that the aircraft had been struck by a missile from another American F-16, while a US official told CBS that it was believed to have been hit by a surface-to-air missile.</p>
+        <p>President Donald Trump said the pilot was in good shape and that the cause was not yet known. He suggested the aircraft could have been hit or suffered a mechanical problem. US Central Command said the exact cause remained under investigation and gave no confirmation that Iranian forces brought it down. The competing accounts left the central factual question unresolved.</p>
+        <p>The episode followed US strikes on an Iranian sea drone attempting to lay mines in the Strait of Hormuz. The waterway remains effectively closed despite negotiations, and sporadic attacks on shipping have continued since a US-Iran agreement to reopen it collapsed in the summer. Iran is seeking an end to the US blockade and the release of frozen assets before allowing normal flows.</p>
+        <p>The strategic stakes are global because Hormuz normally carries a large share of seaborne crude. Even partial closure raises insurance, freight and energy costs and forces producers to find longer routes. More than 80 US aircraft, including drones, have been lost or damaged since the war began in February, showing how attrition is accumulating across a conflict that Washington has sometimes described as effectively over.</p>
+        <p>The retraction matters because an official claim of a shootdown could trigger retaliation even if the evidence is weak. The pilot’s rescue prevented a human tragedy from becoming an immediate escalation, but the contradictory explanations show how easily a single crash in a crowded military environment can become a diplomatic test. The investigation now carries consequences beyond establishing why one aircraft went down.</p>
+        <aside class="data-box" aria-label="F-16 incident">
+          <h3>F-16 incident</h3>
+          <dl><dt>Aircraft</dt><dd>US F-16</dd><dt>Location</dt><dd>near Oman / Strait of Hormuz</dd><dt>Pilot condition</dt><dd>good</dd><dt>Iran’s first claim</dt><dd>shot down, later retracted</dd><dt>US aircraft lost or damaged since February</dt><dd>more than 80</dd><dt>Strait status</dt><dd>effectively closed</dd></dl>
+          <small>Metro report published 5 December 2026. The cause of the crash remained under investigation and the accounts conflicted.</small>
+        </aside>
+        <p class="watch"><strong>What to watch —</strong> Watch the recovery investigation and whether the US identifies a missile launch site; a confirmed Iranian attack would sharply increase pressure to escalate while talks remain stalled.</p>
+        <p class="source">Source: Metro, “Iran quickly backtracks after claiming it shot down US F-16 over Hormuz,” published 5 December 2026 and read in full.</p>
+      </article>
+    </section>
+    <section class="section" aria-labelledby="us">
+      <header class="section-banner">
+        <h2 id="us">United States</h2>
+        <span>Military justice · Fort Hood</span>
+      </header>
+
+      <article class="story" data-story="us">
+        <h2 class="headline">Fort Hood attacker Nidal Hasan executed by firing squad</h2>
+        <p class="dek">The 2009 massacre killed 13 people and wounded more than 30; it was the US military’s first firing-squad execution since 1945.</p>
+        <p class="byline">US desk · CNBC report published 5 December 2026 at 19:45 GMT</p>
+        <p class="dropcap">The US Army executed former Major Nidal Hasan by firing squad at Fort Hood in Texas on Saturday. Hasan killed 13 people and wounded more than 30 at the base in 2009. A military court sentenced him to death in 2013 after he said the attack was intended to stop US troops from killing Muslims in Afghanistan.</p>
+        <p>The execution was the US military’s first by firing squad since 1945. Hasan, 56, used a wheelchair after being paralysed when police shot him during the attack. He had been held in solitary confinement at Fort Leavenworth, Kansas. The Supreme Court refused a request to halt the execution the previous day.</p>
+        <p>Reporters present said Hasan was strapped to a metal chair inside a motor-pool garage. A 14-soldier detail fired M110 rifles from roughly 10 to 15 feet away. Hasan was pronounced dead at 1:17pm local time, three minutes after the shots. Fifty-five victims and family members, legal representatives and authorised media watched.</p>
+        <p>Defense Secretary Pete Hegseth had proposed livestreaming the execution, but President Donald Trump dropped the plan after bipartisan criticism. Trump later said he shared the victims’ grief and described the execution as justice. The method remains controversial because of its visual and historical associations, even though military law permits it.</p>
+        <p>The case closes a criminal proceeding that lasted more than 16 years, but it cannot answer the broader questions raised by the attack. Survivors continue to live with physical and psychological injuries, military bases have revised security practices, and the debate over how the US prosecutes and executes service members remains politically charged.</p>
+        <aside class="data-box" aria-label="Fort Hood execution">
+          <h3>Fort Hood execution</h3>
+          <dl><dt>People killed in 2009</dt><dd>13</dd><dt>People wounded</dt><dd>more than 30</dd><dt>Death sentence</dt><dd>2013</dd><dt>Hasan’s age</dt><dd>56</dd><dt>Execution time</dt><dd>1:17pm local</dd><dt>Firing squad</dt><dd>14 soldiers</dd></dl>
+          <small>CNBC report published 5 December 2026, citing the Army and reporters present. The article states the military had not executed anyone by firing squad since 1945.</small>
+        </aside>
+        <p class="watch"><strong>What to watch —</strong> Watch whether survivors or advocacy groups challenge military execution procedures; the physical details of the execution have intensified debate even after the legal appeals ended.</p>
+        <p class="source">Source: CNBC, “Former Army Maj. Nidal Hasan executed by firing squad at Fort Hood, where he killed 13 people,” by Annie Nova, published 5 December 2026 and read in full.</p>
+      </article>
+    </section>
+    <section class="section" aria-labelledby="uk">
+      <header class="section-banner">
+        <h2 id="uk">United Kingdom</h2>
+        <span>London · Heritage</span>
+      </header>
+
+      <article class="story" data-story="uk">
+        <h2 class="headline">Walthamstow Pumphouse Museum faces closure over energy bill</h2>
+        <p class="dek">The volunteer-run Victorian museum must soon absorb a £40,800 annual heating cost and is racing to fund a permanent green retrofit.</p>
+        <p class="byline">UK desk · Time Out London report published 4 December 2026 at 15:34 GMT</p>
+        <p class="dropcap">Walthamstow Pumphouse Museum could be forced to close after being told it must pay an annual £40,800 heating bill that Waltham Forest Council has subsidised. The volunteer-run museum occupies a Grade II-listed former Victorian wastewater pumping station built in 1885 and converted into a museum in 1997. Its January heating bill alone is expected to be £6,700.</p>
+        <p>The building’s displays include original Victorian steam engines, early transport technology and 1960s Tube carriages. It shares an electrical supply with a waste-truck depot. The council discovered this summer that cables installed 60 to 70 years ago had deteriorated in heatwaves, raising the risk of a short-circuit that could disrupt both the museum and the depot.</p>
+        <p>The museum has launched a £65,000 fundraising campaign for solar panels, heat pumps and replacement of heat-leaking asbestos roofs. The project is intended to cut the annual energy bill to about £19,000, allowing the site to generate more of its own power rather than seek permanent subsidies. The campaign had raised about £53,000 at the time of publication.</p>
+        <p>Chief executive Abdullah Seba said the museum did not want the public simply to pay its bills; it wanted to reduce them for good. The tension is familiar across older civic buildings, where inefficient fabric, rising energy costs and constrained local-government budgets can turn a modest annual subsidy into an existential problem.</p>
+        <p>Closure would remove a free educational venue used by local families and schools and would leave a listed industrial building without its current public purpose. The fundraising target is close but not complete. Even if the retrofit succeeds, the museum must show that lower energy costs and new income can keep it open after the immediate crisis passes.</p>
+        <aside class="data-box" aria-label="Pumphouse Museum finances">
+          <h3>Pumphouse Museum finances</h3>
+          <dl><dt>Annual heating bill</dt><dd>£40,800</dd><dt>January bill</dt><dd>£6,700</dd><dt>Fundraising target</dt><dd>£65,000</dd><dt>Raised at publication</dt><dd>about £53,000</dd><dt>Projected annual bill after retrofit</dt><dd>about £19,000</dd><dt>Building opened</dt><dd>1885</dd></dl>
+          <small>Time Out London report published 4 December 2026. The fundraising total was current at publication.</small>
+        </aside>
+        <p class="watch"><strong>What to watch —</strong> Watch whether the remaining £12,000 is raised and the retrofit begins before the January bill arrives; a successful energy upgrade would offer a model for other old civic buildings.</p>
+        <p class="source">Source: Time Out London, “Walthamstow’s beloved Pumphouse Museum could be forced to close – how to help save it,” by India Lawrence, published 4 December 2026 and read in full.</p>
+      </article>
+    </section>
+    <footer>
+      <strong>Editorial note.</strong> Stories were selected only when the complete article could be read and its publication time checked. Figures retain their source dates and attribution. Bitcoin has not been shown to be cryptographically compromised, the F-16 crash is still under investigation, and energy-savings estimates remain forecasts. No unverified political round-up was added merely to fill the UK section.
+    </footer>
+  </main>
+  <script>
+    (() => {
+      const root = document.documentElement;
+      const button = document.getElementById("theme-toggle");
+      const media = window.matchMedia("(prefers-color-scheme: dark)");
+      const current = () => root.dataset.theme || (media.matches ? "dark" : "light");
+      const label = () => { button.textContent = current() === "dark" ? "Light theme" : "Dark theme"; };
+      button.addEventListener("click", () => {
+        root.dataset.theme = current() === "dark" ? "light" : "dark";
+        label();
+      });
+      media.addEventListener("change", label);
+      label();
+    })();
+  </script>
+</body>
+</html>
