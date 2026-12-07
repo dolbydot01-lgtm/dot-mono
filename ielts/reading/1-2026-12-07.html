@@ -1,0 +1,917 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Three New Scientist articles selected for IELTS reading on 7 December 2026.">
+  <title>Daily Reading · 2026-12-07</title>
+  <style>
+    :root {
+      --paper: #f5f0e7;
+      --paper-deep: #ebe3d5;
+      --card: #fffdf8;
+      --ink: #1f2824;
+      --muted: #6d746f;
+      --line: #d9d0c2;
+      --green: #315b49;
+      --green-soft: #dfe9e1;
+      --rust: #b65d3d;
+      --rust-soft: #f5ded3;
+      --note: #fff8d9;
+      --note-line: #e7dcae;
+      --shadow: 0 18px 50px rgba(54, 43, 31, 0.08);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 8% 2%, rgba(182, 93, 61, 0.09), transparent 24rem),
+        radial-gradient(circle at 95% 18%, rgba(49, 91, 73, 0.10), transparent 26rem),
+        var(--paper);
+      font-family: Charter, "Bitstream Charter", "Iowan Old Style", Georgia, "Songti SC", serif;
+      line-height: 1.65;
+    }
+
+    a { color: var(--green); text-underline-offset: 0.2em; }
+    a:hover { color: var(--rust); }
+    button { font: inherit; }
+
+    .masthead {
+      max-width: 1510px;
+      margin: 0 auto;
+      padding: 54px 34px 24px;
+    }
+
+    .masthead-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 220px;
+      align-items: end;
+      gap: 40px;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 28px;
+    }
+
+    .kicker {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+      color: var(--rust);
+      font-family: "Avenir Next", Avenir, "Helvetica Neue", sans-serif;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    .kicker::before {
+      content: "";
+      width: 35px;
+      height: 2px;
+      background: currentColor;
+    }
+
+    h1 {
+      max-width: 960px;
+      margin: 0;
+      font-size: clamp(2.55rem, 5.2vw, 5.8rem);
+      font-weight: 500;
+      letter-spacing: -0.045em;
+      line-height: 0.94;
+    }
+
+    .date-block {
+      text-align: right;
+      color: var(--muted);
+      font-family: "Avenir Next", Avenir, "Helvetica Neue", sans-serif;
+      font-size: 0.86rem;
+      letter-spacing: 0.06em;
+    }
+
+    .date-block strong {
+      display: block;
+      margin-bottom: 5px;
+      color: var(--ink);
+      font-size: 1.45rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+
+    .edition-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 26px;
+      margin-top: 18px;
+      color: var(--muted);
+      font-family: "Avenir Next", Avenir, "Helvetica Neue", sans-serif;
+      font-size: 0.76rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .edition-meta span { display: inline-flex; align-items: center; gap: 8px; }
+    .edition-meta span::before { content: ""; width: 4px; height: 4px; border-radius: 50%; background: var(--rust); }
+
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 370px;
+      align-items: start;
+      gap: 28px;
+      max-width: 1510px;
+      margin: 0 auto;
+      padding: 28px 34px 70px;
+    }
+
+    .article-stack { display: grid; gap: 28px; }
+
+    .edition-intro {
+      padding: 26px 30px;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      background: rgba(255, 253, 248, 0.64);
+    }
+
+    .edition-intro p {
+      max-width: 780px;
+      margin: 0;
+      font-size: 1.08rem;
+      line-height: 1.75;
+    }
+
+    .edition-intro .contents {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .contents a {
+      padding: 6px 11px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--card);
+      color: var(--ink);
+      font-family: "Avenir Next", Avenir, "Helvetica Neue", sans-serif;
+      font-size: 0.75rem;
+      text-decoration: none;
+    }
+
+    .contents a:hover { border-color: var(--rust); color: var(--rust); }
+
+    .article-card {
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 26px;
+      background: var(--card);
+      box-shadow: var(--shadow);
+      scroll-margin-top: 20px;
+    }
+
+    .article-header {
+      padding: clamp(32px, 5vw, 70px) clamp(26px, 5vw, 76px) 0;
+    }
+
+    .article-index {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      color: var(--rust);
+      font-family: "Avenir Next", Avenir, "Helvetica Neue", sans-serif;
+      font-size: 0.73rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .article-index > span:first-child { font-size: 1rem; color: var(--ink); }
+    .index-line { width: 46px; height: 1px; background: var(--line); }
+
+    .article-header h2 {
+      max-width: 810px;
+      margin: 24px 0 18px;
+      font-size: clamp(2.15rem, 4.3vw, 4.55rem);
+      font-weight: 500;
+      letter-spacing: -0.042em;
+      line-height: 1.02;
+    }
+
+    .deck {
+      max-width: 720px;
+      margin: 0;
+      color: #5c625e;
+      font-size: clamp(1.05rem, 1.65vw, 1.3rem);
+      line-height: 1.55;
+    }
+
+    .byline {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px 18px;
+      margin-top: 24px;
+      color: var(--muted);
+      font-family: "Avenir Next", Avenir, "Helvetica Neue", sans-serif;
+      font-size: 0.74rem;
+      letter-spacing: 0.035em;
+    }
+
+    .byline span + span::before {
+      content: "·";
+      margin-right: 18px;
+      color: var(--line);
+    }
+
+    .source-link {
+      display: inline-flex;
+      gap: 7px;
+      margin-top: 12px;
+      font-family: "Avenir Next", Avenir, "Helvetica Neue", sans-serif;
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .reading-guide {
+      display: grid;
+      grid-template-columns: 120px 1fr;
+      gap: 22px;
+      margin: 38px clamp(26px, 5vw, 76px) 0;
+      padding: 23px 26px;
+      border: 1px solid #c9d8ce;
+      border-radius: 16px;
+      background: var(--green-soft);
+    }
+
+    .guide-label,
+    .section-label,
+    .key-idea-label {
+      color: var(--green);
+      font-family: "Avenir Next", Avenir, "Helvetica Neue", sans-serif;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+    }
+
+    .reading-guide ul { display: grid; gap: 7px; margin: 0; padding-left: 18px; font-size: 0.91rem; }
+    .reading-guide li::marker { color: var(--rust); }
+
+    .article-text {
+      max-width: 780px;
+      padding: 38px clamp(26px, 7vw, 96px) 26px;
+      font-size: clamp(1.05rem, 1.48vw, 1.18rem);
+      line-height: 1.93;
+    }
+
+    .reading-copy { margin: 0 0 1.55em; }
+
+    .first-copy::first-letter {
+      float: left;
+      margin: 0.08em 0.12em 0 0;
+      color: var(--rust);
+      font-size: 4.9em;
+      line-height: 0.77;
+      font-weight: 500;
+    }
+
+    .quote-copy {
+      padding-left: 22px;
+      border-left: 2px solid var(--rust);
+      color: #3c4641;
+      font-style: italic;
+    }
+
+    .section-kicker {
+      margin: 38px 0 18px;
+      color: var(--rust);
+      font-family: "Avenir Next", Avenir, "Helvetica Neue", sans-serif;
+      font-size: 0.82rem;
+      font-weight: 650;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .key-idea {
+      margin: 24px clamp(26px, 5vw, 76px) 42px;
+      padding: 26px 30px;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .key-idea p {
+      max-width: 720px;
+      margin: 9px 0 0;
+      font-size: 1.18rem;
+      font-style: italic;
+      line-height: 1.65;
+    }
+
+    .vocab-section {
+      padding: 34px clamp(26px, 5vw, 76px) 58px;
+      background: #fbf7ef;
+      border-top: 1px solid var(--line);
+      scroll-margin-top: 20px;
+    }
+
+    .section-heading {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 20px;
+      margin-bottom: 22px;
+    }
+
+    .section-heading h3 {
+      margin: 4px 0 0;
+      font-size: 2rem;
+      font-weight: 500;
+      letter-spacing: -0.025em;
+    }
+
+    .vocab-count {
+      color: var(--muted);
+      font-family: "Avenir Next", Avenir, "Helvetica Neue", sans-serif;
+      font-size: 0.73rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.91rem; line-height: 1.55; }
+    th {
+      padding: 10px 13px;
+      border-bottom: 1px solid var(--ink);
+      color: var(--muted);
+      font-family: "Avenir Next", Avenir, "Helvetica Neue", sans-serif;
+      font-size: 0.66rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-align: left;
+      text-transform: uppercase;
+    }
+
+    td {
+      padding: 14px 13px;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+    }
+
+    th:first-child, td:first-child { width: 33%; }
+    th:nth-child(2), td:nth-child(2) { width: 20%; white-space: nowrap; }
+    td strong { display: block; font-size: 1.02rem; font-weight: 600; }
+    .ipa {
+      display: block;
+      margin-top: 2px;
+      color: var(--muted);
+      font-family: "Avenir Next", Avenir, "Helvetica Neue", sans-serif;
+      font-size: 0.73rem;
+    }
+
+    .notebook {
+      position: sticky;
+      top: 20px;
+      overflow: hidden;
+      border: 1px solid #d9cc93;
+      border-radius: 24px;
+      background: var(--note);
+      box-shadow: var(--shadow);
+    }
+
+    .note-head {
+      padding: 25px 25px 20px;
+      border-bottom: 1px solid var(--note-line);
+    }
+
+    .note-head .overline {
+      color: #8a7040;
+      font-family: "Avenir Next", Avenir, "Helvetica Neue", sans-serif;
+      font-size: 0.67rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+    }
+
+    .note-head h2 {
+      margin: 5px 0 5px;
+      font-size: 1.8rem;
+      font-weight: 500;
+      letter-spacing: -0.025em;
+    }
+
+    .note-head p { margin: 0; color: #776b50; font-size: 0.82rem; }
+
+    .article-jumps {
+      display: grid;
+      gap: 1px;
+      background: var(--note-line);
+      border-bottom: 1px solid var(--note-line);
+    }
+
+    .article-jumps a {
+      display: grid;
+      grid-template-columns: 31px 1fr;
+      gap: 10px;
+      align-items: center;
+      padding: 11px 20px;
+      background: var(--note);
+      color: var(--ink);
+      font-family: "Avenir Next", Avenir, "Helvetica Neue", sans-serif;
+      font-size: 0.72rem;
+      line-height: 1.35;
+      text-decoration: none;
+    }
+
+    .article-jumps a:hover { background: #fffdf1; color: var(--rust); }
+    .article-jumps span { color: var(--rust); font-weight: 700; }
+
+    .note-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 14px 20px;
+      border-bottom: 1px solid var(--note-line);
+    }
+
+    .note-prompts { color: #776b50; font-size: 0.73rem; line-height: 1.45; }
+
+    .note-actions { display: flex; gap: 6px; }
+    .note-actions button {
+      padding: 6px 9px;
+      border: 1px solid #d3c488;
+      border-radius: 8px;
+      background: rgba(255,255,255,0.45);
+      color: #645735;
+      cursor: pointer;
+      font-family: "Avenir Next", Avenir, "Helvetica Neue", sans-serif;
+      font-size: 0.67rem;
+    }
+
+    .note-actions button:hover { border-color: var(--rust); color: var(--rust); }
+
+    .note-editor {
+      min-height: 50vh;
+      padding: 4px 22px 22px;
+      outline: none;
+      background-image: linear-gradient(to bottom, transparent 31px, rgba(190, 165, 79, 0.22) 32px);
+      background-size: 100% 33px;
+      color: #39372f;
+      font-family: "Kaiti SC", KaiTi, "Songti SC", serif;
+      font-size: 0.98rem;
+      line-height: 32px;
+      white-space: pre-wrap;
+    }
+
+    .note-editor:empty::before {
+      content: attr(data-placeholder);
+      color: #a79c7e;
+      pointer-events: none;
+    }
+
+    .autosave {
+      padding: 8px 20px 12px;
+      color: #8d7d54;
+      font-family: "Avenir Next", Avenir, "Helvetica Neue", sans-serif;
+      font-size: 0.64rem;
+      letter-spacing: 0.04em;
+      text-align: right;
+    }
+
+    .footer {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 34px 68px;
+      color: var(--muted);
+      font-family: "Avenir Next", Avenir, "Helvetica Neue", sans-serif;
+      font-size: 0.7rem;
+      line-height: 1.7;
+    }
+
+    .footer h3 {
+      margin: 0 0 8px;
+      color: var(--ink);
+      font-family: Charter, Georgia, serif;
+      font-size: 1.1rem;
+      font-weight: 500;
+    }
+
+    .footer ol { margin: 8px 0 16px; padding-left: 19px; }
+
+    @media (max-width: 1050px) {
+      .layout { grid-template-columns: 1fr; }
+      .notebook { position: relative; top: auto; grid-row: 1; }
+      .note-editor { min-height: 260px; }
+      .article-stack { grid-row: 2; }
+    }
+
+    @media (max-width: 680px) {
+      .masthead { padding: 33px 18px 19px; }
+      .masthead-grid { grid-template-columns: 1fr; gap: 22px; }
+      .date-block { text-align: left; }
+      .layout { padding: 18px 12px 50px; gap: 18px; }
+      .edition-intro { padding: 22px; }
+      .article-card { border-radius: 18px; }
+      .article-header, .vocab-section { padding-left: 22px; padding-right: 22px; }
+      .reading-guide { grid-template-columns: 1fr; margin: 30px 22px 0; }
+      .article-text { padding-left: 22px; padding-right: 22px; }
+      .key-idea { margin-left: 22px; margin-right: 22px; }
+      .byline span + span::before { margin-right: 8px; }
+      table { min-width: 650px; }
+      .note-head { padding: 22px 20px 18px; }
+      .note-toolbar { align-items: flex-start; flex-direction: column; }
+      .footer { padding: 0 20px 50px; }
+    }
+
+    @media print {
+      body { background: #fff; }
+      .masthead, .layout, .footer { max-width: none; }
+      .layout { display: block; padding: 0; }
+      .notebook { position: static; break-before: page; }
+      .article-card { box-shadow: none; break-before: page; }
+      .edition-intro { display: none; }
+      .note-actions { display: none; }
+      .note-editor { min-height: 180mm; }
+    }
+  </style>
+</head>
+<body>
+  <header class="masthead">
+    <div class="masthead-grid">
+      <div>
+        <div class="kicker">Daily Reading Room · IELTS 精读</div>
+        <h1>Ideas worth<br>a closer read.</h1>
+      </div>
+      <div class="date-block">
+        <strong>07 DEC 2026</strong>
+        Monday · Shanghai
+      </div>
+    </div>
+    <div class="edition-meta">
+      <span>3 articles</span>
+      <span>4,012 words</span>
+      <span>About 20 min</span>
+      <span>New Scientist</span>
+    </div>
+  </header>
+
+  <main class="layout">
+    <div class="article-stack">
+      <section class="edition-intro">
+        <p>
+          今天的阅读从医学、计算科学和航空气候影响三个角度理解“看不见的系统”：
+          细胞表面的糖链、算法效率的理论边界，以及高空冰晶云。先通读抓主旨，再回到词汇表精读关键句。
+        </p>
+        <nav class="contents" aria-label="Article contents">
+          <a href="#article-01">01 · Cell glycans</a>
+          <a href="#article-02">02 · AI mathematics</a>
+          <a href="#article-03">03 · Hydrogen aviation</a>
+        </nav>
+      </section>
+
+      <article class="article-card" id="article-01">
+        <header class="article-header">
+          <div class="article-index">
+            <span>01</span>
+            <span class="index-line"></span>
+            <span>HEALTH · 健康</span>
+          </div>
+          <h2>We can now hack cells’ secret control panel to fight disease in a whole new way</h2>
+          <p class="deck">Molecules on the surface of our cells reveal their inner states. Researchers are now learning to manipulate them.</p>
+          <div class="byline">
+            <span>By Abigail Hodder</span>
+            <span>New Scientist</span>
+            <span>7 December 2026</span>
+            <span>2,411 words · 12 min</span>
+          </div>
+          <a class="source-link" href="https://www.newscientist.com/article/2601219-we-can-now-hack-cells-secret-control-panel-to-fight-disease-in-a-whole-new-way/" target="_blank" rel="noreferrer">
+            Read the original article <span aria-hidden="true">↗</span>
+          </a>
+        </header>
+
+        <aside class="reading-guide">
+          <div class="guide-label">READING PLAN</div>
+          <ul><li>读前预测：为什么细胞表面的糖链可能比传统指标更早显示疾病风险？</li><li>阅读重点：追踪研究如何从“细胞外包装”变成诊断与治疗工具。</li><li>IELTS 输出：用两句英文概括 glycan research 的价值与限制。</li></ul>
+        </aside>
+
+        <div class="article-text">
+          <p class="reading-copy first-copy">Thirty years ago, graduate student Gordan Lauc was at a loose end. He asked his supervisor if there was any work he could do, and the professor deliberated, before deciding Lauc may as well run blood tests on the lab rats. He set off to fetch one. Twenty minutes went by, then 30, as Lauc sat twiddling his thumbs.</p>
+          <p class="reading-copy">A full hour passed before the professor returned with the rodent. When Lauc asked what had happened, the professor shook his head, silently packed up for the day and went home.</p>
+          <p class="reading-copy">It wasn&#x27;t until much later that Lauc eventually solved the mystery of his vanishing professor. In the meantime, he had another, more profound puzzle to face: when he ran the blood test, the results stopped him in his tracks. The pattern of glycans – chains of sugar molecules surrounding proteins in the blood – looked unlike any he had seen before.</p>
+          <p class="reading-copy">Lauc spent the next few months testing a dozen more animals, trying to find something similar. “No matter what I did, I couldn’t recreate that pattern,” he says. His work to figure out why, and to understand the glycans throughout human bodies, led him on a path to revealing the immense power of these molecules. What Lauc uncovered goes to the heart of what happens inside us. For all our advances in medicine, we still know surprisingly little about what happens within our bodies when we get sick. We know certain drugs can ease a sore throat or kill bacteria, but the inner workings of our cells – what happens when we get ill and why – are largely a mystery. Glycans are helping to provide the answers. Unravelling their workings now holds the key to treating everything from Alzheimer’s disease to cancer. “Glycans are the missing puzzle piece of life,” says Lauc. “No substantial progress in medicine can be made without them.”</p>
+          <p class="reading-copy">Scientists first learned about glycans over a century ago, when they first saw them stuck to red blood cells. As microscopes became more powerful, they became visible everywhere: millions of glycans surround every cell, and they are also attached to our antibodies and the proteins in our blood. Though the top of each glycan can be seen from outside the cell, looking like the canopy of a tree, each one has its roots in the proteins and fats inside the cell. There is huge variety in glycans’ appearances, with the sugary molecules forming thousands of different branches and shapes.</p>
+          <p class="reading-copy">From the 1960s to the 1990s, we assumed glycans were simply biological bubble wrap, protecting our cells from damage. “There’s been this predominant view that glycans do little more than just sit there,” says Leonhard Möckl at the Max Planck Institute for the Science of Light in Germany. But this didn’t make sense to him: glycans are complex structures. They don’t look like padding. “Why would cells spend so much energy synthesising all these diverse glycan structures if they were just doing nothing,” he says.</p>
+          <p class="reading-copy">Their complexity long deterred thorough research. Glycans are built by enzymes, which are dependent on metabolism and fluctuate over a matter of minutes; glycans respond by frequently changing the shape and size of their branches, which makes them difficult to study.</p>
+          <p class="reading-copy">And so, they were largely ignored for years. Sophia Shi, a neurobiologist at The Rowland Institute at Harvard, says glycans are “one of the major macromolecules of life”, but were almost absent from her education. They started to get more attention thanks to antibody researchers. Many glycans on cell surfaces have elaborate, branching structures, but those tucked inside antibodies are partly sheltered from the enzymes that build and modify them, and generally have just two branches. This more consistent architecture makes them easier to compare.</p>
+          <p class="reading-copy">In 2002, researchers led by immunologist Robert Shields snipped off a glycan from the ends of antibodies and found they became 50 times more effective at binding to their targets. They concluded that glycans act like a biological brake, ensuring antibodies aren’t overly active and don’t end up destroying healthy tissue.</p>
+          <p class="reading-copy quote-copy">“The immune system hinges on a very fine balance between killing the bad guys and not killing ourselves,” says Lauc, now a biochemist and molecular biologist at the University of Zagreb, Croatia. “This study helped us see glycans as one of the main ways that this balance is achieved.”</p>
+          <p class="reading-copy">That finding turned out to be the easy step. The next hurdle was figuring out what glycans were doing in the rest of the body.</p>
+          <p class="reading-copy">Carolyn Bertozzi, a glycoscience researcher at Stanford University in California, knew about the effects of glycans in antibodies, and thought they must be having an impact elsewhere, too. But she couldn’t figure out what. Early cell-studying techniques worked by removing water, but this caused glycans to disintegrate. By 2005, Bertozzi had figured out how to modify glycans so she could attach a fluorescent tag. When these molecules were incorporated into ovarian cells’ coats, their tags allowed her to see where they were, so she could study them without the whole thing collapsing.</p>
+          <p class="reading-copy">The discovery earned her the 2022 Nobel prize in chemistry and allowed scientists to see, for the first time, both the internal workings of a cell and its external glycans. They started to make connections between the two. Researchers including Möckl noted, for example, that switching on a gene involved in cancer then led to a thicker glycan coat.</p>
+          <p class="reading-copy">Then in May this year, we reached a major milestone in glycans research. Möckl and his colleagues analysed highly detailed microscopic images of the glycan arrangement surrounding cells in a variety of tissues. They found the glycan pattern outside the cell – where different glycan structures sit and how closely they cluster together – acts like a livestream of the cell’s changing internal activity. “It’s almost as if every cell has a live, sugary business card of its own health status,” says Möckl.</p>
+          <p class="reading-copy">In other words, the glycan patterns reveal internal metabolic processes, like whether an immune cell is switched on, how healthy a cell is or if cancer cells are progressing. And they are incredibly sensitive: when a cell state changes, the glycans start to respond in as little as 5 minutes.</p>
+          <p class="reading-copy">This means glycans are so much more than just bubble wrap. Reading a cell’s sugary coating could let scientists study disease without splitting the cell open, allowing them to follow fluctuations in its health.</p>
+          <p class="reading-copy">The messages they convey are stunningly precise. A year after he ran that rat’s blood test, Lauc was at the pub with colleagues when he brought up the bizarre glycan patterns he had observed that day. The glycans attached to the animal’s antibodies showed high levels of inflammation, but, though he had run dozens of other tests, he had never been able to recreate a similar result.</p>
+          <p class="reading-copy">His professor listened, and finally told him the real reason he had disappeared for so long: the rat had escaped. For the better part of an hour, he had scrambled under tables and between stool legs, the animal slipping through his fingers just as he thought he had it. Lauc sipped his drink. He had spent months testing other animals, trying to reproduce that strange result. It had never occurred to him that he might have to chase one round the lab first. Perhaps the stress of that hour had reconfigured the rat’s glycans.</p>
+          <p class="reading-copy">Early research suggested glycans act like a break on the immune response, but that didn’t make sense for the escaped rat. When a creature is highly stressed, the fight-or-flight response sends the immune system into overdrive, and the rat’s glycans reflected higher levels of inflammation.</p>
+          <p class="reading-copy">Lauc realised the impact of glycans is more complex, and later co-authored a study revealing a unique antibody-glycan pattern in people with inflammatory bowel disease. Instead of protecting against overactivity, he found that some glycans actually drive chronic inflammation.</p>
+          <p class="reading-copy">It turns out there are “good” glycans and “bad” ones – much like there is good and bad cholesterol – and, by learning which is which, scientists can predict the direction of health.</p>
+          <p class="reading-copy">Several studies show, for instance, that having more inflammatory glycans in the blood can predict heart attack risk incredibly early, up to 17 years in advance. Last year, researchers found that low levels of a particular glycan structure in blood proteins are strongly predictive of cognitive decline over a follow-up period of about 3 years, regardless of levels of the amyloid and tau proteins typically associated with Alzheimer’s disease.</p>
+          <p class="reading-copy">Lauc and his colleagues have also shown that three specific types of glycans glued to antibodies are strongly associated with future development of type 2 diabetes, predicting the condition’s onset in the next 6.5 years with 90 per cent accuracy. Glycans control inflammation, so, given that inflammation is key to so many diseases, it is no wonder research shows these sugars can help predict lifespan.</p>
+          <p class="reading-copy">Lauc has now built off these predictive findings to develop a fingerpick test, GlycanAge, which tells you how resilient your immune system is depending on the mix of glycans in your blood. Less resilient immune systems have inflammation that lingers for longer and is more likely to lead to disease, and GlycanAge’s test reflects research analysing more than 300,000 glycans and other markers of ageing, like insulin resistance and elevated “bad” cholesterol. The test is one of several that use glycan analysis to assess health; the GlycA test from LabCorp, for example, measures a signal from glycans attached to several blood proteins as a marker of inflammation.</p>
+          <p class="reading-copy">Giuseppe Rodio was in his mid-thirties when he first took the GlycanAge test and was surprised to get an elevated result of 56. It rose to 70 a year later and, though a blood test showed his platelet count was high, doctors thought little of it.</p>
+          <p class="reading-copy">Two years after the first test, his platelet count was three times the normal level, at which point he was referred to a haematologist. A bone-marrow biopsy confirmed a benign tumour hiding in his marrow, which was causing an overproduction of platelets, the immune cells that usually help blood to clot.</p>
+          <p class="reading-copy quote-copy">“This glycan test had essentially detected something two years before other tests did,” says Rodio. As the tumour is benign, it didn&#x27;t need to be removed – the main risk is that it causes excess clotting in the blood, which significantly increases the risk of stroke and heart attack. Rodio now gets a yearly glycan test and a platelet test from his doctor to monitor risk, and prioritises strength training and cardio exercises, which boost blood flow and minimise clotting.</p>
+          <p class="reading-copy">Disease often follows stress and, just like with the rat, glycans can reveal the physiological impact of emotional turmoil. Lauc has seen significant changes in accordance with life events. One person’s GlycanAge score fell after he left an unhappy marriage, while another’s dropped after she left her corporate job to start her own business.</p>
+          <p class="reading-copy">In both cases, external stresses put their immune systems into overdrive, says Lauc, causing mass inflammation and increasing their risk of developing all sorts of diseases. Although we have long known that stress is bad for our health, glycans reveal both the extent and the mechanics of why.</p>
+          <p class="reading-copy">Though the data and science behind glycan testing is robust, Raymond Dwek, director of the Oxford Glycobiology Institute, says people taking the tests shouldn’t overly rely on any single result. Glycan blood tests reveal inflammation, so if someone’s levels are higher than expected, that is a sign that further investigation is worthwhile.</p>
+          <p class="reading-copy">But all individuals are different, he stresses, and there are huge numbers of variables to consider, including menopause and hormone fluctuations. Many biomarkers vary across gender and ethnic groups, and GlycanAge doesn’t yet have the data to determine if there should be adjustments based on ethnicity. Ultimately, says Dwek, the test is most useful for showing changes in inflammation over time.</p>
+          <p class="reading-copy">The promise of glycan research doesn’t end with testing. Glycans feed back inside cells to restructure their inner world, meaning that glycans don’t simply reflect the immune system, but can change it. This leads to the tantalising idea that we might be able to manipulate these molecules to improve our health. Cancer is at the forefront of this research. Earlier this year, studies showed that a particular glycan on prostate cancer cells was responsible for picking up chemical growth messages. Removing this glycan stopped those messages from reaching the cell and halted cancer growth.</p>
+          <p class="reading-copy">Glycans can also help hide cancer cells from antibodies. One drug currently being trialled in humans removes some of this glycan camouflage to make ovarian cancer cells easier to find, which allows immune cells to destroy them. When tested in mice, it significantly outperformed an existing immunotherapy treatment.</p>
+          <p class="reading-copy quote-copy">“We’ve known for decades that when tumours coat their surface with excess sugar, patients tend to do poorly. We now understand that this keeps the immune system from doing its job,” says Jim Broderick, a physician and chief executive of Palleon Pharmaceuticals, who helped develop the drug.</p>
+          <p class="reading-copy">Glycans also seem crucial for cognitive health – where the key is not removing them, but rebuilding them.</p>
+          <p class="reading-copy">Shi studies how glycans covering the brain’s blood vessels help maintain the blood-brain barrier. Last year, she and her colleagues found that this sugary coating had become badly damaged in ageing mice. They also found similar problems in brain tissue from people with Alzheimer’s, so they decided to rebuild the barrier with additional anti-inflammatory glycans. Markers of brain inflammation soon fell, and the ageing mice performed significantly better on cognitive tests.</p>
+          <p class="reading-copy">As researchers piece together the power of glycans, they are working towards a goal that biologists have long dreamed of. “Multiomics” aims to combine all the information in our bodies, from genes to fats and proteins – and glycans too – to paint a more comprehensive picture of what is going on inside us.</p>
+          <p class="reading-copy">Scientists have spent decades hoping that genetics will help predict disease, only to uncover how much stress, illnesses and the environment all affect what happens next. Glycans are key to unravelling these changes.</p>
+          <p class="reading-copy">For Shi, whose education barely mentioned these sugars, the contrast is huge. “Each new glycan paper published brings the excitement of watching the textbooks being rewritten,” she says. “Science history is in the making.”</p>
+        </div>
+
+        <aside class="key-idea">
+          <span class="key-idea-label">ONE KEY IDEA</span>
+          <p>Glycan patterns can report on a cell’s changing internal state within minutes, offering a window into disease before more familiar tests detect it.</p>
+        </aside>
+
+        <section class="vocab-section" id="vocab-01">
+          <div class="section-heading">
+            <div>
+              <span class="section-label">VOCABULARY NOTES</span>
+              <h3>重点词汇</h3>
+            </div>
+            <span class="vocab-count">12 terms</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Word / Pronunciation</th>
+                  <th scope="col">类型</th>
+                  <th scope="col">English explanation / 中文</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>glycan</strong><span class="ipa">/ˈɡlaɪkæn/</span></td><td>n. 聚糖</td><td>A chain of sugar molecules attached to proteins or fats on a cell.</td></tr><tr><td><strong>deliberate</strong><span class="ipa">/dɪˈlɪbəreɪt/</span></td><td>v. 仔细考虑</td><td>To think carefully before making a decision.</td></tr><tr><td><strong>twiddle your thumbs</strong><span class="ipa">/ˈtwɪdəl/</span></td><td>idiom 无所事事</td><td>To do nothing while waiting; literally, to turn your thumbs around.</td></tr><tr><td><strong>synthesise</strong><span class="ipa">/ˈsɪnθəsaɪz/</span></td><td>v. 合成</td><td>To combine substances chemically to make a new material.</td></tr><tr><td><strong>macromolecule</strong><span class="ipa">/ˌmækrəʊˈmɒlɪkjuːl/</span></td><td>n. 大分子</td><td>A very large molecule, such as a protein, DNA or glycan.</td></tr><tr><td><strong>fluorescent tag</strong><span class="ipa">/flʊəˈresənt/</span></td><td>n. 荧光标记</td><td>A glowing marker used to make particular molecules visible under a microscope.</td></tr><tr><td><strong>biomarker</strong><span class="ipa">/ˈbaɪəʊˌmɑːkə/</span></td><td>n. 生物标志物</td><td>A measurable biological signal that helps assess health or disease.</td></tr><tr><td><strong>haematologist</strong><span class="ipa">/ˌhiːməˈtɒlədʒɪst/</span></td><td>n. 血液科医生</td><td>A doctor who specialises in blood and blood-forming organs.</td></tr><tr><td><strong>benign</strong><span class="ipa">/bɪˈnaɪn/</span></td><td>adj. 良性的</td><td>Not cancerous; not likely to spread to other parts of the body.</td></tr><tr><td><strong>resilient</strong><span class="ipa">/rɪˈzɪliənt/</span></td><td>adj. 有韧性的</td><td>Able to recover quickly from stress, damage or change.</td></tr><tr><td><strong>multiomics</strong><span class="ipa">/ˌmʌltiˈɒmɪks/</span></td><td>n. 多组学</td><td>Research that combines several biological datasets, such as genes, proteins and sugars.</td></tr><tr><td><strong>cognitive decline</strong><span class="ipa">/ˈkɒɡnətɪv/</span></td><td>n. phrase 认知衰退</td><td>A gradual loss of thinking, memory or learning ability.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </article>
+    
+
+      <article class="article-card" id="article-02">
+        <header class="article-header">
+          <div class="article-index">
+            <span>02</span>
+            <span class="index-line"></span>
+            <span>TECHNOLOGY · 科技</span>
+          </div>
+          <h2>OpenAI solved a huge problem in computer science and didn’t say anything</h2>
+          <p class="deck">An AI-generated mathematics paper also contained a solution to a much more difficult problem.</p>
+          <div class="byline">
+            <span>By Matthew Sparkes</span>
+            <span>New Scientist</span>
+            <span>4 December 2026</span>
+            <span>1,056 words · 5 min</span>
+          </div>
+          <a class="source-link" href="https://www.newscientist.com/article/2602472-openai-solved-a-huge-problem-in-computer-science-and-didnt-even-notice/" target="_blank" rel="noreferrer">
+            Read the original article <span aria-hidden="true">↗</span>
+          </a>
+        </header>
+
+        <aside class="reading-guide">
+          <div class="guide-label">READING PLAN</div>
+          <ul><li>读前预测：AI 未被要求解决的问题，为什么可能产生更大的科学价值？</li><li>阅读重点：弄清 lower bound 的含义，以及它为何比矩阵乘法结果更受关注。</li><li>IELTS 输出：用自己的话解释 “the bigger question” 与 “the answer given” 的差距。</li></ul>
+        </aside>
+
+        <div class="article-text">
+          <h3 class="section-kicker">AI can solve problems in a very different way to humans</h3>
+          <p class="reading-copy">A groundbreaking discovery in theoretical computer science has been found in the small print of an OpenAI paper generated by an AI model. The paper was intended to solve another, simpler problem and draws little attention towards the discovery, which was only spotted by independent researchers after the fact.</p>
+          <p class="reading-copy quote-copy">“We don’t know if anybody actually looked at it before release. It’s bizarre. The bigger problem was not part of the set of problems they gave the AI to solve, so it didn’t care about it, right? Why would it? It&#x27;s not a scientist who cares about science, it’s a robot answering well-posed questions,” says Or Zamir at Tel Aviv University in Israel, one of the researchers who realised the significance of the result.</p>
+          <p class="reading-copy">OpenAI didn&#x27;t respond to a request for comment before publication. After this story was published, Dan Roberts, a scientist at OpenAI, posted “we knew” on X, but didn&#x27;t respond to a request for further comment.</p>
+          <p class="reading-copy">The original paper, published last week, concerns the number of steps required to multiply matrices together, an extremely common task in a wide range of software. Computer scientists had been trying to discover the minimum steps needed, and OpenAI used an unreleased model to find the answer. As is now common, it released the AI-written paper, titled “The matrix multiplication exponent is nine fourths”, with little fanfare or public announcement.</p>
+          <p class="reading-copy">Solving this problem involves a model of computation restricted to basic arithmetic operations, such as addition and multiplication, but instead the AI first solved a different problem using a model of computation related to a construction called a Boolean circuit, which involves simulations of the logic gates found in computer chips.</p>
+          <p class="reading-copy">The AI showed that faster matrix multiplication in arithmetic led to a solution for another problem called element distinctness, which involves checking whether a list of objects are all different, using Boolean circuits. It found that the lower bound of this problem must be proportional to n (log n)^a, where n is the amount of data in the list and a is a constant.</p>
+          <p class="reading-copy">What is extraordinary is that this solves a major open question in theoretical computer science. All known lower bounds for problems involving Boolean circuits are linear, meaning they are proportional to n, the size of the input. Finding a lower bound for a specific problem that is larger than linear, or superlinear, has been puzzling computer scientists for decades. The AI solved the element distinctness problem by finding the first known superlinear lower bound, and then, without ceremony, used this proof to achieve the matrix multiplication result it had been tasked with.</p>
+          <p class="reading-copy quote-copy">“This sort of problem has been actively studied and was considered essentially a black hole for research since the early 70s,” says Ryan Williams at the Massachusetts Institute of Technology, who also noticed the result hidden in the OpenAI paper. This breakthrough matters because figuring out how different problems are separated by the difficulty in solving them is one of the main aims of complexity theory, including in solving the infamous P vs NP puzzle, which goes to the heart of the nature of computation.</p>
+          <p class="reading-copy">Lower bounds for trivial Boolean circuits that do nothing but read the input have been found before, but this is the first lower bound for a non-trivial problem, says Zamir. “This is the first sign ever that we might be able to show unrestricted lower bounds, and I think that this is recalibrating, for many of us, our bets for P vs NP being proven at some point. It doesn&#x27;t mean that the chances are now high, but if the chance was 1 per cent yesterday, maybe it is 5 per cent now.”</p>
+          <p class="reading-copy quote-copy">“In my mind, in the world of complexity theory… this sub-result, the result that came from the paper, is actually not only bigger than the matrix multiplication result, it might be bigger than the entire set of problems [OpenAI has] posted solutions for [in the past],” says Zamir.</p>
+          <p class="reading-copy">Zamir says that because the AI-generated paper is poorly written, long and obfuscated, researchers don&#x27;t yet understand the way that the lower bound was arrived at, but that it offers hope for some kind of universal lower bound in the future. The matrix multiplication result is proved using Lean, a computer programming language that evaluates the truth of mathematical statements, and extending that to the Boolean circuit result involves only a small amount of maths, which Zamir is also confident is correct.</p>
+          <p class="reading-copy">Williams is yet to grasp exactly how the AI has proved this lower bound, but thinks that it is a “whole new framework for reasoning about computations and limitations on them”.</p>
+          <p class="reading-copy">The discovery provides the tantalising promise of finding a way to check any piece of computer code and see if it is the optimum way to solve a problem. That would either encourage developers to seek that theoretical better solution or reassure them that they can stop the hunt. For fields like cryptography, where it is absolutely vital to know that there is no undiscovered way to easily subvert an algorithm, this could be extremely reassuring. But there is a very long way to go.</p>
+          <p class="reading-copy quote-copy">“It means that we might have now the beginning of the development of tools that will allow us to even have the language to argue that something is the optimum,” says Zamir.</p>
+          <p class="reading-copy">As for the fact that the result was overlooked, Zamir sees it as a positive.</p>
+          <p class="reading-copy quote-copy">&quot;AI is very good with being given a task and solving exactly the explicit task that you gave it. It is not very good with saying, &#x27;oh, actually, here is something interesting unrelated to what you asked me to do&#x27;,” he says, and that leaves space for human researchers.</p>
+          <p class="reading-copy quote-copy">&quot;Most of what we needed to do historically was to come up with the right questions and the right ideas, to say, what do we think is worth developing? My interests as a human, as society, are not the same ones necessarily as AI, as a specific company. This is just a small instance showing that indeed there is a big gap between the question that was asked and the answer that was given,&quot; says Zamir.</p>
+          <p class="reading-copy">We have updated the story after a response from OpenAI scientist Dan Roberts.</p>
+        </div>
+
+        <aside class="key-idea">
+          <span class="key-idea-label">ONE KEY IDEA</span>
+          <p>The unintended result concerns the minimum theoretical cost of computation: a boundary that helps reveal which problems are intrinsically harder than others.</p>
+        </aside>
+
+        <section class="vocab-section" id="vocab-02">
+          <div class="section-heading">
+            <div>
+              <span class="section-label">VOCABULARY NOTES</span>
+              <h3>重点词汇</h3>
+            </div>
+            <span class="vocab-count">14 terms</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Word / Pronunciation</th>
+                  <th scope="col">类型</th>
+                  <th scope="col">English explanation / 中文</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>groundbreaking</strong><span class="ipa">/ˈɡraʊndˌbreɪkɪŋ/</span></td><td>adj. 开创性的</td><td>Introducing an important new discovery or method.</td></tr><tr><td><strong>small print</strong><span class="ipa">/smɔːl prɪnt/</span></td><td>n. phrase 小字条款；次要细节</td><td>Detailed information that is easy to overlook.</td></tr><tr><td><strong>well-posed</strong><span class="ipa">/ˌwel ˈpəʊzd/</span></td><td>adj. 提法明确的</td><td>Describing a question stated clearly enough to have a definite answer.</td></tr><tr><td><strong>matrix (matrices)</strong><span class="ipa">/ˈmeɪtrɪks/</span></td><td>n. 矩阵</td><td>A rectangular arrangement of numbers used in mathematical calculations.</td></tr><tr><td><strong>exponent</strong><span class="ipa">/ɪkˈspəʊnənt/</span></td><td>n. 指数</td><td>The power to which a number is raised.</td></tr><tr><td><strong>lower bound</strong><span class="ipa">/ˈləʊə baʊnd/</span></td><td>n. phrase 下界</td><td>The lowest proven limit on the time or resources a problem requires.</td></tr><tr><td><strong>Boolean circuit</strong><span class="ipa">/ˈbuːliən/</span></td><td>n. phrase 布尔电路</td><td>A model of computation built from binary logic gates.</td></tr><tr><td><strong>superlinear</strong><span class="ipa">/ˌsuːpəˈlɪniə/</span></td><td>adj. 超线性的</td><td>Growing faster than the input size n as the input gets larger.</td></tr><tr><td><strong>complexity theory</strong><span class="ipa">/kəmˈpleksəti/</span></td><td>n. phrase 计算复杂性理论</td><td>The study of why some computational problems are harder than others.</td></tr><tr><td><strong>obfuscated</strong><span class="ipa">/ˈɒbfʌskeɪtɪd/</span></td><td>adj. 晦涩难懂的</td><td>Made needlessly difficult to understand.</td></tr><tr><td><strong>cryptography</strong><span class="ipa">/krɪpˈtɒɡrəfi/</span></td><td>n. 密码学</td><td>The science of protecting information using codes and ciphers.</td></tr><tr><td><strong>subvert</strong><span class="ipa">/səbˈvɜːt/</span></td><td>v. 破坏；颠覆</td><td>To undermine or defeat a system, algorithm or authority.</td></tr><tr><td><strong>tantalising</strong><span class="ipa">/ˈtæntəlaɪzɪŋ/</span></td><td>adj. 吊人胃口的</td><td>Attractive or promising, but not yet fully available.</td></tr><tr><td><strong>optimum</strong><span class="ipa">/ˈɒptɪməm/</span></td><td>adj./n. 最优的；最佳点</td><td>The best possible result or level under given conditions.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </article>
+    
+
+      <article class="article-card" id="article-03">
+        <header class="article-header">
+          <div class="article-index">
+            <span>03</span>
+            <span class="index-line"></span>
+            <span>CLIMATE · 气候</span>
+          </div>
+          <h2>Hydrogen planes could avoid contrails as well as CO2 emissions</h2>
+          <p class="deck">Models suggest hydrogen-powered aircraft would reduce the warming impact of contrails by around two-thirds.</p>
+          <div class="byline">
+            <span>By Syris Valentine</span>
+            <span>New Scientist</span>
+            <span>4 December 2026</span>
+            <span>545 words · 3 min</span>
+          </div>
+          <a class="source-link" href="https://www.newscientist.com/article/2602242-hydrogen-planes-could-avoid-contrails-as-well-as-co2-emissions/" target="_blank" rel="noreferrer">
+            Read the original article <span aria-hidden="true">↗</span>
+          </a>
+        </header>
+
+        <aside class="reading-guide">
+          <div class="guide-label">READING PLAN</div>
+          <ul><li>读前预测：氢燃料只排放水汽，为什么仍可能形成并影响尾迹云？</li><li>阅读重点：比较煤油与氢动力飞机的云量、冰晶数量、持续时间及升温影响。</li><li>IELTS 输出：用一句英文概括模型的结论，再用一句说明其局限。</li></ul>
+        </aside>
+
+        <div class="article-text">
+          <p class="reading-copy first-copy">Hydrogen-powered planes, seen as a promising way to cut the climate impact of aviation, could avoid not only carbon emissions, but another way flights contribute to global warming: contrails.</p>
+          <p class="reading-copy">When these streaks of minuscule ice crystals linger, they create thin blankets high in the sky that prevent Earth’s heat from escaping at night. All told, they represent more than half of aviation’s overall climate impact, according to many estimates. But switching the world’s aircraft fleet to hydrogen planes could cut the climate impact of contrails by two-thirds or more, depending on how the engines are designed, according to a modelling study by Susanne Pettersson at Chalmers University of Technology in Gothenburg, Sweden, and her colleagues.</p>
+          <p class="reading-copy">The extent of that reduction largely depends on how much of an engine’s lubricant leaks into the exhaust system. “You can mitigate a lot, if you handle your oil well,” says Petterson.</p>
+          <p class="reading-copy">Two main conditions are necessary for contrails to form as a plane passes: cool, moist air and plenty of tiny particles around which water droplets can condense and freeze.</p>
+          <p class="reading-copy">Today’s kerosene-fueled jet engines exhaust both soot and water vapour, which help to meet both those criteria, leading to long-lasting artificial clouds along certain flight paths. But whether hydrogen-powered planes of the future might make the problem better or worse has been an open question for years, says Rafael Balderas Xicohténcatl at the think tank Bauhaus Luftfahrt, who wasn&#x27;t involved with the study.</p>
+          <p class="reading-copy">Because an engine that burns hydrogen would emit almost pure water vapour in its wake, scientists worried it would cause additional contrails to form and cause them to trap more heat. Pettersson’s study suggests only half of this is true: more contrails do form, but they are thinner, dissipate faster and trap far less heat.</p>
+          <p class="reading-copy">Pettersson and her colleagues built a new module for a well-validated contrail model that allowed them to compare how frequently fossil- and hydrogen-fuelled planes created contrails at different altitudes, latitudes and longitudes, and how long those contrails lasted based on the amount of water vapour and aerosols the planes emitted. The new module focused on simulating how droplets of lubrication oil leaking from the engine into the exhaust would affect how ice crystals form.</p>
+          <p class="reading-copy quote-copy">“They were very thorough,” says Julian Callard of RWTH Aachen University in Germany.</p>
+          <p class="reading-copy">In their simulations, Pettersson and her team found that hydrogen aircraft caused more contrails to form at lower altitudes and higher temperatures than their fossil-fuelled precursors. But these clouds had fewer ice crystals in them, which meant they dispersed faster and let more heat escape while they endured. In fact, for every metre of contrails produced, those created by hydrogen planes caused 80 per cent less warming than those produced by a fossil-fuelled one. When you factor in the increased length and frequency of clouds created by hydrogen combustion engines, these future aircraft would still produce 66 per cent less contrail-related warming overall.</p>
+          <p class="reading-copy">Pettersson cautions that the findings are tentative, since there aren’t any hydrogen-fuelled passenger planes in regular service, and researchers have yet to take in-flight measurements of an experimental hydrogen engine that could help refine models.</p>
+          <p class="reading-copy">Nevertheless, the study provides useful data that can help engineers design hydrogen engines that minimise those risks, she says.</p>
+        </div>
+
+        <aside class="key-idea">
+          <span class="key-idea-label">ONE KEY IDEA</span>
+          <p>Hydrogen planes may create more contrails, yet their thinner, shorter-lived clouds appear to trap far less heat.</p>
+        </aside>
+
+        <section class="vocab-section" id="vocab-03">
+          <div class="section-heading">
+            <div>
+              <span class="section-label">VOCABULARY NOTES</span>
+              <h3>重点词汇</h3>
+            </div>
+            <span class="vocab-count">15 terms</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Word / Pronunciation</th>
+                  <th scope="col">类型</th>
+                  <th scope="col">English explanation / 中文</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>contrail</strong><span class="ipa">/ˈkɒntreɪl/</span></td><td>n. 飞机尾迹云</td><td>A long cloud of ice crystals left behind an aircraft.</td></tr><tr><td><strong>aviation</strong><span class="ipa">/ˌeɪviˈeɪʃən/</span></td><td>n. 航空业</td><td>The operation and development of aircraft.</td></tr><tr><td><strong>fleet</strong><span class="ipa">/fliːt/</span></td><td>n. 机队；车队</td><td>A group of aircraft or vehicles operated together.</td></tr><tr><td><strong>minuscule</strong><span class="ipa">/ˈmɪnəskjuːl/</span></td><td>adj. 极小的</td><td>Extremely small.</td></tr><tr><td><strong>condense</strong><span class="ipa">/kənˈdens/</span></td><td>v. 凝结</td><td>To change from gas to liquid as the gas cools.</td></tr><tr><td><strong>kerosene</strong><span class="ipa">/ˈkerəsiːn/</span></td><td>n. 航空煤油</td><td>A fuel refined from petroleum and commonly used in jet engines.</td></tr><tr><td><strong>soot</strong><span class="ipa">/sʊt/</span></td><td>n. 烟炱；煤烟</td><td>Fine black particles produced by incomplete burning.</td></tr><tr><td><strong>vapour</strong><span class="ipa">/ˈveɪpə/</span></td><td>n. 水汽</td><td>Water in a gaseous state, rather than liquid or ice.</td></tr><tr><td><strong>dissipate</strong><span class="ipa">/ˈdɪsɪpeɪt/</span></td><td>v. 消散</td><td>To spread out and gradually disappear.</td></tr><tr><td><strong>aerosol</strong><span class="ipa">/ˈeərəsɒl/</span></td><td>n. 气溶胶</td><td>Tiny solid or liquid particles suspended in the air.</td></tr><tr><td><strong>precursor</strong><span class="ipa">/prɪˈkɜːsə/</span></td><td>n. 前身；前体</td><td>Something that comes before and leads to another development.</td></tr><tr><td><strong>tentative</strong><span class="ipa">/ˈtentətɪv/</span></td><td>adj. 试探性的；不确定的</td><td>Not yet certain or complete; subject to revision.</td></tr><tr><td><strong>refine</strong><span class="ipa">/rɪˈfaɪn/</span></td><td>v. 改进；使精细</td><td>To improve something through small changes or greater precision.</td></tr><tr><td><strong>mitigate</strong><span class="ipa">/ˈmɪtɪɡeɪt/</span></td><td>v. 减轻</td><td>To make a harmful effect less severe.</td></tr><tr><td><strong>lubricant</strong><span class="ipa">/ˈluːbrɪkənt/</span></td><td>n. 润滑油</td><td>A substance used to reduce friction between moving engine parts.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </article>
+    
+    </div>
+
+    <aside class="notebook" id="notebook" aria-label="Reading notes">
+      <div class="note-head">
+        <div class="overline">YOUR READING DESK</div>
+        <h2>Notes</h2>
+        <p>笔记会自动保存在当前浏览器中。</p>
+      </div>
+      <nav class="article-jumps" aria-label="Jump to article">
+        <a href="#article-01"><span>01</span>Cell glycans and disease</a>
+        <a href="#article-02"><span>02</span>AI and computer science</a>
+        <a href="#article-03"><span>03</span>Hydrogen aviation</a>
+      </nav>
+      <div class="note-toolbar">
+        <div class="note-prompts">核心观点 · 生词复用 · 我的疑问</div>
+        <div class="note-actions">
+          <button type="button" id="exportNotes">导出</button>
+          <button type="button" id="clearNotes">清空</button>
+        </div>
+      </div>
+      <div
+        class="note-editor"
+        id="noteEditor"
+        contenteditable="true"
+        role="textbox"
+        aria-multiline="true"
+        data-placeholder="从这里开始记录……&#10;&#10;文章 01：&#10;• 核心观点&#10;• 新词 / 搭配&#10;• 可复用的句子&#10;&#10;文章 02：&#10;……"
+      ></div>
+      <div class="autosave" id="autosaveStatus">Waiting for your notes</div>
+    </aside>
+  </main>
+
+  <footer class="footer">
+    <h3>Sources & study note</h3>
+    <ol><li><a href="https://www.newscientist.com/article/2601219-we-can-now-hack-cells-secret-control-panel-to-fight-disease-in-a-whole-new-way/" target="_blank" rel="noreferrer">We can now hack cells’ secret control panel to fight disease in a whole new way</a></li><li><a href="https://www.newscientist.com/article/2602472-openai-solved-a-huge-problem-in-computer-science-and-didnt-even-notice/" target="_blank" rel="noreferrer">OpenAI solved a huge problem in computer science and didn’t say anything</a></li><li><a href="https://www.newscientist.com/article/2602242-hydrogen-planes-could-avoid-contrails-as-well-as-co2-emissions/" target="_blank" rel="noreferrer">Hydrogen planes could avoid contrails as well as CO2 emissions</a></li></ol>
+    <p>
+      文章正文与观点归 New Scientist 及原作者所有；本文件仅用于个人英语学习与笔记，
+      请通过上方链接支持原始来源。页面无需联网即可阅读，笔记保存在本机浏览器。
+    </p>
+  </footer>
+
+  <script>
+    (() => {
+      const editor = document.getElementById('noteEditor');
+      const status = document.getElementById('autosaveStatus');
+      const storageKey = "ielts-reading-2026-12-07-notes";
+      let saveTimer;
+
+      try {
+        editor.innerHTML = localStorage.getItem(storageKey) || '';
+      } catch (error) {
+        status.textContent = 'Notes can still be written, but storage is unavailable';
+      }
+
+      const updateStatus = (message) => {
+        status.textContent = message;
+      };
+
+      const saveNotes = () => {
+        try {
+          localStorage.setItem(storageKey, editor.innerHTML);
+          const time = new Date().toLocaleTimeString([], {hour: '2-digit', minute: '2-digit'});
+          updateStatus(`Saved locally at ${time}`);
+        } catch (error) {
+          updateStatus('Could not save automatically');
+        }
+      };
+
+      editor.addEventListener('input', () => {
+        updateStatus('Saving…');
+        clearTimeout(saveTimer);
+        saveTimer = setTimeout(saveNotes, 450);
+      });
+
+      document.getElementById('exportNotes').addEventListener('click', () => {
+        const blob = new Blob([editor.innerText], {type: 'text/plain;charset=utf-8'});
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = 'reading-notes-2026-12-07.txt';
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        URL.revokeObjectURL(url);
+      });
+
+      document.getElementById('clearNotes').addEventListener('click', () => {
+        if (!editor.innerText.trim() || confirm('清空笔记？此操作无法撤销。')) {
+          editor.innerHTML = '';
+          try {
+            localStorage.removeItem(storageKey);
+          } catch (error) {}
+          updateStatus('Notes cleared');
+          editor.focus();
+        }
+      });
+
+      window.addEventListener('beforeunload', saveNotes);
+    })();
+  </script>
+</body>
+</html>
