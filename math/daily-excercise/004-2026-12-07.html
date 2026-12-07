@@ -234,8 +234,11 @@
               \cos x=1-\frac{x^2}{2}+o(x^2),\qquad
               \sqrt{\cos2x}=1-x^2+o(x^2).
             \]</div>
-            <p>乘积为 \(1-x^2+o(x^2)\)，所以分子为 \(x^2+o(x^2)\)。</p>
-            <p class="final">原极限 \(=1\)。</p>
+            <p>乘积为
+            \(\left(1-\dfrac{x^2}{2}\right)(1-x^2)+o(x^2)
+            =1-\dfrac32x^2+o(x^2)\)，所以分子为
+            \(\dfrac32x^2+o(x^2)\)。</p>
+            <p class="final">原极限 \(=\dfrac32\)。</p>
           </div></details>
         </article>
 
@@ -314,18 +317,18 @@
           <div class="question"><div class="display">\[
             \lim_{n\to\infty}
             \prod_{k=1}^n
-            \left(1+\frac{k}{n^2}\right)^n
+            \left(1+\frac{k}{n^3}\right)^n
           \]</div></div>
           <details class="solution"><summary>查看解析</summary><div class="answer">
             <p class="strategy"><strong>思路与技巧：</strong>取对数后，指数 \(n\) 会成为公因子。每个因子的一阶项相加为
-            \(\sum k/n^2\)，整体恰好趋于有限常数。</p>
+            \(\sum k/n^3\)，它与 \(n\) 相乘后恰好趋于有限常数。</p>
             <div class="display">\[
               \ln P_n
-              =n\sum_{k=1}^n\ln\left(1+\frac{k}{n^2}\right)
-              =n\sum_{k=1}^n\frac{k}{n^2}+o(1).
+              =n\sum_{k=1}^n\ln\left(1+\frac{k}{n^3}\right)
+              =n\sum_{k=1}^n\frac{k}{n^3}+o(1).
             \]</div>
             <div class="display">\[
-              n\cdot\frac{n(n+1)}{2n^2}
+              n\cdot\frac{n(n+1)}{2n^3}
               =\frac{n+1}{2n}\to\frac12.
             \]</div>
             <p class="final">原极限 \(=e^{1/2}\)。</p>
@@ -841,17 +844,30 @@
             \int_0^{+\infty}\frac{\ln x}{1+x^4}\,dx
           \]</div></div>
           <details class="solution"><summary>查看解析</summary><div class="answer">
-            <p class="strategy"><strong>思路与技巧：</strong>利用 \(x\mapsto1/x\) 的倒换。分母 \(1+x^4\) 只产生一个 \(x^{-4}\) 因子，换元后可以把原积分与原积分变号联系。</p>
-            <p>令 \(x=1/t\)：</p>
+            <p class="strategy"><strong>思路与技巧：</strong>先令 \(u=x^4\)，把积分化为 Beta 型。再对 Beta 型积分关于参数求导，可以安全地把对数带出来。</p>
+            <p>令 \(u=x^4\)，则 \(x=u^{1/4}\)，\(dx=\frac14u^{-3/4}du\)：</p>
             <div class="display">\[
-              I=\int_{+\infty}^{0}
-              \frac{-\ln t}{1+t^{-4}}
-              \left(-\frac{dt}{t^2}\right)
-              =-\int_0^\infty\frac{\ln t}{1+t^4}dt
-              =-I.
+              I=\frac1{16}\int_0^\infty
+              \frac{u^{-3/4}\ln u}{1+u}\,du.
             \]</div>
-            <p>积分收敛，因此 \(I=-I\)。</p>
-            <p class="final">\(I=0\)。</p>
+            <p>考虑</p>
+            <div class="display">\[
+              B(a)=\int_0^\infty\frac{u^{a-1}}{1+u}\,du
+              =\frac{\pi}{\sin(\pi a)},\qquad0&lt;a&lt;1.
+            \]</div>
+            <p>由于积分在紧子区间上关于 \(a\) 一致收敛，可以求导：</p>
+            <div class="display">\[
+              B'(a)=-\frac{\pi^2\cos(\pi a)}{\sin^2(\pi a)}.
+            \]</div>
+            <p>而原积分正是 \(\frac1{16}B'(1/4)\)。代入得</p>
+            <div class="display">\[
+              I=-\frac{\pi^2}{16}\cdot
+              \frac{\cos(\pi/4)}{\sin^2(\pi/4)}
+              =-\frac{\pi^2\sqrt2}{16}.
+            \]</div>
+            <p class="final">\[
+              I=-\frac{\pi^2}{8\sqrt2}.
+            \]</p>
           </div></details>
         </article>
 
@@ -930,7 +946,7 @@
             \]</div>
             <p>由 \(u(1)=1\)，得 \(C=1\)。</p>
             <p class="final">\[
-              y=\frac{x}{1-\frac12\ln^2x},
+              y=\frac1{x\left(1-\frac12\ln^2x\right)},
               \qquad e^{-\sqrt2}&lt;x&lt;e^{\sqrt2}.
             \]</p>
           </div></details>
