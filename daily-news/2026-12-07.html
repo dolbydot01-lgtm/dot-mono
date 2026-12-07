@@ -1,0 +1,663 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <title>The Daily Ledger — 7 December 2026</title>
+  <style>
+    :root {
+      --paper: #f4efe5;
+      --ink: #171512;
+      --muted: #625d54;
+      --rule: #28241f;
+      --wash: #e6ddca;
+      --wash-strong: #d9cbb2;
+      --accent: #7b2019;
+      --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, "Times New Roman", serif;
+      --sans: "Avenir Next", Avenir, "Helvetica Neue", Helvetica, Arial, sans-serif;
+    }
+
+    html[data-theme="dark"] {
+      --paper: #171717;
+      --ink: #f0eadf;
+      --muted: #bdb5a8;
+      --rule: #d7cfc2;
+      --wash: #292723;
+      --wash-strong: #3a352e;
+      --accent: #e48d7f;
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      background: var(--paper);
+      color: var(--ink);
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background:
+        linear-gradient(90deg, color-mix(in srgb, var(--paper) 96%, black 4%) 0, var(--paper) 9%, var(--paper) 91%, color-mix(in srgb, var(--paper) 96%, black 4%) 100%);
+      color: var(--ink);
+      font-family: var(--serif);
+      line-height: 1.52;
+      text-rendering: optimizeLegibility;
+    }
+
+    .edition {
+      width: min(1180px, 100%);
+      margin: 0 auto;
+      padding:
+        max(1rem, env(safe-area-inset-top))
+        max(1rem, env(safe-area-inset-right))
+        max(2rem, env(safe-area-inset-bottom))
+        max(1rem, env(safe-area-inset-left));
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: .55rem;
+      margin-bottom: .75rem;
+      font-family: var(--sans);
+    }
+
+    button {
+      appearance: none;
+      border: 1px solid var(--rule);
+      background: transparent;
+      color: var(--ink);
+      min-height: 42px;
+      padding: .55rem .9rem;
+      font: 700 .78rem/1 var(--sans);
+      letter-spacing: .05em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    button:hover,
+    button:focus-visible {
+      background: var(--ink);
+      color: var(--paper);
+    }
+
+    .masthead {
+      text-align: center;
+      border-top: 5px solid var(--rule);
+      border-bottom: 6px double var(--rule);
+      padding: .5rem 0 .9rem;
+    }
+
+    .kicker {
+      margin: 0 0 .25rem;
+      font: 700 clamp(.66rem, 1.2vw, .82rem)/1.2 var(--sans);
+      letter-spacing: .18em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(3.4rem, 10.7vw, 8.4rem);
+      font-weight: 900;
+      line-height: .8;
+      letter-spacing: -.055em;
+      text-transform: uppercase;
+    }
+
+    .strap {
+      max-width: 780px;
+      margin: .7rem auto 0;
+      font-size: clamp(1rem, 2vw, 1.25rem);
+      font-style: italic;
+    }
+
+    .dateline {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: .5rem 1.25rem;
+      margin: .85rem 0 1.25rem;
+      padding: .48rem 0;
+      border-bottom: 1px solid var(--rule);
+      font: 700 .72rem/1.3 var(--sans);
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    .section {
+      margin: 0 0 1.75rem;
+    }
+
+    .section-banner {
+      margin: 0 0 .9rem;
+      padding: .55rem .8rem;
+      background: var(--ink);
+      color: var(--paper);
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 1rem;
+      break-after: avoid;
+    }
+
+    .section-banner h2 {
+      margin: 0;
+      font: 900 clamp(1.45rem, 4vw, 2.55rem)/1 var(--serif);
+      letter-spacing: .045em;
+      text-transform: uppercase;
+    }
+
+    .section-banner span {
+      font: 700 .65rem/1.25 var(--sans);
+      letter-spacing: .11em;
+      text-align: right;
+      text-transform: uppercase;
+    }
+
+    .story {
+      column-count: 2;
+      column-gap: 2rem;
+      column-rule: 1px solid color-mix(in srgb, var(--rule) 65%, transparent);
+      orphans: 3;
+      widows: 3;
+    }
+
+    .story > * {
+      margin-top: 0;
+    }
+
+    .headline,
+    .dek,
+    .byline,
+    .source,
+    .watch {
+      column-span: all;
+    }
+
+    .headline {
+      margin-bottom: .35rem;
+      font-size: clamp(2rem, 5vw, 4.15rem);
+      font-weight: 900;
+      line-height: .98;
+      letter-spacing: -.03em;
+      text-wrap: balance;
+    }
+
+    .dek {
+      margin-bottom: .45rem;
+      color: var(--muted);
+      font-size: clamp(1.05rem, 2.3vw, 1.45rem);
+      font-style: italic;
+      line-height: 1.3;
+    }
+
+    .byline {
+      margin-bottom: .95rem;
+      padding-bottom: .65rem;
+      border-bottom: 1px solid var(--rule);
+      font: 700 .7rem/1.4 var(--sans);
+      letter-spacing: .07em;
+      text-transform: uppercase;
+    }
+
+    .story p {
+      margin: 0 0 .75rem;
+      text-align: justify;
+      hyphens: auto;
+    }
+
+    .story p.dropcap::first-letter {
+      float: left;
+      margin: .08em .11em 0 0;
+      color: var(--accent);
+      font-size: 4.3em;
+      font-weight: 900;
+      line-height: .72;
+    }
+
+    .data-box {
+      break-inside: avoid;
+      margin: .25rem 0 1rem;
+      padding: .8rem .9rem;
+      border: 1px solid var(--rule);
+      border-top: 5px solid var(--rule);
+      background: var(--wash);
+      font-family: var(--sans);
+    }
+
+    .data-box h3 {
+      margin: 0 0 .45rem;
+      font-size: .78rem;
+      line-height: 1.2;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+
+    .data-box dl {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: .3rem .7rem;
+      margin: 0;
+      font-size: .79rem;
+      line-height: 1.25;
+    }
+
+    .data-box dt { font-weight: 700; }
+    .data-box dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; }
+
+    .data-box small {
+      display: block;
+      margin-top: .55rem;
+      font-size: .62rem;
+      line-height: 1.35;
+      color: var(--muted);
+    }
+
+    .watch {
+      margin: .2rem 0 .75rem;
+      padding: .68rem .8rem;
+      border-left: 5px solid var(--accent);
+      background: color-mix(in srgb, var(--wash) 72%, transparent);
+      font-size: .93rem;
+      line-height: 1.35;
+      break-inside: avoid;
+    }
+
+    .source {
+      margin: .2rem 0 0;
+      padding-top: .6rem;
+      border-top: 1px solid var(--rule);
+      color: var(--muted);
+      font: 600 .66rem/1.45 var(--sans);
+      letter-spacing: .035em;
+    }
+
+    .inside {
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap: 1rem;
+      margin-bottom: 1.2rem;
+      padding: .9rem 0;
+      border-top: 1px solid var(--rule);
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .inside p { margin: 0; }
+    .inside .lead { font-size: 1.12rem; }
+    .inside .note { color: var(--muted); font-style: italic; }
+
+    footer {
+      margin-top: 2rem;
+      padding-top: .8rem;
+      border-top: 5px double var(--rule);
+      font-family: var(--sans);
+      font-size: .69rem;
+      line-height: 1.45;
+      color: var(--muted);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      html:not([data-theme]) {
+        --paper: #171717;
+        --ink: #f0eadf;
+        --muted: #bdb5a8;
+        --rule: #d7cfc2;
+        --wash: #292723;
+        --wash-strong: #3a352e;
+        --accent: #e48d7f;
+      }
+    }
+
+    @media (max-width: 700px) {
+      .edition {
+        padding-left: max(.75rem, env(safe-area-inset-left));
+        padding-right: max(.75rem, env(safe-area-inset-right));
+      }
+
+      .controls { justify-content: stretch; }
+      .controls button { flex: 1 1 45%; }
+      .story { column-count: 1; }
+      .dateline { display: block; }
+      .dateline span { display: block; margin-top: .3rem; }
+      .section-banner { align-items: flex-start; flex-direction: column; gap: .35rem; }
+      .section-banner span { text-align: left; }
+      .inside { grid-template-columns: 1fr; }
+      .story p { text-align: left; }
+    }
+
+    @page {
+      size: A4;
+      margin: 11mm;
+    }
+
+    @media print {
+      .section + .section {
+        break-before: page;
+        page-break-before: always;
+      }
+      :root,
+      html,
+      html[data-theme],
+      html:not([data-theme]) {
+        --paper: #fff;
+        --ink: #000;
+        --muted: #222;
+        --rule: #000;
+        --wash: #eee;
+        --wash-strong: #ddd;
+        --accent: #000;
+        color-scheme: light;
+      }
+
+      html, body {
+        background: #fff !important;
+        color: #000 !important;
+      }
+
+      body {
+        font-size: 9.65pt;
+        line-height: 1.34;
+      }
+
+      .edition {
+        width: 100%;
+        max-width: none;
+        padding: 0;
+      }
+
+      .controls,
+      .inside {
+        display: none !important;
+      }
+
+      .masthead {
+        border-top-width: 3px;
+        border-bottom: 5px double #000;
+        padding-top: 0;
+      }
+
+      h1 {
+        font-size: 54pt;
+        line-height: .85;
+      }
+
+      .strap {
+        font-size: 10pt;
+      }
+
+      .dateline {
+        margin: 3mm 0 4mm;
+        font-size: 6.2pt;
+      }
+
+      .section { margin-bottom: 5mm; }
+
+      .section-banner {
+        margin-bottom: 3mm;
+        padding: 1.4mm 2mm;
+        break-after: avoid;
+      }
+
+      .section-banner h2 {
+        font-size: 17pt;
+      }
+
+      .section-banner span {
+        font-size: 5.8pt;
+      }
+
+      .story {
+        column-count: 2;
+        column-gap: 7mm;
+        column-rule: .4pt solid #000;
+      }
+
+      .headline {
+        font-size: 25pt;
+        line-height: 1;
+        break-after: avoid;
+      }
+
+      .dek {
+        font-size: 10pt;
+        break-after: avoid;
+      }
+
+      .byline {
+        font-size: 6pt;
+        margin-bottom: 2.5mm;
+      }
+
+      .story p {
+        font-size: 9.65pt;
+        text-align: justify;
+      }
+
+      .story p.dropcap::first-letter {
+        font-size: 4em;
+      }
+
+      .data-box {
+        border: .8pt solid #000;
+        border-top-width: 3pt;
+        background: #eee !important;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      .data-box dl { font-size: 7.3pt; }
+      .data-box h3 { font-size: 7.2pt; }
+      .data-box small { font-size: 5.8pt; color: #222; }
+
+      .watch {
+        border-left: 2.5pt solid #000;
+        background: #f1f1f1 !important;
+        font-size: 8.6pt;
+        break-inside: avoid;
+      }
+
+      .source {
+        font-size: 6pt;
+        color: #222;
+      }
+
+      footer {
+        font-size: 6.2pt;
+        color: #222;
+      }
+    }
+
+    .subhead {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 1rem;
+      margin: 1.15rem 0 .9rem;
+      padding-top: .9rem;
+      border-top: 5px double var(--rule);
+      break-before: avoid;
+    }
+    .subhead h2 {
+      margin: 0;
+      font-size: clamp(1.75rem, 4vw, 3rem);
+      line-height: 1;
+      text-transform: uppercase;
+    }
+    .subhead span {
+      font: 700 .65rem/1.25 var(--sans);
+      letter-spacing: .11em;
+      text-align: right;
+      text-transform: uppercase;
+    }
+    @media (max-width: 700px) {
+      .subhead { align-items: flex-start; flex-direction: column; }
+      .subhead span { text-align: left; }
+    }
+  </style>
+</head>
+<body>
+  <main class="edition">
+    <nav class="controls" aria-label="Edition controls">
+      <button type="button" id="theme-toggle">Dark theme</button>
+      <button type="button" onclick="window.print()">Print this edition</button>
+    </nav>
+    <header class="masthead">
+      <p class="kicker">Independent daily digest · Verified close to publication</p>
+      <h1>The Daily Ledger</h1>
+      <p class="strap">The world, the markets and the streets beyond the closing bell</p>
+    </header>
+    <div class="dateline">
+      <span>Monday, 7 December 2026</span>
+      <span>Edition compiled in London</span>
+      <span>All story times are stated at source</span>
+    </div>
+    <div class="inside">
+      <p class="lead"><strong>Today at a glance:</strong> US exchanges begin nearly continuous weekday trading as China confronts a $3 trillion business succession. A shark attack kills a young surfer in Australia, Chuck Schumer announces his retirement, and two London hotels reach a global top-75 ranking.</p>
+      <p class="note">This edition uses bylined reports with visible dates and articles that were opened and read in full. Market figures are labelled by session; official claims and unresolved damage reports are identified as such.</p>
+    </div>
+
+    <section class="section" aria-labelledby="markets">
+      <header class="section-banner">
+        <h2 id="markets">Markets &amp; Technology</h2>
+        <span>Markets · Trading hours</span>
+      </header>
+
+      <article class="story" data-story="markets">
+        <h2 class="headline">US exchanges start 23-hour weekday trading</h2>
+        <p class="dek">Nasdaq and NYSE Arca open an overnight session, expanding access to global investors while testing whether thin liquidity can sustain the schedule.</p>
+        <p class="byline">Markets desk · CNBC report published 6 December 2026 at 14:05 GMT</p>
+        <p class="dropcap">Nasdaq and NYSE Arca moved to 23-hour trading on five weekdays, adding an overnight session from 9pm to 4am Eastern time. Trading pauses for an hour from 8pm to 9pm for maintenance. The change moves the US equity market closer to the around-the-clock access already common in cryptocurrencies and futures, though a full-time market remains a more distant proposition.</p>
+        <p>The shift is partly a response to competition. Brokers including Robinhood, Schwab and Interactive Brokers have extended trading outside the traditional 9:30am-to-4pm session. Crypto has normalised continuous access, while prediction markets and tokenised securities are being built around similar expectations. Exchanges want to capture global customers and price discovery when news breaks overnight.</p>
+        <p>The potential benefit is faster reaction to earnings, geopolitical events and economic data. An investor in Asia or Europe can trade a US stock during local business hours instead of waiting for New York to open. More continuous trading could also broaden the shareholder base and reduce the gap between public prices and after-hours indications.</p>
+        <p>Liquidity is the central risk. Overnight volumes are likely to be thinner, producing wider bid-ask spreads and sharp moves on relatively small trades. Institutional participation may develop slowly because round-the-clock operations require staffing, risk controls and settlement support. A market that is open longer is not automatically deeper or more efficient.</p>
+        <p>The experiment will be judged by who trades, how many shares change hands and whether prices remain stable. Exchanges could later add derivatives and other products built on the new schedule. For now, 23/5 marks a structural change in market access: US equities are available for most of the day and night, but investors carry greater responsibility for managing the risks of trading when the crowd is thin.</p>
+        <aside class="data-box" aria-label="US 23/5 trading">
+          <h3>US 23/5 trading</h3>
+          <dl><dt>Overnight session</dt><dd>9pm–4am ET</dd><dt>Maintenance pause</dt><dd>8pm–9pm ET</dd><dt>Trading days</dt><dd>5</dd><dt>Traditional core session</dt><dd>9:30am–4pm ET</dd><dt>Robinhood overnight trading since</dt><dd>2023</dd></dl>
+          <small>CNBC report published 6 December 2026. Times are US Eastern.</small>
+        </aside>
+        <p class="watch"><strong>What to watch —</strong> Watch overnight spreads, volumes and the share of trades executed away from regular hours; weak liquidity would leave prices vulnerable even if the exchange remains technically open.</p>
+        <p class="source">Source: CNBC, “U.S. stock exchanges begin 23/5 trading, moving ever closer to continuous equity market,” by Tanaya Macheel, published 6 December 2026 and read in full.</p>
+      </article>
+    </section>
+    <section class="section" aria-labelledby="rates">
+      <header class="section-banner">
+        <h2 id="rates">Interest Rates &amp; Economy</h2>
+        <span>China · Family business</span>
+      </header>
+
+      <article class="story" data-story="rates">
+        <h2 class="headline">China faces a $3tn test as founders hand over their companies</h2>
+        <p class="dek">About three million mostly family-owned businesses need successors within a decade, placing inherited wealth in tension with common prosperity.</p>
+        <p class="byline">Economy desk · CNBC report published 7 December 2026 at 00:46 GMT</p>
+        <p class="dropcap">China’s first generation of private entrepreneurs is approaching retirement, creating an unusually large succession challenge. Hurun estimates that about three million, mostly family-owned, companies will change leadership within five to 10 years. Wealthy families are expected to transfer roughly 21 trillion yuan, or $3.15 trillion, over the next decade.</p>
+        <p>Most of those fortunes were built by founders who started businesses in the 1980s and 1990s and are now in their sixties or seventies. A new ranking of 150 second-generation leaders has an average age of 39. It evaluates successors on the value they created after taking over, their ability to innovate and whether they built new businesses rather than merely preserving assets.</p>
+        <p>The transition is difficult for more than tax reasons. Family disputes can paralyse governance and threaten the survival of listed companies. Many successors were educated abroad and may approach management differently from their parents. Multiple siblings can disagree over control, while state-owned investors may also have an interest in the stability of businesses in which they hold stakes.</p>
+        <p>Beijing’s policy of common prosperity seeks to reduce inequality, yet inherited wealth can entrench advantage. China has no nationwide inheritance or estate tax, so large transfers do not automatically produce public revenue. The government wants private enterprise to remain dynamic while limiting the risk that the winners of one generation close opportunities for the next.</p>
+        <p>The successor generation is therefore being judged on both commercial and political terms. It must preserve employment and investment while operating within a system that is uncomfortable with hereditary privilege. The $3 trillion transfer will show whether family businesses can modernise governance and whether Beijing can accommodate concentrated private wealth without sacrificing growth.</p>
+        <aside class="data-box" aria-label="China succession transfer">
+          <h3>China succession transfer</h3>
+          <dl><dt>Companies in transition</dt><dd>about 3 million</dd><dt>Transfer window</dt><dd>5–10 years</dd><dt>Expected transfer value</dt><dd>21tn yuan / $3.15tn</dd><dt>Next-generation list</dt><dd>150 people</dd><dt>Average age on list</dt><dd>39</dd><dt>Hurun entrepreneurs aged 70+</dt><dd>about 300</dd></dl>
+          <small>CNBC report published 7 December 2026, citing Hurun, lawyers and family-business advisers.</small>
+        </aside>
+        <p class="watch"><strong>What to watch —</strong> Watch governance changes at major family groups and any move towards inheritance taxation; succession disputes could become a test of whether Beijing treats private wealth as a stabilising institution or a political risk.</p>
+        <p class="source">Source: CNBC, “China’s $3 trillion succession-planning test for Beijing’s ‘common prosperity’,” by Evelyn Cheng and Lee Ying Shan, published 7 December 2026 and read in full.</p>
+      </article>
+    </section>
+    <section class="section" aria-labelledby="world">
+      <header class="section-banner">
+        <h2 id="world">World</h2>
+        <span>Australia · New South Wales</span>
+      </header>
+
+      <article class="story" data-story="world">
+        <h2 class="headline">Surfer killed in shark attack near Narooma</h2>
+        <p class="dek">A 22-year-old disappeared at Handkerchief Beach before remains and part of his board were found; authorities have closed nearby beaches.</p>
+        <p class="byline">World desk · Metro report published 6 December 2026 at 10:07 GMT</p>
+        <p class="dropcap">A 22-year-old surfer was killed by a shark at Handkerchief Beach near Narooma on Australia’s New South Wales coast. Phillip Davies was attacked shortly before 7:45am and did not resurface. Other surfers raised the alarm, and authorities began a search involving police, marine rescue teams, surf lifesavers and paramedics.</p>
+        <p>Part of a human leg and a section of Davies’s surfboard were found later in the water. Scientists who examined the board concluded that a white shark longer than 10 feet had bitten him. A white shark had been detected by a nearby listening station two days earlier, according to ABC News and the state’s primary industries department.</p>
+        <p>Handkerchief Beach was closed, and officials urged people to stay out of the water. The location is described as a popular but unpatrolled surfing spot about 219 miles south of Sydney. Local mayor Mathew Hatcher expressed sympathy to the family and asked residents and visitors to follow emergency-service guidance.</p>
+        <p>Australia experiences several fatal shark attacks each year, with incidents concentrated along long stretches of coast where surfers enter deeper water far from patrolled beaches. Detection stations, aerial patrols and beach closures reduce risk but cannot remove it. The presence of a tagged shark nearby does not reveal where the animal will move next.</p>
+        <p>The attack raises practical questions about warning systems at an unpatrolled location and whether previous sightings led to adequate advice. Surfers often accept a degree of risk in exchange for access to less crowded breaks. For the Narooma community, the immediate priority is completing the search and supporting Davies’s family, while authorities assess whether further restrictions are needed.</p>
+        <aside class="data-box" aria-label="Narooma shark attack">
+          <h3>Narooma shark attack</h3>
+          <dl><dt>Victim’s age</dt><dd>22</dd><dt>Time of attack</dt><dd>about 7:45am</dd><dt>Distance from Sydney</dt><dd>about 219 miles</dd><dt>Estimated shark size</dt><dd>more than 10ft</dd><dt>Prior shark detection</dt><dd>2 December</dd></dl>
+          <small>Metro report published 6 December 2026. The victim’s name was released by his family; details of the attack came from authorities and ABC News.</small>
+        </aside>
+        <p class="watch"><strong>What to watch —</strong> Watch whether authorities extend beach closures or add patrols and detection coverage; a single tagged sighting is not enough to predict where the shark will be.</p>
+        <p class="source">Source: Metro, “Man, 22, killed in shark attack with ‘human remains and broken surfboard’ found,” published 6 December 2026 and read in full.</p>
+      </article>
+    </section>
+    <section class="section" aria-labelledby="us">
+      <header class="section-banner">
+        <h2 id="us">United States</h2>
+        <span>US Senate · New York</span>
+      </header>
+
+      <article class="story" data-story="us">
+        <h2 class="headline">Schumer will not seek reelection after winning majority</h2>
+        <p class="dek">The Democratic leader’s retirement creates a rare open Senate race and may clear a path for Alexandria Ocasio-Cortez.</p>
+        <p class="byline">US desk · CNBC report published 6 December 2026 at 17:20 GMT</p>
+        <p class="dropcap">Senate Democratic leader Chuck Schumer will not seek reelection in 2028, ending a Senate career that began in 1999. Schumer, 76, announced the decision days after colleagues elected him majority leader following a midterm wave that gave Democrats 56 seats. He said the time had come to pass the torch to a new generation.</p>
+        <p>His retirement creates an open New York Senate race and removes the awkward possibility of a primary against a rising progressive. Representative Alexandria Ocasio-Cortez is widely seen as a potential candidate, and some Democrats have already endorsed her. Schumer’s decision also gives her more room to choose between a Senate campaign and a future presidential bid.</p>
+        <p>Schumer first won federal office in 1980 as a House member and defeated Republican Senator Alfonse D’Amato in 1998. He became Democratic leader in 2017, majority leader in 2021 and minority leader after Republicans won the White House and Congress in 2024. His decision allows him to lead the new majority for two years without facing a difficult reelection campaign.</p>
+        <p>In a speech, Schumer said Democrats would pursue a tax code that rewards work, forces high earners to pay more and closes loopholes. He also promised scrutiny of corruption and cronyism and said the party’s goal was to win the White House, House and Senate in 2029. His words framed retirement as a transition of leadership rather than a withdrawal from politics.</p>
+        <p>The open seat will test whether Democrats want an experienced institutionalist or a candidate who represents generational change. New York’s primary could become crowded, expensive and ideologically divisive. Schumer’s successor will inherit a stronger Senate majority, but also a party still negotiating how to confront Trump and appeal to voters frustrated by the cost of living.</p>
+        <aside class="data-box" aria-label="Schumer retirement">
+          <h3>Schumer retirement</h3>
+          <dl><dt>Schumer’s age</dt><dd>76</dd><dt>First federal office</dt><dd>1980</dd><dt>Senate election</dt><dd>1998</dd><dt>Democratic leader since</dt><dd>2017</dd><dt>Democratic Senate majority</dt><dd>56 seats</dd><dt>Retirement election</dt><dd>2028</dd></dl>
+          <small>CNBC report published 6 December 2026. Ocasio-Cortez had not announced a Senate campaign.</small>
+        </aside>
+        <p class="watch"><strong>What to watch —</strong> Watch whether Ocasio-Cortez enters the race and how Schumer uses his final two years to shape the Democratic agenda; both will define the party’s direction after his departure.</p>
+        <p class="source">Source: CNBC, “Senate Democratic leader Chuck Schumer won’t seek reelection in 2028, ending long run on his own terms,” by Garrett Downs, published 6 December 2026 and read in full.</p>
+      </article>
+    </section>
+    <section class="section" aria-labelledby="uk">
+      <header class="section-banner">
+        <h2 id="uk">United Kingdom</h2>
+        <span>London · Hospitality</span>
+      </header>
+
+      <article class="story" data-story="uk">
+        <h2 class="headline">Two London hotels named among world’s best</h2>
+        <p class="dek">The Goring and the Chancery Rosewood reach a global top-75 list, with nightly rates that underline the capital’s luxury market.</p>
+        <p class="byline">UK desk · Time Out London report published 6 December 2026 at 07:12 GMT</p>
+        <p class="dropcap">The Telegraph placed The Goring and the Chancery Rosewood among the 75 best hotels in the world. Eighteen hotel and destination experts evaluated nominated properties on value for money, food and drink, staffing ratios and in-room amenities. The list covered Europe, Asia, the Americas, the Caribbean, Africa and Oceania.</p>
+        <p>The Goring, in Belgravia, ranked 29th. It has a Michelin-starred restaurant, a royal warrant, bowler-hatted doormen and more than a century of hosting dignitaries. It describes itself as London’s last remaining family-owned luxury hotel. Despite the formal setting, it uses playful details such as sheep footstools, painted monkeys and a Shetland pony mascot. Double rooms start at £870 a night.</p>
+        <p>The Chancery Rosewood, inside the former US embassy on Grosvenor Square, ranked 31st. It opened in September 2025 and has eight restaurants and bars, a roof terrace and a large subterranean spa and pool. Every room is a suite, with the smallest measuring 53 square metres. Nightly rates start at £1,280.</p>
+        <p>The recognition reflects more than lavish interiors. Hotels are being judged on the consistency of service, food quality and how well the experience justifies its price. London’s luxury market is intensely competitive, and a global list can bring visibility from international travellers deciding where to stay during business trips, holidays and special occasions.</p>
+        <p>The two properties represent different versions of high-end London. The Goring trades on history, continuity and a distinctly British aesthetic. The Chancery offers scale, contemporary design and a rebuilt grand building. Their inclusion shows that overseas visitors are attracted both to heritage and to newly created luxury experiences.</p>
+        <p>For the wider city, hospitality supports employment, tourism and spending around central London. It also exposes the gap between a market charging hundreds or more than a thousand pounds a night and residents facing high housing and living costs. The ranking is a marketing victory for the two hotels, but their prices frame the wider debate over who benefits from London’s visitor economy.</p>
+        <aside class="data-box" aria-label="London hotel ranking">
+          <h3>London hotel ranking</h3>
+          <dl><dt>The Goring global rank</dt><dd>29</dd><dt>The Goring double-room rate</dt><dd>from £870</dd><dt>Chancery Rosewood rank</dt><dd>31</dd><dt>Chancery nightly rate</dt><dd>from £1,280</dd><dt>Smallest Chancery suite</dt><dd>53 sq m</dd><dt>Hotels on global list</dt><dd>75</dd></dl>
+          <small>Time Out London report published 6 December 2026, citing The Telegraph’s ranking and hotel details.</small>
+        </aside>
+        <p class="watch"><strong>What to watch —</strong> Watch holiday occupancy and room-rate growth to see whether the ranking translates into business beyond publicity; pressure on travel demand would hit luxury hotels along with the rest of the market.</p>
+        <p class="source">Source: Time Out London, “Two London hotels are among the best in the world,” by Amy Houghton, published 6 December 2026 and read in full.</p>
+      </article>
+    </section>
+    <footer>
+      <strong>Editorial note.</strong> Stories were selected only when the complete article could be read and its publication time checked. Figures retain their source dates and attribution. Succession and hotel-ranking figures come from their publishers, and the shark species and size are attributed to the scientific examination reported by Metro. No unverified political round-up was added merely to fill the UK section.
+    </footer>
+  </main>
+  <script>
+    (() => {
+      const root = document.documentElement;
+      const button = document.getElementById("theme-toggle");
+      const media = window.matchMedia("(prefers-color-scheme: dark)");
+      const current = () => root.dataset.theme || (media.matches ? "dark" : "light");
+      const label = () => { button.textContent = current() === "dark" ? "Light theme" : "Dark theme"; };
+      button.addEventListener("click", () => {
+        root.dataset.theme = current() === "dark" ? "light" : "dark";
+        label();
+      });
+      media.addEventListener("change", label);
+      label();
+    })();
+  </script>
+</body>
+</html>
