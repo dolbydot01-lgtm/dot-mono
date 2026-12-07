@@ -149,6 +149,139 @@
       margin-top: 10px; padding: 8px 11px; color: #204d47;
       background: var(--accent-soft); border-radius: 7px;
     }
+    .toolbar-score {
+      display: inline-flex;
+      align-items: center;
+      padding: 7px 12px;
+      color: #fff;
+      font: 700 12px/1.3 ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+      background: var(--accent);
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .score-panel {
+      margin: 0 0 30px;
+      padding: 24px 26px;
+      color: #eef8f6;
+      background: linear-gradient(135deg,#123d3a,#176b63);
+      border-radius: 16px;
+      box-shadow: var(--shadow);
+    }
+    .score-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .score-copy h2 { margin: 0 0 5px; font-size: 19px; }
+    .score-copy p { margin: 0; color: #c8e2de; font-size: 14px; }
+    .score-total {
+      min-width: 116px;
+      text-align: right;
+      font: 700 13px/1.2 ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+    }
+    .score-total strong { font-size: 34px; line-height: 1; }
+    .score-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      margin-top: 18px;
+    }
+    .score-actions button {
+      color: #123d3a;
+      background: #f3fbf9;
+      border-color: transparent;
+    }
+    .score-actions button.secondary {
+      color: #eef8f6;
+      background: transparent;
+      border-color: rgba(255,255,255,.38);
+    }
+    .score-result {
+      margin-top: 14px;
+      color: #d7ebe8;
+      font: 500 13px/1.7 ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+    }
+    .breakdown {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 9px;
+    }
+    .breakdown span {
+      padding: 5px 9px;
+      background: rgba(255,255,255,.1);
+      border-radius: 7px;
+    }
+    .no-score {
+      padding: 5px 10px;
+      color: var(--muted);
+      font: 600 12px/1.4 ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+      background: #f1f3f3;
+      border-radius: 999px;
+    }
+    .quiz-widget {
+      margin-top: 17px;
+      padding: 14px;
+      background: #fbfcfb;
+      border: 1px solid #dde5e6;
+      border-radius: 10px;
+    }
+    .quiz-widget-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+      color: var(--muted);
+      font: 600 12px/1.4 ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+    }
+    .quiz-points { color: var(--accent-2); }
+    .choice-list { display: grid; gap: 7px; }
+    .choice-option {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 7px 9px;
+      cursor: pointer;
+      border-radius: 7px;
+    }
+    .choice-option:hover { background: var(--accent-soft); }
+    .choice-option input { accent-color: var(--accent); }
+    .fill-answer {
+      width: 100%;
+      padding: 10px 11px;
+      color: var(--ink);
+      font: 500 14px/1.5 "SFMono-Regular",Consolas,monospace;
+      background: #fff;
+      border: 1px solid #cbd6d7;
+      border-radius: 8px;
+    }
+    .fill-answer:focus {
+      outline: 2px solid rgba(23,107,99,.22);
+      border-color: var(--accent);
+    }
+    .answer-hint {
+      margin: 7px 0 0;
+      color: #88949a;
+      font: 500 11px/1.5 ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+    }
+    .answer-feedback {
+      display: none;
+      margin-top: 9px;
+      padding: 7px 9px;
+      font-size: 13px;
+      border-radius: 7px;
+    }
+    .quiz-widget.is-correct { border-color: #7bb9a6; background: #f2faf6; }
+    .quiz-widget.is-wrong { border-color: #d8a095; background: #fff7f5; }
+    .quiz-widget.is-correct .answer-feedback,
+    .quiz-widget.is-wrong .answer-feedback,
+    .quiz-widget.is-blank .answer-feedback { display: block; }
+    .quiz-widget.is-correct .answer-feedback { color: #1c6e57; background: #e4f4ed; }
+    .quiz-widget.is-wrong .answer-feedback { color: #914734; background: #faeae6; }
+    .quiz-widget.is-blank .answer-feedback { color: #7a6a37; background: #faf4df; }
+    .problem.graded-correct { border-color: #89c0ae; }
+    .problem.graded-wrong { border-color: #ddb1a7; }
     .footer {
       max-width: var(--content); margin: 0 auto; padding: 24px 22px 46px; color: #7d888f;
       font: 500 12px/1.7 ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
@@ -169,6 +302,7 @@
       :root { --content: 100%; }
       body { color: #000; background: #fff; font-size: 10.5pt; line-height: 1.6; }
       .toolbar { display: none !important; }
+      .score-panel,.quiz-widget,.no-score { display: none !important; }
       .hero { padding: 0 0 12mm; }
       h1 { font-size: 24pt; }
       main { padding: 0; }
@@ -191,6 +325,7 @@
   <nav class="toolbar">
     <div class="toolbar-title">高等数学 · 每日练习 004</div>
     <div class="toolbar-actions">
+      <span class="toolbar-score" id="toolbarScore">总分 100</span>
       <button type="button" id="toggleSolutions">展开全部解析</button>
       <button type="button" id="printPage">打印 / 存为 PDF</button>
     </div>
@@ -218,6 +353,21 @@
         <li>证明须说明所用定理的适用条件。</li>
       </ul>
     </aside>
+
+    <section class="score-panel" aria-labelledby="scoreTitle">
+      <div class="score-top">
+        <div class="score-copy">
+          <h2 id="scoreTitle">计分练习</h2>
+          <p>35 道计算题计分，总分 100；20 道选择、15 道填空。证明题不计分。</p>
+        </div>
+        <div class="score-total"><strong id="scoreValue">--</strong><span>/100</span></div>
+      </div>
+      <div class="score-actions">
+        <button type="button" id="submitQuiz">提交批改</button>
+        <button type="button" class="secondary" id="resetQuiz">重新作答</button>
+      </div>
+      <div class="score-result" id="scoreResult">尚未提交。当前已作答 0/35。</div>
+    </section>
 
     <section class="section" id="limits">
       <div class="section-head"><h2><span class="section-no">一</span>极限计算</h2></div>
@@ -990,7 +1140,10 @@
     </section>
 
     <section class="section" id="proofs">
-      <div class="section-head"><h2><span class="section-no">五</span>微积分定理证明</h2></div>
+      <div class="section-head">
+        <h2><span class="section-no">五</span>微积分定理证明</h2>
+        <span class="no-score">不计分</span>
+      </div>
       <div class="problem-grid">
         <article class="problem wide">
           <div class="problem-top"><span class="num">P01</span></div>
@@ -1103,6 +1256,252 @@
   <footer class="footer">每日练习 004 · 2026-12-07 · 先独立完成，再展开解析</footer>
   <script>
     (() => {
+      const QUIZ = [
+        {id:'L01',section:'L',points:3,mode:'choice',correct:1,display:'\\(3/2\\)',
+          options:['\\(1\\)','\\(3/2\\)','\\(2\\)','\\(4/3\\)']},
+        {id:'L02',section:'L',points:3,mode:'fill',answers:['-1/45','−1/45','-0.0222222'],display:'\\(-1/45\\)'},
+        {id:'L03',section:'L',points:3,mode:'choice',correct:1,display:'\\(-1\\)',
+          options:['\\(-2\\)','\\(-1\\)','\\(1\\)','\\(2\\)']},
+        {id:'L04',section:'L',points:3,mode:'fill',answers:['1/2','0.5'],display:'\\(1/2\\)'},
+        {id:'L05',section:'L',points:3,mode:'choice',correct:0,display:'\\(\\sqrt e\\)',
+          options:['\\(\\sqrt e\\)','\\(e\\)','\\(e^2\\)','\\(1\\)']},
+        {id:'L06',section:'L',points:3,mode:'fill',answers:['(sqrt2-1)/2','(√2-1)/2','0.20710678'],display:'\\((\\sqrt2-1)/2\\)'},
+        {id:'L07',section:'L',points:3,mode:'choice',correct:1,display:'\\(e^2\\)',
+          options:['\\(e\\)','\\(e^2\\)','\\(e^{-2}\\)','\\(1\\)']},
+        {id:'L08',section:'L',points:3,mode:'fill',answers:['1/12','0.0833333'],display:'\\(1/12\\)'},
+        {id:'L09',section:'L',points:3,mode:'choice',correct:1,display:'\\(e^{-1/2}\\)',
+          options:['\\(1\\)','\\(e^{-1/2}\\)','\\(e^{1/2}\\)','\\(e^{-1}\\)']},
+        {id:'L10',section:'L',points:3,mode:'fill',answers:['2'],display:'\\(2\\)'},
+
+        {id:'D01',section:'D',points:3,mode:'choice',correct:2,display:'\\(2/\\sqrt{1-x^2}\\)',
+          options:['\\(0\\)','\\(1/\\sqrt{1-x^2}\\)','\\(2/\\sqrt{1-x^2}\\)','\\(-1/(2\\sqrt{1-x^2})\\)']},
+        {id:'D02',section:'D',points:3,mode:'fill',answers:['cos^2x','cos²x','cos^2(x)','(cosx)^2'],display:'\\(\\cos^2x\\)'},
+        {id:'D03',section:'D',points:3,mode:'fill',answers:['2'],display:'\\(2\\)'},
+        {id:'D04',section:'D',points:3,mode:'choice',correct:2,
+          display:'\\((\\tan x)^{\\sin x}[\\cos x\\ln(\\tan x)+\\sec x]\\)',
+          options:['\\((\\tan x)^{\\sin x}[\\cos x\\ln(\\tan x)-\\sec x]\\)','\\((\\tan x)^{\\sin x}[\\sin x\\ln(\\tan x)+\\sec x]\\)','\\((\\tan x)^{\\sin x}[\\cos x\\ln(\\tan x)+\\sec x]\\)','\\((\\tan x)^{\\sin x}[\\cos x\\ln(\\sin x)+\\sec x]\\)']},
+        {id:'D05',section:'D',points:3,mode:'choice',correct:0,
+          display:'\\(\\dfrac{(-1)^nn!}{2a}\\left[\\dfrac1{(x-a)^{n+1}}-\\dfrac1{(x+a)^{n+1}}\\right]\\)',
+          options:['\\(\\dfrac{(-1)^nn!}{2a}\\left[\\dfrac1{(x-a)^{n+1}}-\\dfrac1{(x+a)^{n+1}}\\right]\\)','\\(\\dfrac{n!}{2a}\\left[\\dfrac1{(x-a)^{n+1}}+\\dfrac1{(x+a)^{n+1}}\\right]\\)','\\(\\dfrac{(-1)^nn!}{2a}\\left[\\dfrac1{(x-a)^{n+1}}+\\dfrac1{(x+a)^{n+1}}\\right]\\)','\\(\\dfrac{(-1)^na^n}{2}\\left[\\dfrac1{x-a}-\\dfrac1{x+a}\\right]\\)']},
+        {id:'D06',section:'D',points:3,mode:'fill',answers:['2xsqrt(1+x^6)-sqrt(1+x^3)','2x√(1+x^6)-√(1+x^3)'],display:'\\(2x\\sqrt{1+x^6}-\\sqrt{1+x^3}\\)'},
+        {id:'D07',section:'D',points:3,mode:'choice',correct:0,display:'\\(y\'(0)=-1,\\ y\'\'(0)=0\\)',
+          options:['\\(y\'(0)=-1,\\ y\'\'(0)=0\\)','\\(y\'(0)=-1,\\ y\'\'(0)=-2\\)','\\(y\'(0)=0,\\ y\'\'(0)=0\\)','\\(y\'(0)=-1,\\ y\'\'(0)=1\\)']},
+        {id:'D08',section:'D',points:3,mode:'choice',correct:0,display:'\\(g\'(1)=1/2,\\ g\'\'(1)=-1/8\\)',
+          options:['\\(g\'(1)=1/2,\\ g\'\'(1)=-1/8\\)','\\(g\'(1)=1/2,\\ g\'\'(1)=-1/4\\)','\\(g\'(1)=1,\\ g\'\'(1)=-1/2\\)','\\(g\'(1)=2,\\ g\'\'(1)=1/8\\)']},
+        {id:'D09',section:'D',points:3,mode:'choice',correct:0,
+          display:'\\(\\displaystyle(n-1)!\\left[\\frac{(-1)^{n-1}}{(1+x)^n}+\\frac1{(1-x)^n}\\right]\\)',
+          options:['\\(\\displaystyle(n-1)!\\left[\\frac{(-1)^{n-1}}{(1+x)^n}+\\frac1{(1-x)^n}\\right]\\)','\\(\\displaystyle(n-1)!\\left[\\frac1{(1+x)^n}+\\frac1{(1-x)^n}\\right]\\)','\\(\\displaystyle n!\\left[\\frac{(-1)^{n-1}}{(1+x)^n}-\\frac1{(1-x)^n}\\right]\\)','\\(\\displaystyle(n-1)!\\left[\\frac{(-1)^{n-1}}{(1+x)^n}-\\frac1{(1-x)^n}\\right]\\)']},
+        {id:'D10',section:'D',points:3,mode:'fill',answers:['2(3x^2-1)/(1+x^2)^3','2(3x²-1)/(1+x²)^3'],display:'\\(\\dfrac{2(3x^2-1)}{(1+x^2)^3}\\)'},
+
+        {id:'I01',section:'I',points:3,mode:'fill',answers:['pi/4','π/4','0.78539816'],display:'\\(\\pi/4\\)'},
+        {id:'I02',section:'I',points:3,mode:'choice',correct:0,display:'\\(\\dfrac\\pi2\\ln2-G\\)',
+          options:['\\(\\dfrac\\pi2\\ln2-G\\)','\\(\\dfrac\\pi2\\ln2+G\\)','\\(-\\dfrac\\pi2\\ln2-G\\)','\\(G-\\dfrac\\pi2\\ln2\\)']},
+        {id:'I03',section:'I',points:3,mode:'fill',answers:['-pi^2/8','−π^2/8','−π²/8','-π²/8'],display:'\\(-\\pi^2/8\\)'},
+        {id:'I04',section:'I',points:3,mode:'choice',correct:1,display:'\\(-\\pi/4\\)',
+          options:['\\(\\pi/4\\)','\\(-\\pi/4\\)','\\(0\\)','\\(-\\pi/2\\)']},
+        {id:'I05',section:'I',points:3,mode:'fill',answers:['-pi^2/24','−π²/24','-π²/24'],display:'\\(-\\pi^2/24\\)'},
+        {id:'I06',section:'I',points:3,mode:'choice',correct:0,display:'\\(\\pi/8\\)',
+          options:['\\(\\pi/8\\)','\\(\\pi/4\\)','\\(\\pi/2\\)','\\(\\pi\\)']},
+        {id:'I07',section:'I',points:3,mode:'fill',answers:['pi/2-1','π/2-1'],display:'\\(\\pi/2-1\\)'},
+        {id:'I08',section:'I',points:3,mode:'fill',answers:['pi/2','π/2'],display:'\\(\\pi/2\\)'},
+        {id:'I09',section:'I',points:3,mode:'choice',correct:0,display:'\\(-\\pi^2/(8\\sqrt2)\\)',
+          options:['\\(-\\pi^2/(8\\sqrt2)\\)','\\(0\\)','\\(\\pi^2/(8\\sqrt2)\\)','\\(-\\pi/4\\)']},
+        {id:'I10',section:'I',points:3,mode:'choice',correct:0,display:'\\(2G-\\dfrac\\pi2\\ln2\\)',
+          options:['\\(2G-\\dfrac\\pi2\\ln2\\)','\\(2G+\\dfrac\\pi2\\ln2\\)','\\(\\dfrac\\pi2\\ln2-G\\)','\\(0\\)']},
+
+        {id:'O01',section:'O',points:2,mode:'choice',correct:0,display:'\\(x^2+xy+y^2=1\\)',
+          options:['\\(x^2+xy+y^2=1\\)','\\(x^2-xy+y^2=1\\)','\\((x+y)^2=1\\)','\\(x^2+y^2=1\\)']},
+        {id:'O02',section:'O',points:2,mode:'choice',correct:1,display:'\\(y=(\\arctan x+C)/(1+x^2)\\)',
+          options:['\\(y=(x+C)/(1+x^2)\\)','\\(y=(\\arctan x+C)/(1+x^2)\\)','\\(y=(\\arctan x+C)(1+x^2)\\)','\\(y=(\\tan x+C)/(1+x^2)\\)']},
+        {id:'O03',section:'O',points:2,mode:'choice',correct:2,
+          display:'\\(y=\\dfrac1{x(1-\\frac12\\ln^2x)}\\)',
+          options:['\\(y=\\dfrac{x}{1-\\frac12\\ln^2x}\\)','\\(y=\\dfrac1{x(1+\\frac12\\ln^2x)}\\)','\\(y=\\dfrac1{x(1-\\frac12\\ln^2x)}\\)','\\(y=x(1-\\frac12\\ln^2x)\\)']},
+        {id:'O04',section:'O',points:2,mode:'fill',answers:['y=0','0'],display:'\\(y=0\\)'},
+        {id:'O05',section:'O',points:2,mode:'choice',correct:1,
+          display:'\\(y=e^x(\\frac12+\\frac x4)\\sin2x\\)',
+          options:['\\(y=e^x(\\frac12-\\frac x4)\\sin2x\\)','\\(y=e^x(\\frac12+\\frac x4)\\sin2x\\)','\\(y=e^x(\\frac12+\\frac x4)\\cos2x\\)','\\(y=e^{2x}(\\frac12+\\frac x4)\\sin2x\\)']}
+      ];
+
+      const STORAGE_KEY = 'math-quiz-004-2026-12-07-v2';
+      const state = {answers:{}, submitted:false, score:null};
+      try {
+        Object.assign(state, JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'));
+      } catch (_) {}
+
+      const cards = Array.from(document.querySelectorAll('article.problem'));
+      const widgets = new Map();
+      for (const item of QUIZ) {
+        const card = cards.find((node) =>
+          node.querySelector('.num')?.textContent.trim() === item.id);
+        if (!card) continue;
+        card.dataset.quizId = item.id;
+        card.dataset.points = String(item.points);
+        const widget = document.createElement('div');
+        widget.className = 'quiz-widget';
+        widget.dataset.quizId = item.id;
+        const title = item.mode === 'choice' ? '选择题' : '填空题';
+        let body = '';
+        if (item.mode === 'choice') {
+          body = `<div class="choice-list">${item.options.map((option, index) =>
+            `<label class="choice-option"><input type="radio" name="q-${item.id}" value="${index}"><span>${option}</span></label>`
+          ).join('')}</div>`;
+        } else {
+          body = `<input class="fill-answer" type="text" data-quiz-id="${item.id}" autocomplete="off"
+            placeholder="请输入结果，例如 3/2、pi/2 或 sqrt(2)"><p class="answer-hint">使用普通文本或简单函数表达即可。</p>`;
+        }
+        widget.innerHTML = `<div class="quiz-widget-head"><span>${title}</span><span class="quiz-points">${item.points} 分</span></div>${body}<div class="answer-feedback"></div>`;
+        const details = card.querySelector('details.solution');
+        card.insertBefore(widget, details);
+        widgets.set(item.id, widget);
+      }
+
+      const normalize = (value) => String(value)
+        .toLowerCase()
+        .replace(/[−–—]/g, '-')
+        .replace(/π/g, 'pi')
+        .replace(/√/g, 'sqrt')
+        .replace(/²/g, '^2')
+        .replace(/\s+/g, '')
+        .replace(/\\/g, '')
+        .replace(/[{}]/g, '')
+        .replace(/\$/g, '');
+
+      const getCurrentAnswer = (item) => {
+        if (item.mode === 'choice') {
+          const checked = document.querySelector(`input[name="q-${item.id}"]:checked`);
+          return checked ? Number(checked.value) : null;
+        }
+        const input = document.querySelector(`input.fill-answer[data-quiz-id="${item.id}"]`);
+        return input ? input.value.trim() : '';
+      };
+
+      const isAnswered = (item) => {
+        const answer = getCurrentAnswer(item);
+        return item.mode === 'choice' ? answer !== null : answer !== '';
+      };
+
+      const isCorrect = (item) => {
+        const answer = getCurrentAnswer(item);
+        if (item.mode === 'choice') return answer === item.correct;
+        const normalized = normalize(answer);
+        return item.answers.some((candidate) => normalize(candidate) === normalized);
+      };
+
+      const save = () => {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (_) {}
+      };
+
+      const updateProgress = () => {
+        const answered = QUIZ.reduce((sum, item) => sum + (isAnswered(item) ? 1 : 0), 0);
+        if (!state.submitted) {
+          document.getElementById('scoreResult').textContent =
+            `尚未提交。当前已作答 ${answered}/35。`;
+        }
+        return answered;
+      };
+
+      const clearGrades = () => {
+        widgets.forEach((widget) => {
+          widget.classList.remove('is-correct', 'is-wrong', 'is-blank');
+          widget.querySelector('.answer-feedback').innerHTML = '';
+        });
+        cards.forEach((card) => card.classList.remove('graded-correct', 'graded-wrong'));
+      };
+
+      const invalidateIfNeeded = () => {
+        if (state.submitted) {
+          state.submitted = false;
+          state.score = null;
+          clearGrades();
+          document.getElementById('scoreValue').textContent = '--';
+          document.getElementById('toolbarScore').textContent = '总分 100';
+        }
+        updateProgress();
+      };
+
+      const grade = (persist = true) => {
+        clearGrades();
+        const totals = {L:0,D:0,I:0,O:0};
+        let score = 0;
+        let correctCount = 0;
+        let answeredCount = 0;
+        for (const item of QUIZ) {
+          const widget = widgets.get(item.id);
+          const answered = isAnswered(item);
+          const correct = answered && isCorrect(item);
+          if (answered) answeredCount += 1;
+          if (correct) {
+            score += item.points;
+            totals[item.section] += item.points;
+            correctCount += 1;
+            widget.classList.add('is-correct');
+            widget.closest('.problem').classList.add('graded-correct');
+            widget.querySelector('.answer-feedback').innerHTML =
+              `回答正确，获得 ${item.points} 分。`;
+          } else {
+            widget.classList.add(answered ? 'is-wrong' : 'is-blank');
+            widget.closest('.problem').classList.add('graded-wrong');
+            widget.querySelector('.answer-feedback').innerHTML =
+              `${answered ? '回答错误' : '未作答'}，正确答案：${item.display}`;
+          }
+        }
+        state.submitted = true;
+        state.score = score;
+        document.getElementById('scoreValue').textContent = String(score);
+        document.getElementById('toolbarScore').textContent = `得分 ${score}/100`;
+        document.getElementById('scoreResult').innerHTML =
+          `得分 <strong>${score}/100</strong>，答对 ${correctCount}/35，已作答 ${answeredCount}/35。` +
+          `<div class="breakdown"><span>极限 ${totals.L}/30</span><span>导数 ${totals.D}/30</span>` +
+          `<span>积分 ${totals.I}/30</span><span>微分方程 ${totals.O}/10</span></div>`;
+        if (persist) save();
+        if (window.MathJax?.typesetPromise) {
+          MathJax.typesetPromise(Array.from(widgets.values()).map((node) =>
+            node.querySelector('.answer-feedback'))).catch(() => {});
+        }
+      };
+
+      // Restore saved answers.
+      for (const item of QUIZ) {
+        const saved = state.answers?.[item.id];
+        if (saved === undefined) continue;
+        if (item.mode === 'choice') {
+          const radio = document.querySelector(`input[name="q-${item.id}"][value="${saved}"]`);
+          if (radio) radio.checked = true;
+        } else {
+          const input = document.querySelector(`input.fill-answer[data-quiz-id="${item.id}"]`);
+          if (input) input.value = saved;
+        }
+      }
+
+      const rememberAnswer = (item) => {
+        state.answers[item.id] = getCurrentAnswer(item);
+        save();
+        invalidateIfNeeded();
+      };
+
+      for (const item of QUIZ) {
+        if (item.mode === 'choice') {
+          document.querySelectorAll(`input[name="q-${item.id}"]`).forEach((radio) =>
+            radio.addEventListener('change', () => rememberAnswer(item)));
+        } else {
+          document.querySelector(`input.fill-answer[data-quiz-id="${item.id}"]`)
+            ?.addEventListener('input', () => rememberAnswer(item));
+        }
+      }
+
+      document.getElementById('submitQuiz').addEventListener('click', () => {
+        state.answers = Object.fromEntries(QUIZ.map((item) => [item.id, getCurrentAnswer(item)]));
+        grade(true);
+        document.querySelector('.score-panel')?.scrollIntoView?.({behavior:'smooth', block:'start'});
+      });
+      document.getElementById('resetQuiz').addEventListener('click', () => {
+        try { localStorage.removeItem(STORAGE_KEY); } catch (_) {}
+        location.reload();
+      });
+
+      if (state.submitted && state.answers) grade(false);
+      else updateProgress();
+
       const toggle = document.getElementById('toggleSolutions');
       const printButton = document.getElementById('printPage');
       const solutions = Array.from(document.querySelectorAll('details.solution'));
@@ -1123,6 +1522,13 @@
         document.body.classList.toggle('show-solutions', withSolutions);
         window.print();
         window.setTimeout(() => document.body.classList.remove('show-solutions'), 500);
+      });
+
+      window.addEventListener('load', () => {
+        if (window.MathJax?.typesetPromise) {
+          MathJax.typesetPromise([document.querySelector('.score-panel'), ...widgets.values()])
+            .catch(() => {});
+        }
       });
     })();
   </script>
