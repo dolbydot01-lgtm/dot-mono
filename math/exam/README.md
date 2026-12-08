@@ -1,0 +1,76 @@
+# 数学（三）模拟试卷
+
+这是一个由题库数据驱动的模拟试卷页面。页面本身保持不变；新增题目后，只需运行组卷脚本。
+
+## 目录
+
+```text
+exam/
+├── index.html                 # 固定展示页面
+├── styles.css                # 页面与打印样式
+├── app.js                    # 试卷渲染与交互
+├── data/
+│   └── question-bank.mjs     # 唯一需要持续维护的题库源文件
+├── papers/
+│   ├── YYYY-MM-DD.json       # 生成后的试卷快照
+│   ├── index.json            # 自动生成的试卷索引
+│   └── all-papers.js         # 自动生成的浏览器数据包
+└── scripts/
+    └── generate-paper.mjs    # 自动组卷脚本
+```
+
+## 每日扩充流程
+
+1. 在 `data/question-bank.mjs` 中追加新题，保证 `id` 唯一。
+2. 运行：
+
+   ```bash
+   node scripts/generate-paper.mjs --date YYYY-MM-DD
+   ```
+
+3. 打开 `index.html` 查看、切换和打印试卷。
+
+需要覆盖同日旧试卷时：
+
+```bash
+node scripts/generate-paper.mjs --date YYYY-MM-DD --force
+```
+
+## 组卷规则
+
+- 总分 150 分，考试时间 180 分钟。
+- 单项选择题 10 题，每题 5 分，共 50 分。
+- 填空题 6 题，每题 5 分，共 30 分。
+- 解答题 6 题，共 70 分。
+- 微积分 90 分、线性代数 30 分、概率论与数理统计 30 分。
+- 组卷脚本会读取现有试卷，排除已经使用过的题目 ID。
+- 如果某个板块的可用题量不足，脚本会停止并报告还需要补充的题数。
+
+## 题目格式
+
+每题至少包含：
+
+```js
+{
+  id: "唯一 ID",
+  subject: "calculus | linear-algebra | probability",
+  topic: "考点",
+  difficulty: "难度",
+  type: "choice | fill | solution",
+  stem: String.raw`题干 TeX/HTML`,
+  answer: String.raw`标准答案`,
+  solution: {
+    general: [String.raw`通用解法`],
+    quick: String.raw`可选的快捷方法`
+  }
+}
+```
+
+选择题另需 `options`（恰好四项）和 `answerIndex`（0 到 3）。
+
+## 当前答案校验要求
+
+- 每个计算题至少核对一种通用解法。
+- 如存在更快的特殊方法，同时写入 `solution.quick`。
+- 新题加入后，应检查函数定义域、积分奇点、级数收敛域和方程通解范围。
+- 生成后的 `papers/*.json` 是历史快照，不应手工修改。

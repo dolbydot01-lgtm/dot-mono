@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="考研数学（三）模拟试卷与题库展示页面">
+  <title>数学（三）模拟试卷</title>
+  <link rel="stylesheet" href="styles.css">
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [["\\(", "\\)"]],
+        displayMath: [["\\[", "\\]"]],
+        tags: "none"
+      },
+      svg: { fontCache: "global" }
+    };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+</head>
+<body>
+  <header class="app-header">
+    <div class="brand">
+      <span class="brand-mark">Ⅲ</span>
+      <div>
+        <strong>数学（三）模拟试卷</strong>
+        <small>题库驱动 · 自动组卷 · 历史不重复</small>
+      </div>
+    </div>
+    <div class="toolbar">
+      <select class="paper-select" id="paperSelect" aria-label="选择模拟试卷"></select>
+      <span class="toolbar-separator" aria-hidden="true"></span>
+      <button type="button" id="toggleAnswers" aria-pressed="false">显示参考答案</button>
+      <button type="button" id="printPaper">打印试卷</button>
+      <button type="button" class="primary" id="printAnswers">打印答案解析</button>
+    </div>
+  </header>
+
+  <div class="page-layout">
+    <aside class="side-panel">
+      <h2>本卷概览</h2>
+      <div class="paper-meta">
+        <div class="meta-row"><span>试卷名称</span><strong id="metaTitle">加载中</strong></div>
+        <div class="meta-row"><span>日期</span><strong id="metaDate">--</strong></div>
+        <div class="meta-row"><span>总分</span><strong id="metaPoints">--</strong></div>
+        <div class="meta-row"><span>时长</span><strong id="metaDuration">--</strong></div>
+        <div class="meta-row"><span>题量</span><strong id="metaQuestions">--</strong></div>
+      </div>
+      <div class="distribution" id="distribution"></div>
+      <nav class="section-jump" id="sectionJump" aria-label="试卷板块"></nav>
+      <nav class="section-jump" aria-label="组卷说明">
+        <a href="../target/instructions.md">查看考试大纲</a>
+        <a href="papers/index.json">查看试卷索引</a>
+      </nav>
+    </aside>
+
+    <main class="paper-stack" id="paperHost" aria-live="polite"></main>
+  </div>
+
+  <noscript>
+    <p style="padding:24px">此页面需要 JavaScript 才能载入题库生成的模拟试卷。</p>
+  </noscript>
+
+  <script src="papers/all-papers.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
