@@ -5,7 +5,7 @@ window.MATH_PAPERS = [
     "id": "2026-12-08",
     "title": "全国硕士研究生招生考试数学（三）模拟试卷",
     "subtitle": "数学（三）模拟试题 · 2026-12-08",
-    "generatedAt": "2026-12-08T13:24:59.760Z",
+    "generatedAt": "2026-12-08T13:30:22.841Z",
     "durationMinutes": 180,
     "totalPoints": 150,
     "seed": "2026-12-08",
@@ -72,123 +72,123 @@ window.MATH_PAPERS = [
             "points": 5
           },
           {
-            "id": "calc-series-alternating-001",
-            "subject": "calculus",
-            "topic": "数项级数",
-            "difficulty": "基础",
-            "type": "choice",
-            "stem": "<p>级数 \\(\\displaystyle\\sum_{n=1}^{\\infty}\\frac{(-1)^{n-1}}n\\)</p>",
-            "options": [
-              "绝对收敛",
-              "条件收敛",
-              "发散",
-              "敛散性无法判断"
-            ],
-            "answerIndex": 1,
-            "answer": "条件收敛",
-            "solution": {
-              "general": [
-                "<p>交错级数 \\(\\sum(-1)^{n-1}/n\\) 满足 Leibniz 判别法，所以收敛。</p>",
-                "<p>但绝对值级数为调和级数，发散。因此原级数条件收敛。</p>"
-              ],
-              "quick": "原级数收敛；绝对值级数发散。"
-            },
-            "points": 5
-          },
-          {
             "id": "calc-inverse-derivative-001",
             "subject": "calculus",
             "topic": "反函数导数",
             "difficulty": "中等",
             "type": "choice",
-            "stem": "<p>设 \\(f(x)=x^3+x\\)，其反函数为 \\(g=f^{-1}\\)，则 \\(g'(2)=\\)</p>",
+            "stem": "<p>设 \\(f(x)=x^5+x\\)，其反函数为 \\(g=f^{-1}\\)，则 \\(g'(2)=\\)</p>",
             "options": [
-              "\\(\\frac14\\)",
-              "\\(\\frac12\\)",
+              "\\(\\frac16\\)",
+              "\\(\\frac15\\)",
               "\\(2\\)",
-              "\\(4\\)"
+              "\\(6\\)"
             ],
             "answerIndex": 0,
-            "answer": "\\(\\frac14\\)",
+            "answer": "\\(\\frac16\\)",
             "solution": {
               "general": [
-                "<p>先求对应的原变量：\\(f(1)=1^3+1=2\\)，故 \\(g(2)=1\\)。</p>",
+                "<p>先求对应的原变量：\\(f(1)=1^5+1=2\\)，故 \\(g(2)=1\\)。</p>",
                 "<p>由反函数求导公式，\n        \\[\n          g'(2)=\\frac1{f'(g(2))}=\\frac1{f'(1)}.\n        \\]</p>",
-                "<p>\\(f'(x)=3x^2+1\\)，所以 \\(f'(1)=4\\)，从而 \\(g'(2)=\\frac14\\)。</p>"
+                "<p>\\(f'(x)=5x^4+1\\)，所以 \\(f'(1)=6\\)，从而 \\(g'(2)=\\frac16\\)。</p>"
               ],
               "quick": "先找 \\(f(1)=2\\)，再取 \\(f'(1)\\) 的倒数。"
             },
             "points": 5
           },
           {
-            "id": "calc-linear-ode-001",
+            "id": "calc-linear-ode-002",
             "subject": "calculus",
             "topic": "一阶线性微分方程",
             "difficulty": "中等",
             "type": "choice",
-            "stem": "\\[\n      (1+x^2)y'+2xy=\\frac1{1+x^2}\n    \\]",
+            "stem": "\\[\n      y'-2y=xe^{2x}\n    \\]",
             "options": [
-              "\\(y=\\dfrac{\\arctan x+C}{1+x^2}\\)",
-              "\\(y=\\dfrac{x+C}{1+x^2}\\)",
-              "\\(y=(\\arctan x+C)(1+x^2)\\)",
-              "\\(y=\\dfrac{\\tan x+C}{1+x^2}\\)"
+              "\\(y=e^{2x}\\left(\\frac{x^2}{2}+C\\right)\\)",
+              "\\(y=e^{2x}(x+C)\\)",
+              "\\(y=e^{-2x}\\left(\\frac{x^2}{2}+C\\right)\\)",
+              "\\(y=\\frac{x^2}{2}+C\\)"
             ],
             "answerIndex": 0,
-            "answer": "\\(y=\\dfrac{\\arctan x+C}{1+x^2}\\)",
+            "answer": "\\(y=e^{2x}\\left(\\frac{x^2}{2}+C\\right)\\)",
             "solution": {
               "general": [
-                "<p>左端恰为 \\(\\bigl((1+x^2)y\\bigr)'\\)。于是\n        \\[\n          \\bigl((1+x^2)y\\bigr)'=\\frac1{1+x^2}.\n        \\]</p>",
-                "<p>积分得 \\((1+x^2)y=\\arctan x+C\\)，故\n        \\[\n          y=\\frac{\\arctan x+C}{1+x^2}.\n        \\]</p>"
+                "<p>乘以积分因子 \\(e^{-2x}\\)：\n        \\[\n          \\left(e^{-2x}y\\right)'=x.\n        \\]</p>",
+                "<p>积分得 \\(e^{-2x}y=x^2/2+C\\)，故\n        \\[\n          y=e^{2x}\\left(\\frac{x^2}{2}+C\\right).\n        \\]</p>"
               ],
-              "quick": "直接识别乘积导数，无需套一阶线性方程公式。"
+              "quick": "标准形式下积分因子为 \\(e^{\\int-2dx}=e^{-2x}\\)。"
             },
             "points": 5
           },
           {
-            "id": "calc-limit-cos-product-001",
+            "id": "calc-limit-hyperbolic-001",
             "subject": "calculus",
             "topic": "函数极限",
             "difficulty": "中等",
             "type": "choice",
-            "stem": "\\[\n      \\lim_{x\\to 0}\\frac{1-\\cos x\\sqrt{\\cos 2x}}{x^2}\n    \\]",
+            "stem": "\\[\n      \\lim_{x\\to 0}\\frac{\\cosh x-\\cos x}{x^2}\n    \\]",
             "options": [
+              "\\(0\\)",
+              "\\(\\frac12\\)",
               "\\(1\\)",
-              "\\(\\frac32\\)",
-              "\\(2\\)",
-              "\\(\\frac43\\)"
+              "\\(2\\)"
             ],
-            "answerIndex": 1,
-            "answer": "\\(\\frac32\\)",
+            "answerIndex": 2,
+            "answer": "\\(1\\)",
             "solution": {
               "general": [
-                "<p>利用 \\(\\cos u=1-\\frac{u^2}{2}+o(u^2)\\)。有\n        \\(\\cos x=1-\\frac{x^2}{2}+o(x^2)\\)，且\n        \\(\\sqrt{\\cos 2x}=1-x^2+o(x^2)\\)。</p>",
-                "<p>因此\n        \\[\n          \\cos x\\sqrt{\\cos2x}\n          =\\left(1-\\frac{x^2}{2}\\right)(1-x^2)+o(x^2)\n          =1-\\frac32x^2+o(x^2).\n        \\]</p>",
-                "<p>于是分子为 \\(\\frac32x^2+o(x^2)\\)，原极限为 \\(\\frac32\\)。</p>"
+                "<p>利用\n        \\[\n          \\cosh x=1+\\frac{x^2}{2}+o(x^2),\\qquad\n          \\cos x=1-\\frac{x^2}{2}+o(x^2).\n        \\]</p>",
+                "<p>相减得 \\(\\cosh x-\\cos x=x^2+o(x^2)\\)，故原极限为 \\(1\\)。</p>"
               ],
-              "quick": "各自保留到 \\(x^2\\) 项，系数相加：\\(-\\frac12-1=-\\frac32\\)，取相反数得 \\(\\frac32\\)。"
+              "quick": "双曲余弦和余弦的常数项都为 \\(1\\)，\\(x^2\\) 系数分别为 \\(\\frac12\\) 和 \\(-\\frac12\\)。"
             },
             "points": 5
           },
           {
-            "id": "linalg-det-inverse-scalar-001",
-            "subject": "linear-algebra",
-            "topic": "行列式与逆矩阵",
+            "id": "calc-power-series-radius-001",
+            "subject": "calculus",
+            "topic": "数项级数",
             "difficulty": "基础",
             "type": "choice",
-            "stem": "<p>设 \\(A\\) 为三阶可逆矩阵，且 \\(\\det A=2\\)，则 \\(\\det(2A^{-1})=\\)</p>",
+            "stem": "<p>幂级数 \\(\\displaystyle\\sum_{n=1}^{\\infty}\\frac{(x-3)^n}{n2^n}\\) 的收敛半径为</p>",
             "options": [
-              "\\(\\frac12\\)",
+              "\\(1\\)",
               "\\(2\\)",
-              "\\(4\\)",
-              "\\(16\\)"
+              "\\(3\\)",
+              "\\(+\\infty\\)"
             ],
-            "answerIndex": 2,
-            "answer": "\\(4\\)",
+            "answerIndex": 1,
+            "answer": "\\(2\\)",
             "solution": {
               "general": [
-                "<p>利用 \\(\\det(cA)=c^3\\det A\\) 及 \\(\\det(A^{-1})=1/\\det A\\)：\n        \\[\n          \\det(2A^{-1})=2^3\\det(A^{-1})=8\\cdot\\frac12=4.\n        \\]</p>"
+                "<p>由比值判别法，\n        \\[\n          \\lim_{n\\to\\infty}\\left|\\frac{a_{n+1}}{a_n}\\right|\n          =\\frac{|x-3|}{2}.\n        \\]</p>",
+                "<p>当 \\(|x-3|&lt;2\\) 时收敛，当 \\(|x-3|&gt;2\\) 时发散，故收敛半径为 \\(2\\)。</p>"
               ],
-              "quick": "三阶矩阵整体乘 \\(2\\) 会使行列式乘 \\(2^3\\)。"
+              "quick": "系数中 \\(2^n\\) 给出半径 \\(2\\)，\\((x-3)\\) 只平移中心。"
+            },
+            "points": 5
+          },
+          {
+            "id": "linalg-eigenvalues-001",
+            "subject": "linear-algebra",
+            "topic": "矩阵特征值",
+            "difficulty": "基础",
+            "type": "choice",
+            "stem": "<p>矩阵 \\(A=\\begin{pmatrix}0&1\\\\-2&-3\\end{pmatrix}\\) 的特征值为</p>",
+            "options": [
+              "\\(1,2\\)",
+              "\\(-1,-2\\)",
+              "\\(-1,2\\)",
+              "\\(1,-2\\)"
+            ],
+            "answerIndex": 1,
+            "answer": "\\(-1,-2\\)",
+            "solution": {
+              "general": [
+                "<p>特征多项式为\n        \\[\n          \\det(\\lambda I-A)\n          =\\begin{vmatrix}\\lambda&-1\\\\2&\\lambda+3\\end{vmatrix}\n          =(\\lambda+1)(\\lambda+2).\n        \\]</p>",
+                "<p>故特征值为 \\(-1,-2\\)。</p>"
+              ],
+              "quick": "由迹 \\(-3\\) 与行列式 \\(2\\)，立即得到两根 \\(-1,-2\\)。"
             },
             "points": 5
           },
@@ -216,26 +216,26 @@ window.MATH_PAPERS = [
             "points": 5
           },
           {
-            "id": "prob-binomial-pmf-001",
+            "id": "prob-binomial-tail-001",
             "subject": "probability",
             "topic": "二项分布",
             "difficulty": "基础",
             "type": "choice",
-            "stem": "<p>设 \\(X\\sim B(10,0.2)\\)，则 \\(P(X=2)=\\)</p>",
+            "stem": "<p>设 \\(X\\sim B(5,\\frac13)\\)，则 \\(P(X\\ge1)=\\)</p>",
             "options": [
-              "\\(\\binom{10}{2}(0.2)^2(0.8)^8\\)",
-              "\\(\\binom{10}{2}(0.2)^8(0.8)^2\\)",
-              "\\((0.2)^2(0.8)^8\\)",
-              "\\(\\binom{10}{2}(0.2)^2\\)"
+              "\\(1-\\left(\\frac23\\right)^5\\)",
+              "\\(\\left(\\frac13\\right)^5\\)",
+              "\\(1-\\left(\\frac13\\right)^5\\)",
+              "\\(\\left(\\frac23\\right)^5\\)"
             ],
             "answerIndex": 0,
-            "answer": "\\(\\binom{10}{2}(0.2)^2(0.8)^8\\)",
+            "answer": "\\(1-\\left(\\frac23\\right)^5\\)",
             "solution": {
               "general": [
-                "<p>二项分布的概率质量函数为\n        \\[\n          P(X=k)=\\binom nk p^k(1-p)^{n-k}.\n        \\]</p>",
-                "<p>代入 \\(n=10,\\ p=0.2,\\ k=2\\) 即得结果。</p>"
+                "<p>用对立事件：\n        \\[\n          P(X\\ge1)=1-P(X=0).\n        \\]</p>",
+                "<p>\\(P(X=0)=(1-p)^n=(2/3)^5\\)，故\n        \\(P(X\\ge1)=1-(2/3)^5\\)。</p>"
               ],
-              "quick": "固定成功 \\(2\\) 次、失败 \\(8\\) 次，并乘选择成功位置的方法数。"
+              "quick": "至少成功一次，等价于排除五次全部失败。"
             },
             "points": 5
           },
@@ -272,38 +272,53 @@ window.MATH_PAPERS = [
         "points": 30,
         "questions": [
           {
-            "id": "calc-limit-csc-001",
+            "id": "calc-limit-log-sin-001",
             "subject": "calculus",
             "topic": "极限与渐近展开",
             "difficulty": "中等",
             "type": "fill",
-            "stem": "\\[\n      \\lim_{x\\to0}\\left(\\frac1{\\sin^2x}-\\frac1{x^2}\\right).\n    \\]",
-            "answer": "\\(\\frac13\\)",
+            "stem": "\\[\n      \\lim_{x\\to0}\\frac{\\ln(1+\\sin x)-\\sin x}{x^2}.\n    \\]",
+            "answer": "\\(-\\frac12\\)",
             "solution": {
               "general": [
-                "<p>\\(\\sin x=x-\\frac{x^3}{6}+o(x^3)\\)，故\n        \\[\n          \\sin^2x=x^2-\\frac{x^4}{3}+o(x^4).\n        \\]</p>",
-                "<p>于是\n        \\[\n          \\frac1{\\sin^2x}\n          =\\frac1{x^2}\\left(1-\\frac{x^2}{3}+o(x^2)\\right)^{-1}\n          =\\frac1{x^2}+\\frac13+o(1).\n        \\]</p>",
-                "<p>极限为 \\(\\frac13\\)。</p>"
+                "<p>令 \\(u=\\sin x\\)。由 \\(\\ln(1+u)=u-\\frac{u^2}{2}+o(u^2)\\)，</p>\n        <p>\\(\\ln(1+\\sin x)-\\sin x=-\\frac{\\sin^2x}{2}+o(x^2)\\)。</p>",
+                "<p>又 \\(\\sin x\\sim x\\)，所以原极限为 \\(-1/2\\)。</p>"
               ],
-              "quick": "通分后对 \\(x-\\sin x\\) 与 \\(x+\\sin x\\) 分别展开。"
+              "quick": "把 \\(\\sin x\\) 整体视为 \\(u\\)，只取 \\(\\ln(1+u)\\) 的二阶项。"
             },
             "points": 5
           },
           {
-            "id": "calc-separable-ode-001",
+            "id": "calc-separable-ode-002",
             "subject": "calculus",
             "topic": "可分离变量微分方程",
             "difficulty": "基础",
             "type": "fill",
-            "stem": "\\[\n      y'=x(1+y^2),\\qquad y(0)=1.\n    \\]",
-            "answer": "\\(y=\\tan\\left(\\frac{x^2}{2}+\\frac\\pi4\\right)\\)",
+            "stem": "\\[\n      y'=y\\sin x,\\qquad y(0)=1.\n    \\]",
+            "answer": "\\(y=e^{1-\\cos x}\\)",
             "solution": {
               "general": [
-                "<p>分离变量：\n        \\[\n          \\frac{dy}{1+y^2}=x\\,dx.\n        \\]</p>",
-                "<p>积分得 \\(\\arctan y=x^2/2+C\\)。由 \\(y(0)=1\\) 得 \\(C=\\pi/4\\)。</p>",
-                "<p>因此 \\(y=\\tan(x^2/2+\\pi/4)\\)，局部定义域可取 \\(|x|<\\sqrt{\\pi/2}\\)。</p>"
+                "<p>分离变量：\n        \\[\n          \\frac{dy}{y}=\\sin x\\,dx.\n        \\]</p>",
+                "<p>积分得 \\(\\ln y=-\\cos x+C\\)。由 \\(y(0)=1\\) 得 \\(C=1\\)。</p>",
+                "<p>因此 \\(y=e^{1-\\cos x}\\)。</p>"
               ],
-              "quick": "\\(\\int dy/(1+y^2)=\\arctan y\\)，直接分离即可。"
+              "quick": "右端是 \\(y\\) 的线性函数，分离变量后左边直接积成 \\(\\ln y\\)。"
+            },
+            "points": 5
+          },
+          {
+            "id": "calc-arctan-definite-001",
+            "subject": "calculus",
+            "topic": "定积分",
+            "difficulty": "基础",
+            "type": "fill",
+            "stem": "\\[\n      \\int_0^{\\pi/2}\\frac{\\cos x}{4+\\sin^2x}\\,dx.\n    \\]",
+            "answer": "\\(\\frac12\\arctan\\frac12\\)",
+            "solution": {
+              "general": [
+                "<p>令 \\(u=\\sin x\\)，则 \\(du=\\cos x\\,dx\\)。于是</p>\n        <p>\\[\n          I=\\int_0^1\\frac{du}{4+u^2}\n          =\\frac12\\arctan\\frac12.\n        \\]</p>"
+              ],
+              "quick": "分子正好是 \\(u=\\sin x\\) 的微分。"
             },
             "points": 5
           },
@@ -325,23 +340,6 @@ window.MATH_PAPERS = [
             "points": 5
           },
           {
-            "id": "calc-definite-trig-001",
-            "subject": "calculus",
-            "topic": "定积分",
-            "difficulty": "基础",
-            "type": "fill",
-            "stem": "\\[\n      \\int_0^{\\pi/2}\\sin^2x\\cos^2x\\,dx.\n    \\]",
-            "answer": "\\(\\frac{\\pi}{16}\\)",
-            "solution": {
-              "general": [
-                "<p>利用 \\(\\sin x\\cos x=\\frac12\\sin2x\\)，得\n        \\[\n          \\sin^2x\\cos^2x=\\frac14\\sin^22x.\n        \\]</p>",
-                "<p>所以\n        \\[\n          I=\\frac14\\int_0^{\\pi/2}\\sin^22x\\,dx\n          =\\frac14\\cdot\\frac\\pi4=\\frac\\pi{16}.\n        \\]</p>"
-              ],
-              "quick": "\\(\\sin^2x\\cos^2x\\) 在四分之一周期上的积分为 \\(\\pi/16\\)。"
-            },
-            "points": 5
-          },
-          {
             "id": "linalg-det-powers-001",
             "subject": "linear-algebra",
             "topic": "特征值与行列式",
@@ -359,20 +357,19 @@ window.MATH_PAPERS = [
             "points": 5
           },
           {
-            "id": "prob-exp-second-moment-001",
+            "id": "prob-binomial-variance-001",
             "subject": "probability",
             "topic": "指数分布数字特征",
             "difficulty": "基础",
             "type": "fill",
-            "stem": "<p>设 \\(X\\sim E(2)\\)，则 \\(E(X^2)=\\underline{\\qquad}\\)。</p>",
-            "answer": "\\(\\frac12\\)",
+            "stem": "<p>设 \\(X\\sim B(5,\\frac13)\\)，则 \\(D(2X-3)=\\underline{\\qquad}\\)。</p>",
+            "answer": "\\(\\frac{40}{9}\\)",
             "solution": {
               "general": [
-                "<p>若 \\(X\\sim E(\\lambda)\\)，则 \\(E(X)=1/\\lambda,\\ D(X)=1/\\lambda^2\\)。</p>",
-                "<p>因此\n        \\[\n          E(X^2)=D(X)+[E(X)]^2\n          =\\frac1{\\lambda^2}+\\frac1{\\lambda^2}\n          =\\frac2{\\lambda^2}.\n        \\]</p>",
-                "<p>代入 \\(\\lambda=2\\)，得 \\(1/2\\)。</p>"
+                "<p>二项分布的方差为\n        \\[\n          D(X)=np(1-p)=5\\cdot\\frac13\\cdot\\frac23=\\frac{10}{9}.\n        \\]</p>",
+                "<p>又 \\(D(2X-3)=4D(X)=40/9\\)。</p>"
               ],
-              "quick": "指数分布二阶矩为 \\(2/\\lambda^2\\)。"
+              "quick": "平移不影响方差，乘 \\(2\\) 使方差乘 \\(4\\)。"
             },
             "points": 5
           }
@@ -403,61 +400,59 @@ window.MATH_PAPERS = [
             "points": 10
           },
           {
-            "id": "calc-mvt-two-points-001",
+            "id": "calc-rational-improper-002",
             "subject": "calculus",
-            "topic": "中值定理",
+            "topic": "有理分式积分",
             "difficulty": "中等偏难",
             "type": "solution",
             "pointsHint": 10,
-            "stem": "<p>设 \\(f\\) 在 \\([0,1]\\) 上连续，在 \\((0,1)\\) 内可导，且\n      \\(f(0)=0,\\ f(1)=1\\)。证明存在不同的\n      \\(\\xi,\\eta\\in(0,1)\\)，使</p>\n      \\[\n        f'(\\xi)+f'(\\eta)=2.\n      \\]",
-            "answer": "分别对 \\([0,\\frac12]\\) 与 \\([\\frac12,1]\\) 使用 Lagrange 中值定理。",
+            "stem": "<p>计算\n      \\[\n        I=\\int_0^1\\frac{x^5}{1+x^3}\\,dx.\n      \\]</p>",
+            "answer": "\\(\\frac13(1-\\ln2)\\)",
             "solution": {
               "general": [
-                "<p>在 \\([0,\\frac12]\\) 上应用 Lagrange 中值定理，存在\n        \\(\\xi\\in(0,\\frac12)\\)，使\n        \\[\n          f'(\\xi)=\\frac{f(1/2)-f(0)}{1/2}=2f(1/2).\n        \\]</p>",
-                "<p>在 \\([\\frac12,1]\\) 上应用 Lagrange 中值定理，存在\n        \\(\\eta\\in(\\frac12,1)\\)，使\n        \\[\n          f'(\\eta)=\\frac{f(1)-f(1/2)}{1/2}\n          =2(1-f(1/2)).\n        \\]</p>",
-                "<p>两式相加得 \\(f'(\\xi)+f'(\\eta)=2\\)。由于\n        \\(\\xi<1/2<\\eta\\)，两点不同。</p>"
+                "<p>令 \\(u=1+x^3\\)，则 \\(du=3x^2dx\\)，且 \\(x^3=u-1\\)。</p>",
+                "<p>又 \\(x^5dx=x^3\\cdot x^2dx=(u-1)du/3\\)，所以</p>\n        <p>\\[\n          I=\\frac13\\int_1^2\\frac{u-1}{u}du\n          =\\frac13(1-\\ln2).\n        \\]</p>"
               ],
-              "quick": "中点把两段增量补成整体，未知的 \\(f(1/2)\\) 自动消去。"
+              "quick": "把 \\(x^5dx\\) 拆成 \\(x^3\\cdot x^2dx\\)，以 \\(u=1+x^3\\) 一次换元。"
             },
             "points": 10
           },
           {
-            "id": "calc-resonance-ode-001",
+            "id": "calc-series-telescoping-001",
             "subject": "calculus",
-            "topic": "二阶常系数非齐次方程",
+            "topic": "数项级数求和",
             "difficulty": "中等偏难",
             "type": "solution",
             "pointsHint": 10,
-            "stem": "<p>求初值问题\n      \\[\n        y''+4y=\\sin2x,\\qquad y(0)=0,\\quad y'(0)=1.\n      \\]</p>",
-            "answer": "\\(y=\\frac58\\sin2x-\\frac x4\\cos2x\\)",
+            "stem": "<p>计算数项级数\n      \\[\n        \\sum_{n=1}^{\\infty}\\frac{n}{(n+1)!}.\n      \\]</p>",
+            "answer": "\\(1\\)",
+            "solution": {
+              "general": [
+                "<p>注意到\n        \\[\n          \\frac{n}{(n+1)!}\n          =\\frac{(n+1)-1}{(n+1)!}\n          =\\frac1{n!}-\\frac1{(n+1)!}.\n        \\]</p>",
+                "<p>部分和\n        \\[\n          S_N=\\sum_{n=1}^N\n          \\left(\\frac1{n!}-\\frac1{(n+1)!}\\right)\n          =1-\\frac1{(N+1)!}.\n        \\]</p>",
+                "<p>令 \\(N\\to\\infty\\)，得到级数和为 \\(1\\)。</p>"
+              ],
+              "quick": "把 \\(n\\) 写成 \\((n+1)-1\\)，立即裂项。"
+            },
+            "points": 10
+          },
+          {
+            "id": "calc-nonresonance-ode-001",
+            "subject": "calculus",
+            "topic": "二阶常系数方程",
+            "difficulty": "中等偏难",
+            "type": "solution",
+            "pointsHint": 10,
+            "stem": "<p>求初值问题\n      \\[\n        y''+4y=\\cos x,\\qquad y(0)=0,\\quad y'(0)=1.\n      \\]</p>",
+            "answer": "\\(y=\\frac12\\sin2x-\\frac13\\cos2x+\\frac13\\cos x\\)",
             "solution": {
               "general": [
                 "<p>齐次方程特征根为 \\(\\pm2i\\)，故\n        \\[\n          y_h=C_1\\cos2x+C_2\\sin2x.\n        \\]</p>",
-                "<p>右端与齐次解共振，设\n        \\[\n          y_p=x(A\\cos2x+B\\sin2x).\n        \\]</p>\n        <p>代入得 \\(y_p=-\\frac x4\\cos2x\\)。</p>",
-                "<p>通解为\n        \\[\n          y=C_1\\cos2x+C_2\\sin2x-\\frac x4\\cos2x.\n        \\]</p>",
-                "<p>由 \\(y(0)=0\\) 得 \\(C_1=0\\)；由 \\(y'(0)=1\\) 得 \\(C_2=5/8\\)。</p>"
+                "<p>右端频率不是 \\(\\pm2i\\)，设 \\(y_p=A\\cos x\\)。代入得\n        \\(3A=1\\)，即 \\(A=1/3\\)。</p>",
+                "<p>通解为\n        \\[\n          y=C_1\\cos2x+C_2\\sin2x+\\frac13\\cos x.\n        \\]</p>",
+                "<p>由 \\(y(0)=0\\) 得 \\(C_1=-1/3\\)；由 \\(y'(0)=1\\) 得 \\(C_2=1/2\\)。</p>"
               ],
-              "quick": "把 \\(\\sin2x\\) 看作复指数方程的虚部，前因子取 \\(1/(2i)\\) 可一步得到 \\(-\\frac x4\\cos2x\\)。"
-            },
-            "points": 10
-          },
-          {
-            "id": "calc-log-rational-integral-001",
-            "subject": "calculus",
-            "topic": "积分换元与对称性",
-            "difficulty": "中等偏难",
-            "type": "solution",
-            "pointsHint": 10,
-            "stem": "<p>计算\n      \\[\n        I=\\int_0^1\\frac{\\ln(1+x)}{1+x^2}\\,dx.\n      \\]</p>",
-            "answer": "\\(\\frac{\\pi}{8}\\ln2\\)",
-            "solution": {
-              "general": [
-                "<p>令 \\(x=\\tan\\theta\\)，则 \\(\\theta:0\\to\\pi/4\\)，且\n        \\[\n          I=\\int_0^{\\pi/4}\\ln(1+\\tan\\theta)d\\theta.\n        \\]</p>",
-                "<p>利用\n        \\[\n          1+\\tan\\theta\n          =\\frac{\\sqrt2\\cos(\\theta-\\pi/4)}{\\cos\\theta},\n        \\]</p>",
-                "<p>得到\n        \\[\n          I=\\frac\\pi8\\ln2\n          +\\int_0^{\\pi/4}\\ln\\cos(\\pi/4-\\theta)d\\theta\n          -\\int_0^{\\pi/4}\\ln\\cos\\theta\\,d\\theta.\n        \\]</p>",
-                "<p>最后两个积分由代换 \\(u=\\pi/4-\\theta\\) 相等，故相消，结果 \\(I=\\frac\\pi8\\ln2\\)。</p>"
-              ],
-              "quick": "利用 \\(\\int_0^{\\pi/4}\\ln(1+\\tan\\theta)d\\theta\\) 的余弦对称配对，可跳过对数积分求值。"
+              "quick": "代入 \\(y=A\\cos x\\) 得 \\(3A\\cos x=\\cos x\\)，直接得到 \\(A=1/3\\)。"
             },
             "points": 10
           },

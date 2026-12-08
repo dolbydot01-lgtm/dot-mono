@@ -2,31 +2,27 @@
 // Math is stored as TeX/HTML fragments and rendered with MathJax.
 export const questionBank = [
   {
-    id: "calc-limit-cos-product-001",
+    id: "calc-limit-hyperbolic-001",
     subject: "calculus",
     topic: "函数极限",
     difficulty: "中等",
     type: "choice",
     stem: String.raw`\[
-      \lim_{x\to 0}\frac{1-\cos x\sqrt{\cos 2x}}{x^2}
+      \lim_{x\to 0}\frac{\cosh x-\cos x}{x^2}
     \]`,
-    options: [String.raw`\(1\)`, String.raw`\(\frac32\)`, String.raw`\(2\)`, String.raw`\(\frac43\)`],
-    answerIndex: 1,
-    answer: String.raw`\(\frac32\)`,
+    options: [String.raw`\(0\)`, String.raw`\(\frac12\)`, String.raw`\(1\)`, String.raw`\(2\)`],
+    answerIndex: 2,
+    answer: String.raw`\(1\)`,
     solution: {
       general: [
-        String.raw`<p>利用 \(\cos u=1-\frac{u^2}{2}+o(u^2)\)。有
-        \(\cos x=1-\frac{x^2}{2}+o(x^2)\)，且
-        \(\sqrt{\cos 2x}=1-x^2+o(x^2)\)。</p>`,
-        String.raw`<p>因此
+        String.raw`<p>利用
         \[
-          \cos x\sqrt{\cos2x}
-          =\left(1-\frac{x^2}{2}\right)(1-x^2)+o(x^2)
-          =1-\frac32x^2+o(x^2).
+          \cosh x=1+\frac{x^2}{2}+o(x^2),\qquad
+          \cos x=1-\frac{x^2}{2}+o(x^2).
         \]</p>`,
-        String.raw`<p>于是分子为 \(\frac32x^2+o(x^2)\)，原极限为 \(\frac32\)。</p>`
+        String.raw`<p>相减得 \(\cosh x-\cos x=x^2+o(x^2)\)，故原极限为 \(1\)。</p>`
       ],
-      quick: String.raw`各自保留到 \(x^2\) 项，系数相加：\(-\frac12-1=-\frac32\)，取相反数得 \(\frac32\)。`
+      quick: String.raw`双曲余弦和余弦的常数项都为 \(1\)，\(x^2\) 系数分别为 \(\frac12\) 和 \(-\frac12\)。`
     }
   },
   {
@@ -35,18 +31,18 @@ export const questionBank = [
     topic: "反函数导数",
     difficulty: "中等",
     type: "choice",
-    stem: String.raw`<p>设 \(f(x)=x^3+x\)，其反函数为 \(g=f^{-1}\)，则 \(g'(2)=\)</p>`,
-    options: [String.raw`\(\frac14\)`, String.raw`\(\frac12\)`, String.raw`\(2\)`, String.raw`\(4\)`],
+    stem: String.raw`<p>设 \(f(x)=x^5+x\)，其反函数为 \(g=f^{-1}\)，则 \(g'(2)=\)</p>`,
+    options: [String.raw`\(\frac16\)`, String.raw`\(\frac15\)`, String.raw`\(2\)`, String.raw`\(6\)`],
     answerIndex: 0,
-    answer: String.raw`\(\frac14\)`,
+    answer: String.raw`\(\frac16\)`,
     solution: {
       general: [
-        String.raw`<p>先求对应的原变量：\(f(1)=1^3+1=2\)，故 \(g(2)=1\)。</p>`,
+        String.raw`<p>先求对应的原变量：\(f(1)=1^5+1=2\)，故 \(g(2)=1\)。</p>`,
         String.raw`<p>由反函数求导公式，
         \[
           g'(2)=\frac1{f'(g(2))}=\frac1{f'(1)}.
         \]</p>`,
-        String.raw`<p>\(f'(x)=3x^2+1\)，所以 \(f'(1)=4\)，从而 \(g'(2)=\frac14\)。</p>`
+        String.raw`<p>\(f'(x)=5x^4+1\)，所以 \(f'(1)=6\)，从而 \(g'(2)=\frac16\)。</p>`
       ],
       quick: String.raw`先找 \(f(1)=2\)，再取 \(f'(1)\) 的倒数。`
     }
@@ -82,34 +78,34 @@ export const questionBank = [
     }
   },
   {
-    id: "calc-linear-ode-001",
+    id: "calc-linear-ode-002",
     subject: "calculus",
     topic: "一阶线性微分方程",
     difficulty: "中等",
     type: "choice",
     stem: String.raw`\[
-      (1+x^2)y'+2xy=\frac1{1+x^2}
+      y'-2y=xe^{2x}
     \]`,
     options: [
-      String.raw`\(y=\dfrac{\arctan x+C}{1+x^2}\)`,
-      String.raw`\(y=\dfrac{x+C}{1+x^2}\)`,
-      String.raw`\(y=(\arctan x+C)(1+x^2)\)`,
-      String.raw`\(y=\dfrac{\tan x+C}{1+x^2}\)`
+      String.raw`\(y=e^{2x}\left(\frac{x^2}{2}+C\right)\)`,
+      String.raw`\(y=e^{2x}(x+C)\)`,
+      String.raw`\(y=e^{-2x}\left(\frac{x^2}{2}+C\right)\)`,
+      String.raw`\(y=\frac{x^2}{2}+C\)`
     ],
     answerIndex: 0,
-    answer: String.raw`\(y=\dfrac{\arctan x+C}{1+x^2}\)`,
+    answer: String.raw`\(y=e^{2x}\left(\frac{x^2}{2}+C\right)\)`,
     solution: {
       general: [
-        String.raw`<p>左端恰为 \(\bigl((1+x^2)y\bigr)'\)。于是
+        String.raw`<p>乘以积分因子 \(e^{-2x}\)：
         \[
-          \bigl((1+x^2)y\bigr)'=\frac1{1+x^2}.
+          \left(e^{-2x}y\right)'=x.
         \]</p>`,
-        String.raw`<p>积分得 \((1+x^2)y=\arctan x+C\)，故
+        String.raw`<p>积分得 \(e^{-2x}y=x^2/2+C\)，故
         \[
-          y=\frac{\arctan x+C}{1+x^2}.
+          y=e^{2x}\left(\frac{x^2}{2}+C\right).
         \]</p>`
       ],
-      quick: String.raw`直接识别乘积导数，无需套一阶线性方程公式。`
+      quick: String.raw`标准形式下积分因子为 \(e^{\int-2dx}=e^{-2x}\)。`
     }
   },
   {
@@ -143,46 +139,58 @@ export const questionBank = [
     }
   },
   {
-    id: "calc-series-alternating-001",
+    id: "calc-power-series-radius-001",
     subject: "calculus",
     topic: "数项级数",
     difficulty: "基础",
     type: "choice",
-    stem: String.raw`<p>级数 \(\displaystyle\sum_{n=1}^{\infty}\frac{(-1)^{n-1}}n\)</p>`,
+    stem: String.raw`<p>幂级数 \(\displaystyle\sum_{n=1}^{\infty}\frac{(x-3)^n}{n2^n}\) 的收敛半径为</p>`,
     options: [
-      String.raw`绝对收敛`,
-      String.raw`条件收敛`,
-      String.raw`发散`,
-      String.raw`敛散性无法判断`
+      String.raw`\(1\)`,
+      String.raw`\(2\)`,
+      String.raw`\(3\)`,
+      String.raw`\(+\infty\)`
     ],
     answerIndex: 1,
-    answer: String.raw`条件收敛`,
+    answer: String.raw`\(2\)`,
     solution: {
       general: [
-        String.raw`<p>交错级数 \(\sum(-1)^{n-1}/n\) 满足 Leibniz 判别法，所以收敛。</p>`,
-        String.raw`<p>但绝对值级数为调和级数，发散。因此原级数条件收敛。</p>`
+        String.raw`<p>由比值判别法，
+        \[
+          \lim_{n\to\infty}\left|\frac{a_{n+1}}{a_n}\right|
+          =\frac{|x-3|}{2}.
+        \]</p>`,
+        String.raw`<p>当 \(|x-3|&lt;2\) 时收敛，当 \(|x-3|&gt;2\) 时发散，故收敛半径为 \(2\)。</p>`
       ],
-      quick: String.raw`原级数收敛；绝对值级数发散。`
+      quick: String.raw`系数中 \(2^n\) 给出半径 \(2\)，\((x-3)\) 只平移中心。`
     }
   },
   {
-    id: "linalg-det-inverse-scalar-001",
+    id: "linalg-eigenvalues-001",
     subject: "linear-algebra",
-    topic: "行列式与逆矩阵",
+    topic: "矩阵特征值",
     difficulty: "基础",
     type: "choice",
-    stem: String.raw`<p>设 \(A\) 为三阶可逆矩阵，且 \(\det A=2\)，则 \(\det(2A^{-1})=\)</p>`,
-    options: [String.raw`\(\frac12\)`, String.raw`\(2\)`, String.raw`\(4\)`, String.raw`\(16\)`],
-    answerIndex: 2,
-    answer: String.raw`\(4\)`,
+    stem: String.raw`<p>矩阵 \(A=\begin{pmatrix}0&1\\-2&-3\end{pmatrix}\) 的特征值为</p>`,
+    options: [
+      String.raw`\(1,2\)`,
+      String.raw`\(-1,-2\)`,
+      String.raw`\(-1,2\)`,
+      String.raw`\(1,-2\)`
+    ],
+    answerIndex: 1,
+    answer: String.raw`\(-1,-2\)`,
     solution: {
       general: [
-        String.raw`<p>利用 \(\det(cA)=c^3\det A\) 及 \(\det(A^{-1})=1/\det A\)：
+        String.raw`<p>特征多项式为
         \[
-          \det(2A^{-1})=2^3\det(A^{-1})=8\cdot\frac12=4.
-        \]</p>`
+          \det(\lambda I-A)
+          =\begin{vmatrix}\lambda&-1\\2&\lambda+3\end{vmatrix}
+          =(\lambda+1)(\lambda+2).
+        \]</p>`,
+        String.raw`<p>故特征值为 \(-1,-2\)。</p>`
       ],
-      quick: String.raw`三阶矩阵整体乘 \(2\) 会使行列式乘 \(2^3\)。`
+      quick: String.raw`由迹 \(-3\) 与行列式 \(2\)，立即得到两根 \(-1,-2\)。`
     }
   },
   {
@@ -211,29 +219,30 @@ export const questionBank = [
     }
   },
   {
-    id: "prob-binomial-pmf-001",
+    id: "prob-binomial-tail-001",
     subject: "probability",
     topic: "二项分布",
     difficulty: "基础",
     type: "choice",
-    stem: String.raw`<p>设 \(X\sim B(10,0.2)\)，则 \(P(X=2)=\)</p>`,
+    stem: String.raw`<p>设 \(X\sim B(5,\frac13)\)，则 \(P(X\ge1)=\)</p>`,
     options: [
-      String.raw`\(\binom{10}{2}(0.2)^2(0.8)^8\)`,
-      String.raw`\(\binom{10}{2}(0.2)^8(0.8)^2\)`,
-      String.raw`\((0.2)^2(0.8)^8\)`,
-      String.raw`\(\binom{10}{2}(0.2)^2\)`
+      String.raw`\(1-\left(\frac23\right)^5\)`,
+      String.raw`\(\left(\frac13\right)^5\)`,
+      String.raw`\(1-\left(\frac13\right)^5\)`,
+      String.raw`\(\left(\frac23\right)^5\)`
     ],
     answerIndex: 0,
-    answer: String.raw`\(\binom{10}{2}(0.2)^2(0.8)^8\)`,
+    answer: String.raw`\(1-\left(\frac23\right)^5\)`,
     solution: {
       general: [
-        String.raw`<p>二项分布的概率质量函数为
+        String.raw`<p>用对立事件：
         \[
-          P(X=k)=\binom nk p^k(1-p)^{n-k}.
+          P(X\ge1)=1-P(X=0).
         \]</p>`,
-        String.raw`<p>代入 \(n=10,\ p=0.2,\ k=2\) 即得结果。</p>`
+        String.raw`<p>\(P(X=0)=(1-p)^n=(2/3)^5\)，故
+        \(P(X\ge1)=1-(2/3)^5\)。</p>`
       ],
-      quick: String.raw`固定成功 \(2\) 次、失败 \(8\) 次，并乘选择成功位置的方法数。`
+      quick: String.raw`至少成功一次，等价于排除五次全部失败。`
     }
   },
   {
@@ -263,55 +272,43 @@ export const questionBank = [
     }
   },
   {
-    id: "calc-limit-csc-001",
+    id: "calc-limit-log-sin-001",
     subject: "calculus",
     topic: "极限与渐近展开",
     difficulty: "中等",
     type: "fill",
     stem: String.raw`\[
-      \lim_{x\to0}\left(\frac1{\sin^2x}-\frac1{x^2}\right).
+      \lim_{x\to0}\frac{\ln(1+\sin x)-\sin x}{x^2}.
     \]`,
-    answer: String.raw`\(\frac13\)`,
+    answer: String.raw`\(-\frac12\)`,
     solution: {
       general: [
-        String.raw`<p>\(\sin x=x-\frac{x^3}{6}+o(x^3)\)，故
-        \[
-          \sin^2x=x^2-\frac{x^4}{3}+o(x^4).
-        \]</p>`,
-        String.raw`<p>于是
-        \[
-          \frac1{\sin^2x}
-          =\frac1{x^2}\left(1-\frac{x^2}{3}+o(x^2)\right)^{-1}
-          =\frac1{x^2}+\frac13+o(1).
-        \]</p>`,
-        String.raw`<p>极限为 \(\frac13\)。</p>`
+        String.raw`<p>令 \(u=\sin x\)。由 \(\ln(1+u)=u-\frac{u^2}{2}+o(u^2)\)，</p>
+        <p>\(\ln(1+\sin x)-\sin x=-\frac{\sin^2x}{2}+o(x^2)\)。</p>`,
+        String.raw`<p>又 \(\sin x\sim x\)，所以原极限为 \(-1/2\)。</p>`
       ],
-      quick: String.raw`通分后对 \(x-\sin x\) 与 \(x+\sin x\) 分别展开。`
+      quick: String.raw`把 \(\sin x\) 整体视为 \(u\)，只取 \(\ln(1+u)\) 的二阶项。`
     }
   },
   {
-    id: "calc-definite-trig-001",
+    id: "calc-arctan-definite-001",
     subject: "calculus",
     topic: "定积分",
     difficulty: "基础",
     type: "fill",
     stem: String.raw`\[
-      \int_0^{\pi/2}\sin^2x\cos^2x\,dx.
+      \int_0^{\pi/2}\frac{\cos x}{4+\sin^2x}\,dx.
     \]`,
-    answer: String.raw`\(\frac{\pi}{16}\)`,
+    answer: String.raw`\(\frac12\arctan\frac12\)`,
     solution: {
       general: [
-        String.raw`<p>利用 \(\sin x\cos x=\frac12\sin2x\)，得
-        \[
-          \sin^2x\cos^2x=\frac14\sin^22x.
-        \]</p>`,
-        String.raw`<p>所以
-        \[
-          I=\frac14\int_0^{\pi/2}\sin^22x\,dx
-          =\frac14\cdot\frac\pi4=\frac\pi{16}.
+        String.raw`<p>令 \(u=\sin x\)，则 \(du=\cos x\,dx\)。于是</p>
+        <p>\[
+          I=\int_0^1\frac{du}{4+u^2}
+          =\frac12\arctan\frac12.
         \]</p>`
       ],
-      quick: String.raw`\(\sin^2x\cos^2x\) 在四分之一周期上的积分为 \(\pi/16\)。`
+      quick: String.raw`分子正好是 \(u=\sin x\) 的微分。`
     }
   },
   {
@@ -340,25 +337,25 @@ export const questionBank = [
     }
   },
   {
-    id: "calc-separable-ode-001",
+    id: "calc-separable-ode-002",
     subject: "calculus",
     topic: "可分离变量微分方程",
     difficulty: "基础",
     type: "fill",
     stem: String.raw`\[
-      y'=x(1+y^2),\qquad y(0)=1.
+      y'=y\sin x,\qquad y(0)=1.
     \]`,
-    answer: String.raw`\(y=\tan\left(\frac{x^2}{2}+\frac\pi4\right)\)`,
+    answer: String.raw`\(y=e^{1-\cos x}\)`,
     solution: {
       general: [
         String.raw`<p>分离变量：
         \[
-          \frac{dy}{1+y^2}=x\,dx.
+          \frac{dy}{y}=\sin x\,dx.
         \]</p>`,
-        String.raw`<p>积分得 \(\arctan y=x^2/2+C\)。由 \(y(0)=1\) 得 \(C=\pi/4\)。</p>`,
-        String.raw`<p>因此 \(y=\tan(x^2/2+\pi/4)\)，局部定义域可取 \(|x|<\sqrt{\pi/2}\)。</p>`
+        String.raw`<p>积分得 \(\ln y=-\cos x+C\)。由 \(y(0)=1\) 得 \(C=1\)。</p>`,
+        String.raw`<p>因此 \(y=e^{1-\cos x}\)。</p>`
       ],
-      quick: String.raw`\(\int dy/(1+y^2)=\arctan y\)，直接分离即可。`
+      quick: String.raw`右端是 \(y\) 的线性函数，分离变量后左边直接积成 \(\ln y\)。`
     }
   },
   {
@@ -381,25 +378,22 @@ export const questionBank = [
     }
   },
   {
-    id: "prob-exp-second-moment-001",
+    id: "prob-binomial-variance-001",
     subject: "probability",
     topic: "指数分布数字特征",
     difficulty: "基础",
     type: "fill",
-    stem: String.raw`<p>设 \(X\sim E(2)\)，则 \(E(X^2)=\underline{\qquad}\)。</p>`,
-    answer: String.raw`\(\frac12\)`,
+    stem: String.raw`<p>设 \(X\sim B(5,\frac13)\)，则 \(D(2X-3)=\underline{\qquad}\)。</p>`,
+    answer: String.raw`\(\frac{40}{9}\)`,
     solution: {
       general: [
-        String.raw`<p>若 \(X\sim E(\lambda)\)，则 \(E(X)=1/\lambda,\ D(X)=1/\lambda^2\)。</p>`,
-        String.raw`<p>因此
+        String.raw`<p>二项分布的方差为
         \[
-          E(X^2)=D(X)+[E(X)]^2
-          =\frac1{\lambda^2}+\frac1{\lambda^2}
-          =\frac2{\lambda^2}.
+          D(X)=np(1-p)=5\cdot\frac13\cdot\frac23=\frac{10}{9}.
         \]</p>`,
-        String.raw`<p>代入 \(\lambda=2\)，得 \(1/2\)。</p>`
+        String.raw`<p>又 \(D(2X-3)=4D(X)=40/9\)。</p>`
       ],
-      quick: String.raw`指数分布二阶矩为 \(2/\lambda^2\)。`
+      quick: String.raw`平移不影响方差，乘 \(2\) 使方差乘 \(4\)。`
     }
   },
   {
@@ -435,102 +429,87 @@ export const questionBank = [
     }
   },
   {
-    id: "calc-log-rational-integral-001",
+    id: "calc-rational-improper-002",
     subject: "calculus",
-    topic: "积分换元与对称性",
+    topic: "有理分式积分",
     difficulty: "中等偏难",
     type: "solution",
     pointsHint: 10,
     stem: String.raw`<p>计算
       \[
-        I=\int_0^1\frac{\ln(1+x)}{1+x^2}\,dx.
+        I=\int_0^1\frac{x^5}{1+x^3}\,dx.
       \]</p>`,
-    answer: String.raw`\(\frac{\pi}{8}\ln2\)`,
+    answer: String.raw`\(\frac13(1-\ln2)\)`,
     solution: {
       general: [
-        String.raw`<p>令 \(x=\tan\theta\)，则 \(\theta:0\to\pi/4\)，且
-        \[
-          I=\int_0^{\pi/4}\ln(1+\tan\theta)d\theta.
-        \]</p>`,
-        String.raw`<p>利用
-        \[
-          1+\tan\theta
-          =\frac{\sqrt2\cos(\theta-\pi/4)}{\cos\theta},
-        \]</p>`,
-        String.raw`<p>得到
-        \[
-          I=\frac\pi8\ln2
-          +\int_0^{\pi/4}\ln\cos(\pi/4-\theta)d\theta
-          -\int_0^{\pi/4}\ln\cos\theta\,d\theta.
-        \]</p>`,
-        String.raw`<p>最后两个积分由代换 \(u=\pi/4-\theta\) 相等，故相消，结果 \(I=\frac\pi8\ln2\)。</p>`
+        String.raw`<p>令 \(u=1+x^3\)，则 \(du=3x^2dx\)，且 \(x^3=u-1\)。</p>`,
+        String.raw`<p>又 \(x^5dx=x^3\cdot x^2dx=(u-1)du/3\)，所以</p>
+        <p>\[
+          I=\frac13\int_1^2\frac{u-1}{u}du
+          =\frac13(1-\ln2).
+        \]</p>`
       ],
-      quick: String.raw`利用 \(\int_0^{\pi/4}\ln(1+\tan\theta)d\theta\) 的余弦对称配对，可跳过对数积分求值。`
+      quick: String.raw`把 \(x^5dx\) 拆成 \(x^3\cdot x^2dx\)，以 \(u=1+x^3\) 一次换元。`
     }
   },
   {
-    id: "calc-resonance-ode-001",
+    id: "calc-nonresonance-ode-001",
     subject: "calculus",
-    topic: "二阶常系数非齐次方程",
+    topic: "二阶常系数方程",
     difficulty: "中等偏难",
     type: "solution",
     pointsHint: 10,
     stem: String.raw`<p>求初值问题
       \[
-        y''+4y=\sin2x,\qquad y(0)=0,\quad y'(0)=1.
+        y''+4y=\cos x,\qquad y(0)=0,\quad y'(0)=1.
       \]</p>`,
-    answer: String.raw`\(y=\frac58\sin2x-\frac x4\cos2x\)`,
+    answer: String.raw`\(y=\frac12\sin2x-\frac13\cos2x+\frac13\cos x\)`,
     solution: {
       general: [
         String.raw`<p>齐次方程特征根为 \(\pm2i\)，故
         \[
           y_h=C_1\cos2x+C_2\sin2x.
         \]</p>`,
-        String.raw`<p>右端与齐次解共振，设
-        \[
-          y_p=x(A\cos2x+B\sin2x).
-        \]</p>
-        <p>代入得 \(y_p=-\frac x4\cos2x\)。</p>`,
+        String.raw`<p>右端频率不是 \(\pm2i\)，设 \(y_p=A\cos x\)。代入得
+        \(3A=1\)，即 \(A=1/3\)。</p>`,
         String.raw`<p>通解为
         \[
-          y=C_1\cos2x+C_2\sin2x-\frac x4\cos2x.
+          y=C_1\cos2x+C_2\sin2x+\frac13\cos x.
         \]</p>`,
-        String.raw`<p>由 \(y(0)=0\) 得 \(C_1=0\)；由 \(y'(0)=1\) 得 \(C_2=5/8\)。</p>`
+        String.raw`<p>由 \(y(0)=0\) 得 \(C_1=-1/3\)；由 \(y'(0)=1\) 得 \(C_2=1/2\)。</p>`
       ],
-      quick: String.raw`把 \(\sin2x\) 看作复指数方程的虚部，前因子取 \(1/(2i)\) 可一步得到 \(-\frac x4\cos2x\)。`
+      quick: String.raw`代入 \(y=A\cos x\) 得 \(3A\cos x=\cos x\)，直接得到 \(A=1/3\)。`
     }
   },
   {
-    id: "calc-mvt-two-points-001",
+    id: "calc-series-telescoping-001",
     subject: "calculus",
-    topic: "中值定理",
+    topic: "数项级数求和",
     difficulty: "中等偏难",
     type: "solution",
     pointsHint: 10,
-    stem: String.raw`<p>设 \(f\) 在 \([0,1]\) 上连续，在 \((0,1)\) 内可导，且
-      \(f(0)=0,\ f(1)=1\)。证明存在不同的
-      \(\xi,\eta\in(0,1)\)，使</p>
+    stem: String.raw`<p>计算数项级数
       \[
-        f'(\xi)+f'(\eta)=2.
-      \]`,
-    answer: String.raw`分别对 \([0,\frac12]\) 与 \([\frac12,1]\) 使用 Lagrange 中值定理。`,
+        \sum_{n=1}^{\infty}\frac{n}{(n+1)!}.
+      \]</p>`,
+    answer: String.raw`\(1\)`,
     solution: {
       general: [
-        String.raw`<p>在 \([0,\frac12]\) 上应用 Lagrange 中值定理，存在
-        \(\xi\in(0,\frac12)\)，使
+        String.raw`<p>注意到
         \[
-          f'(\xi)=\frac{f(1/2)-f(0)}{1/2}=2f(1/2).
+          \frac{n}{(n+1)!}
+          =\frac{(n+1)-1}{(n+1)!}
+          =\frac1{n!}-\frac1{(n+1)!}.
         \]</p>`,
-        String.raw`<p>在 \([\frac12,1]\) 上应用 Lagrange 中值定理，存在
-        \(\eta\in(\frac12,1)\)，使
+        String.raw`<p>部分和
         \[
-          f'(\eta)=\frac{f(1)-f(1/2)}{1/2}
-          =2(1-f(1/2)).
+          S_N=\sum_{n=1}^N
+          \left(\frac1{n!}-\frac1{(n+1)!}\right)
+          =1-\frac1{(N+1)!}.
         \]</p>`,
-        String.raw`<p>两式相加得 \(f'(\xi)+f'(\eta)=2\)。由于
-        \(\xi<1/2<\eta\)，两点不同。</p>`
+        String.raw`<p>令 \(N\to\infty\)，得到级数和为 \(1\)。</p>`
       ],
-      quick: String.raw`中点把两段增量补成整体，未知的 \(f(1/2)\) 自动消去。`
+      quick: String.raw`把 \(n\) 写成 \((n+1)-1\)，立即裂项。`
     }
   },
   {
