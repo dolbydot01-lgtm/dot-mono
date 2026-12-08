@@ -1,0 +1,858 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>高等数学每日练习 005 · 2026-12-08</title>
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['\\(', '\\)']],
+        displayMath: [['\\[', '\\]']],
+        tags: 'none'
+      },
+      svg: { fontCache: 'global' }
+    };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+  <style>
+    :root {
+      --ink:#17222b; --muted:#63707a; --surface:#fff; --accent:#176b63;
+      --accent-soft:#e8f3f1; --accent-2:#b45634; --line:#dbe2e5;
+      --shadow:0 14px 40px rgba(24,33,43,.08); --content:1120px;
+    }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body {
+      margin:0; color:var(--ink);
+      background:radial-gradient(circle at 8% 0%,rgba(23,107,99,.10),transparent 27rem),
+        linear-gradient(180deg,#f7f5ef 0,#fbfaf6 22rem,#f7f8f6 100%);
+      font-family:"Noto Serif SC","Songti SC","STSong","SimSun",serif;
+      line-height:1.78;
+    }
+    .toolbar {
+      position:sticky; top:0; z-index:20; display:flex; align-items:center;
+      justify-content:space-between; gap:16px; max-width:var(--content); margin:0 auto;
+      padding:12px 22px; background:rgba(255,253,249,.93);
+      border-bottom:1px solid rgba(219,226,229,.9); backdrop-filter:blur(14px);
+    }
+    .toolbar-title {
+      overflow:hidden; color:var(--muted);
+      font:600 13px/1.4 ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+      letter-spacing:.08em; text-overflow:ellipsis; white-space:nowrap;
+    }
+    .toolbar-actions { display:flex; flex:0 0 auto; gap:8px; align-items:center; }
+    button {
+      padding:8px 14px; color:var(--accent);
+      font:600 13px/1.4 ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+      background:var(--surface); border:1px solid #c9d9d6; border-radius:999px; cursor:pointer;
+    }
+    button:hover { background:var(--accent-soft); }
+    .toolbar-score {
+      display:inline-flex; align-items:center; padding:7px 12px; color:#fff;
+      font:700 12px/1.3 ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+      background:var(--accent); border-radius:999px; white-space:nowrap;
+    }
+    .hero { max-width:var(--content); margin:0 auto; padding:64px 22px 34px; }
+    .eyebrow {
+      display:flex; align-items:center; gap:10px; margin:0 0 12px; color:var(--accent);
+      font:700 12px/1.4 ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+      letter-spacing:.16em; text-transform:uppercase;
+    }
+    .eyebrow::before { width:34px; height:2px; content:""; background:var(--accent); }
+    h1 {
+      max-width:920px; margin:0; font-size:clamp(34px,5vw,62px);
+      font-weight:800; line-height:1.13; letter-spacing:-.035em;
+    }
+    .subtitle { max-width:820px; margin:18px 0 28px; color:#53616c; font-size:17px; }
+    .meta { display:flex; flex-wrap:wrap; gap:10px; }
+    .meta span {
+      padding:7px 13px; color:#48545e;
+      font:600 13px/1.35 ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+      background:rgba(255,255,255,.78); border:1px solid var(--line); border-radius:999px;
+    }
+    main { max-width:var(--content); margin:0 auto; padding:0 22px 72px; }
+    .guide {
+      display:grid; grid-template-columns:1.25fr .75fr; gap:22px; margin:18px 0 34px;
+      padding:24px 26px; background:var(--surface); border:1px solid var(--line);
+      border-radius:16px; box-shadow:var(--shadow);
+    }
+    .guide h2 { margin:0 0 7px; font-size:18px; }
+    .guide p { margin:0; color:var(--muted); }
+    .rules { padding-left:18px; margin:0; color:var(--muted); font-size:14px; }
+    .rules li+li { margin-top:5px; }
+    .score-panel {
+      margin:0 0 30px; padding:24px 26px; color:#eef8f6;
+      background:linear-gradient(135deg,#123d3a,#176b63); border-radius:16px;
+      box-shadow:var(--shadow);
+    }
+    .score-top { display:flex; align-items:center; justify-content:space-between; gap:20px; }
+    .score-copy h2 { margin:0 0 5px; font-size:19px; }
+    .score-copy p { margin:0; color:#c8e2de; font-size:14px; }
+    .score-total {
+      min-width:116px; text-align:right;
+      font:700 13px/1.2 ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+    }
+    .score-total strong { font-size:34px; line-height:1; }
+    .score-actions { display:flex; flex-wrap:wrap; gap:9px; margin-top:18px; }
+    .score-actions button { color:#123d3a; background:#f3fbf9; border-color:transparent; }
+    .score-actions button.secondary {
+      color:#eef8f6; background:transparent; border-color:rgba(255,255,255,.38);
+    }
+    .score-result {
+      margin-top:14px; color:#d7ebe8;
+      font:500 13px/1.7 ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+    }
+    .breakdown { display:flex; flex-wrap:wrap; gap:8px; margin-top:9px; }
+    .breakdown span { padding:5px 9px; background:rgba(255,255,255,.1); border-radius:7px; }
+    .section { margin-top:42px; scroll-margin-top:78px; }
+    .section-head {
+      display:flex; align-items:end; justify-content:space-between; gap:18px;
+      margin-bottom:16px; padding-bottom:11px; border-bottom:2px solid var(--ink);
+    }
+    .section-head h2 { margin:0; font-size:clamp(23px,3vw,31px); line-height:1.25; }
+    .section-no {
+      display:inline-flex; align-items:center; justify-content:center; width:34px; height:34px;
+      margin-right:9px; color:var(--surface);
+      font:700 15px/1 ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+      vertical-align:4px; background:var(--accent); border-radius:50%;
+    }
+    .no-score {
+      padding:5px 10px; color:var(--muted);
+      font:600 12px/1.4 ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+      background:#f1f3f3; border-radius:999px;
+    }
+    .problem-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
+    .problem {
+      display:flex; flex-direction:column; min-width:0; padding:20px 21px;
+      background:rgba(255,255,255,.94); border:1px solid var(--line);
+      border-radius:13px; break-inside:avoid;
+    }
+    .problem.wide { grid-column:1/-1; }
+    .problem-top { display:flex; align-items:baseline; gap:10px; margin-bottom:7px; }
+    .num {
+      color:var(--accent-2);
+      font:800 13px/1.3 ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+      letter-spacing:.05em;
+    }
+    .question { margin:0; font-size:16px; line-height:1.9; }
+    .question p { margin:0; }
+    .question p+p { margin-top:7px; }
+    .display { overflow-x:auto; overflow-y:hidden; padding:3px 0; }
+    .quiz-widget {
+      margin-top:17px; padding:14px; background:#fbfcfb;
+      border:1px solid #dde5e6; border-radius:10px;
+    }
+    .quiz-widget-head {
+      display:flex; justify-content:space-between; gap:12px; margin-bottom:10px;
+      color:var(--muted);
+      font:600 12px/1.4 ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+    }
+    .quiz-points { color:var(--accent-2); }
+    .choice-list { display:grid; gap:7px; }
+    .choice-option {
+      display:flex; align-items:center; gap:9px; padding:7px 9px;
+      cursor:pointer; border-radius:7px;
+    }
+    .choice-option:hover { background:var(--accent-soft); }
+    .choice-option input { accent-color:var(--accent); }
+    .fill-answer {
+      width:100%; padding:10px 11px; color:var(--ink);
+      font:500 14px/1.5 "SFMono-Regular",Consolas,monospace;
+      background:#fff; border:1px solid #cbd6d7; border-radius:8px;
+    }
+    .fill-answer:focus { outline:2px solid rgba(23,107,99,.22); border-color:var(--accent); }
+    .answer-hint {
+      margin:7px 0 0; color:#88949a;
+      font:500 11px/1.5 ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+    }
+    .answer-feedback {
+      display:none; margin-top:9px; padding:7px 9px; font-size:13px; border-radius:7px;
+    }
+    .quiz-widget.is-correct { border-color:#7bb9a6; background:#f2faf6; }
+    .quiz-widget.is-wrong { border-color:#d8a095; background:#fff7f5; }
+    .quiz-widget.is-correct .answer-feedback,
+    .quiz-widget.is-wrong .answer-feedback,
+    .quiz-widget.is-blank .answer-feedback { display:block; }
+    .quiz-widget.is-correct .answer-feedback { color:#1c6e57; background:#e4f4ed; }
+    .quiz-widget.is-wrong .answer-feedback { color:#914734; background:#faeae6; }
+    .quiz-widget.is-blank .answer-feedback { color:#7a6a37; background:#faf4df; }
+    .problem.graded-correct { border-color:#89c0ae; }
+    .problem.graded-wrong { border-color:#ddb1a7; }
+    .work-space {
+      position:relative; min-height:230px; margin-top:18px; padding:16px;
+      background:repeating-linear-gradient(to bottom,transparent 0,transparent 31px,rgba(149,161,168,.24) 31px,rgba(149,161,168,.24) 32px);
+      border:1px dashed #c8d0d3; border-radius:10px;
+    }
+    .work-label {
+      position:absolute; top:-11px; left:12px; padding:0 6px; color:#8a949b;
+      font:600 11px/1.5 ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+      background:var(--surface); letter-spacing:.08em;
+    }
+    details.solution {
+      margin-top:15px; color:#3d4a53; font-size:14.5px; line-height:1.86;
+      border-top:1px solid #e5eaeb;
+    }
+    details.solution > summary {
+      width:fit-content; padding-top:10px; color:var(--accent);
+      font:700 12.5px/1.5 ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+      cursor:pointer; list-style:none; user-select:none;
+    }
+    details.solution > summary::-webkit-details-marker { display:none; }
+    details.solution > summary::before { display:inline-block; margin-right:5px; content:"＋"; }
+    details.solution[open] > summary::before { content:"−"; }
+    .answer {
+      padding:7px 13px 13px; margin-top:8px; background:#f7faf9;
+      border-left:3px solid #9bc7c0; border-radius:0 8px 8px 0;
+    }
+    .answer p { margin:5px 0; }
+    .answer .strategy {
+      margin:4px 0 9px; padding:8px 10px; color:#4c585f;
+      background:#eef4f3; border-radius:7px;
+    }
+    .answer .final {
+      margin-top:10px; padding:8px 11px; color:#204d47;
+      background:var(--accent-soft); border-radius:7px;
+    }
+    .footer {
+      max-width:var(--content); margin:0 auto; padding:24px 22px 46px;
+      color:#7d888f; text-align:center; border-top:1px solid var(--line);
+      font:500 12px/1.7 ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+    }
+    @media(max-width:760px) {
+      .toolbar { padding:10px 14px; }
+      .toolbar-title { display:none; }
+      .toolbar-actions { width:100%; justify-content:center; }
+      .toolbar-score { display:none; }
+      .hero { padding-top:45px; }
+      main { padding-inline:14px; }
+      .guide,.problem-grid { grid-template-columns:1fr; }
+      .problem.wide { grid-column:auto; }
+      .problem { padding:17px; }
+    }
+    @media print {
+      @page { size:A4; margin:13mm 12mm 14mm; }
+      :root { --content:100%; }
+      body { color:#000; background:#fff; font-size:10.5pt; line-height:1.6; }
+      .toolbar,.score-panel,.quiz-widget,.no-score { display:none !important; }
+      .hero { padding:0 0 12mm; }
+      h1 { font-size:24pt; }
+      main { padding:0; }
+      .guide { margin:0 0 8mm; box-shadow:none; }
+      .section { margin-top:8mm; }
+      .problem-grid { grid-template-columns:1fr; gap:5mm; }
+      .problem { padding:5mm; box-shadow:none; border-color:#c7c7c7; }
+      .work-space {
+        min-height:64mm;
+        background:repeating-linear-gradient(to bottom,transparent 0,transparent 8mm,#d7d7d7 8mm,#d7d7d7 8.2mm);
+      }
+      details.solution { display:none; }
+      body.show-solutions details.solution { display:block; }
+      body.show-solutions details.solution > summary { display:none; }
+      body.show-solutions .work-space { display:none; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="toolbar">
+    <div class="toolbar-title">高等数学 · 每日练习 005</div>
+    <div class="toolbar-actions">
+      <span class="toolbar-score" id="toolbarScore">总分 100</span>
+      <button type="button" id="toggleSolutions">展开全部解析</button>
+      <button type="button" id="printPage">打印 / 存为 PDF</button>
+    </div>
+  </nav>
+  <header class="hero">
+    <p class="eyebrow">Daily Mathematics · 005</p>
+    <h1>高等数学每日练习</h1>
+    <p class="subtitle">题目不附分类提示。整体难度按考研数学高分段与大学生数学竞赛（非数学专业）设置；计算题计分，证明题只保留作答区。</p>
+    <div class="meta">
+      <span>2026 年 12 月 8 日</span>
+      <span>35 道计分题</span>
+      <span>总分 100</span>
+      <span>5 道证明题不计分</span>
+    </div>
+  </header>
+  <main>
+    <aside class="guide">
+      <div>
+        <h2>使用说明</h2>
+        <p>选择题和填空题会保存于当前浏览器。提交后显示总分和各板块得分；证明题不参与计分。</p>
+      </div>
+      <ul class="rules">
+        <li>极限、导数、积分每题 3 分。</li>
+        <li>微分方程每题 2 分。</li>
+        <li>填空可输入数值或简单函数表达式。</li>
+      </ul>
+    </aside>
+    <section class="score-panel" aria-labelledby="scoreTitle">
+      <div class="score-top">
+        <div class="score-copy">
+          <h2 id="scoreTitle">计分练习</h2>
+          <p>共 35 道计分题：19 道选择、16 道填空。证明题不计分。</p>
+        </div>
+        <div class="score-total"><strong id="scoreValue">--</strong><span>/100</span></div>
+      </div>
+      <div class="score-actions">
+        <button type="button" id="submitQuiz">提交批改</button>
+        <button type="button" class="secondary" id="resetQuiz">重新作答</button>
+      </div>
+      <div class="score-result" id="scoreResult">尚未提交。当前已作答 0/35。</div>
+    </section>
+    <div id="exerciseContent"></div>
+  </main>
+  <footer class="footer">每日练习 005 · 2026-12-08 · 先独立完成，再展开解析</footer>
+
+  <script>
+    const PROBLEMS = [
+      {id:'L01',section:'L',mode:'fill',points:3,answers:['5/2','2.5'],display:'\\(5/2\\)',
+        statement:String.raw`\[
+          \lim_{x\to0}\frac{1-\cos x\cos2x}{x^2}
+        \]`,
+        strategy:'两个余弦都在 \(0\) 处取 \(1\)，收集各自的 \(x^2\) 修正项即可；无需展开更高阶。',
+        solution:String.raw`<p>\(\cos x=1-\frac{x^2}{2}+o(x^2)\)，\(\cos2x=1-2x^2+o(x^2)\)。</p>
+<p>乘积为 \(1-\frac52x^2+o(x^2)\)，分子因此为 \(\frac52x^2+o(x^2)\)。</p>
+<p class="final">原极限 \(=5/2\)。</p>`},
+      {id:'L02',section:'L',mode:'fill',points:3,answers:['1/2','0.5'],display:'\\(1/2\\)',
+        statement:String.raw`\[
+          \lim_{x\to0}\frac{\ln(1+x)-\sin x+\frac{x^2}{2}}{x^3}
+        \]`,
+        strategy:'两个函数展开到三阶。\(x\) 与 \(x^2\) 项由题设抵消，三阶系数决定结果。',
+        solution:String.raw`<p>\(\ln(1+x)=x-\frac{x^2}{2}+\frac{x^3}{3}+O(x^4)\)，\(\sin x=x-\frac{x^3}{6}+O(x^5)\)。</p>
+<p>相减后分子为 \(\frac{x^3}{2}+O(x^4)\)。</p>
+<p class="final">原极限 \(=1/2\)。</p>`},
+      {id:'L03',section:'L',mode:'choice',points:3,correct:1,display:'\\(1/3\\)',
+        options:['\\(-1/3\\)','\\(1/3\\)','\\(1/2\\)','\\(1\\)'],
+        statement:String.raw`\[
+          \lim_{x\to0}\frac{e^x\sin x-x-x^2}{x^3}
+        \]`,
+        strategy:'把 \(e^x\) 与 \(\sin x\) 的展开相乘，只保留到三阶；前两项用于抵消分母之前的主项。',
+        solution:String.raw`<p>\((1+x+\frac{x^2}{2}+\frac{x^3}{6}+O(x^4))(x-\frac{x^3}{6}+O(x^5))\) 的三阶展开为 \(x+x^2+\frac{x^3}{3}+O(x^4)\)。</p>
+<p>减去 \(x+x^2\) 后，分子为 \(x^3/3+O(x^4)\)。</p>
+<p class="final">原极限 \(=1/3\)。</p>`},
+      {id:'L04',section:'L',mode:'fill',points:3,answers:['3/2','1.5'],display:'\\(3/2\\)',
+        statement:String.raw`<p>设 \(x_1=1,\ x_{n+1}=\arctan x_n\)。求</p>\[
+          \lim_{n\to\infty}nx_n^2.
+        \]`,
+        strategy:'先用单调有界说明 \(x_n\to0\)，再把 \(1/x_n^2\) 的局部增量算出来，用 Cesàro 定理取平均。',
+        solution:String.raw`<p>当 \(x>0\) 时 \(\arctan x&lt;x\)，故 \(\{x_n\}\) 单调递减且趋于 \(0\)。</p>
+<p>又 \(\arctan x=x-\frac{x^3}{3}+O(x^5)\)，故
+\(x_{n+1}=x_n(1-\frac{x_n^2}{3}+o(x_n^2))\)。</p>
+<p>于是 \(\frac1{x_{n+1}^2}=\frac1{x_n^2}+\frac23+o(1)\)。由 Cesàro 定理，
+\(\frac1{n x_n^2}\to\frac23\)。</p>
+<p class="final">\(\lim nx_n^2=3/2\)。</p>`},
+      {id:'L05',section:'L',mode:'choice',points:3,correct:2,display:'\\(4\\)',
+        options:['\\(1\\)','\\(e\\)','\\(4\\)','\\(e^2\\)'],
+        statement:String.raw`\[
+          \lim_{n\to\infty}\sqrt[n]{\binom{2n}{n}}
+        \]`,
+        strategy:'取对数并利用中心二项式系数的阶乘结构，或使用 Stirling 公式；答案应是常数而非随 \(n\) 增长的幂。',
+        solution:String.raw`<p>令 \(a_n=\binom{2n}{n}^{1/n}\)。由 Stirling 公式，
+\(\binom{2n}{n}\sim\frac{4^n}{\sqrt{\pi n}}\)，所以
+\(\ln a_n\to\ln4\)。</p>
+<p class="final">原极限 \(=4\)。</p>`},
+      {id:'L06',section:'L',mode:'fill',points:3,answers:['-3/8','-0.375'],display:'\\(-3/8\\)',
+        statement:String.raw`\[
+          \lim_{n\to\infty}n\left[
+          \frac1n\sum_{k=1}^n\frac1{(1+k/n)^2}-\frac12
+          \right]
+        \]`,
+        strategy:'括号中是右端点 Riemann 和。乘以 \(n\) 后，要取一阶误差，即 \(\frac{f(1)-f(0)}{2n}\)。',
+        solution:String.raw`<p>取 \(f(x)=(1+x)^{-2}\)，\(\int_0^1f(x)dx=1/2\)。右端点求积的一阶误差为
+\(\frac{f(1)-f(0)}2=\frac{1/4-1}{2}=-\frac38\)。</p>
+<p class="final">原极限 \(=-3/8\)。</p>`},
+      {id:'L07',section:'L',mode:'choice',points:3,correct:1,display:'\\(e^2\\)',
+        options:['\\(e\\)','\\(e^2\\)','\\(e^{1/2}\\)','\\(1\\)'],
+        statement:String.raw`\[
+          \lim_{x\to0}(1+x^2)^{1/(1-\cos x)}
+        \]`,
+        strategy:'这是 \(1^\infty\) 型。取对数后，\(1-\cos x\sim x^2/2\)，而 \(\ln(1+x^2)\sim x^2\)。',
+        solution:String.raw`<p>取对数：
+\(\frac{\ln(1+x^2)}{1-\cos x}\sim\frac{x^2}{x^2/2}=2\)。</p>
+<p class="final">原极限 \(=e^2\)。</p>`},
+      {id:'L08',section:'L',mode:'fill',points:3,answers:['-1/10','-0.1'],display:'\\(-1/10\\)',
+        statement:String.raw`\[
+          \lim_{x\to0}\frac{\displaystyle\int_0^x(\cos t^2-1)dt}{x^5}
+        \]`,
+        strategy:'展开 \(\cos t^2\) 到 \(t^4\)。被积函数从 \(t^4\) 项开始，积分后得到 \(x^5\)。',
+        solution:String.raw`<p>\(\cos t^2-1=-\frac{t^4}{2}+O(t^8)\)，所以
+\(\int_0^x(\cos t^2-1)dt=-\frac{x^5}{10}+O(x^9)\)。</p>
+<p class="final">原极限 \(=-1/10\)。</p>`},
+      {id:'L09',section:'L',mode:'choice',points:3,correct:2,display:'\\(1/2\\)',
+        options:['\\(1\\)','\\(-1/2\\)','\\(1/2\\)','\\(2\\)'],
+        statement:String.raw`\[
+          \lim_{x\to0}\frac{\tan x-\sin x}{x^2\ln(1+x)}
+        \]`,
+        strategy:'分子使用 \(\tan x-\sin x\) 的首个三阶项，分母使用 \(\ln(1+x)\sim x\)。',
+        solution:String.raw`<p>\(\tan x-\sin x=\frac{x^3}{2}+O(x^5)\)，而 \(x^2\ln(1+x)=x^3+O(x^4)\)。</p>
+<p class="final">原极限 \(=1/2\)。</p>`},
+      {id:'L10',section:'L',mode:'choice',points:3,correct:1,display:'\\(\\sqrt e\\)',
+        options:['\\(e\\)','\\(\\sqrt e\\)','\\(e^{-1/2}\\)','\\(1\\)'],
+        statement:String.raw`\[
+          \lim_{n\to\infty}\left(\frac{n}{n+1}\right)^{n^2}e^n
+        \]`,
+        strategy:'把幂写成指数对数，利用 \(\ln(1+1/n)=1/n-1/(2n^2)+O(n^{-3})\)。',
+        solution:String.raw`<p>对数表达式为
+\(-n^2\ln(1+1/n)+n\to\frac12\)。</p>
+<p class="final">原极限 \(=e^{1/2}=\sqrt e\)。</p>`},
+
+      {id:'D01',section:'D',mode:'choice',points:3,correct:1,display:'\\(\\dfrac{2\\sin x\\cos x}{\\sqrt{1-\\sin^4x}}\\)',
+        options:['\\(\\dfrac{\\sin2x}{\\sqrt{1-\\sin^4x}}\\)','\\(\\dfrac{2\\sin x\\cos x}{\\sqrt{1-\\sin^4x}}\\)','\\(\\dfrac{2\\sin x}{\\sqrt{1-\\sin^2x}}\\)','\\(2\\cos2x\\)'],
+        statement:String.raw`<p>求 \(y=\arcsin(\sin^2x)\) 的导数。</p>`,
+        strategy:'直接使用反三角函数的链式法则，内层导数是 \(2\sin x\cos x=\sin2x\)。',
+        solution:String.raw`<p>\(y'=\frac{(\sin^2x)'}{\sqrt{1-\sin^4x}}
+=\frac{2\sin x\cos x}{\sqrt{1-\sin^4x}}\)。</p>`},
+      {id:'D02',section:'D',mode:'choice',points:3,correct:2,
+        display:'\\(\\displaystyle\\int_0^x\\arctan u\\,du+x\\arctan x\\)',
+        options:['\\(\\displaystyle\\int_0^x\\arctan u\\,du\\)','\\(\\displaystyle 2x\\arctan x\\)','\\(\\displaystyle\\int_0^x\\arctan u\\,du+x\\arctan x\\)','\\(\\displaystyle x\\arctan x\\)'],
+        statement:String.raw`<p>设 \(F(x)=\displaystyle\int_0^{x^2}\arctan\frac tx\,dt\ (x>0)\)，求 \(F'(x)\)。</p>`,
+        strategy:'先令 \(t=xu\)，把参数从被积函数中移出，得到 \(F=x\int_0^x\arctan u\,du\)，再用乘积法则。',
+        solution:String.raw`<p>令 \(t=xu\)，则
+\(F(x)=x\int_0^x\arctan u\,du\)。</p>
+<p class="final">\(F'(x)=\int_0^x\arctan u\,du+x\arctan x\)。</p>`},
+      {id:'D03',section:'D',mode:'fill',points:3,
+        answers:['2/(e^t(cos t-sin t)^2)','2/[e^t(cost-sint)^2]','2/(e^t(cost-sint)^2)'],
+        display:'\\(\\dfrac{2}{e^t(\\cos t-\\sin t)^2}\\)',
+        statement:String.raw`<p>设 \(x=e^t\cos t,\ y=e^t\sin t\)，求 \(\dfrac{d^2y}{dx^2}\)。</p>`,
+        strategy:'先求 \(dy/dx\)，指数因子会约掉；再求一次导后除以 \(dx/dt=e^t(\cos t-\sin t)\)。',
+        solution:String.raw`<p>\(\frac{dy}{dx}=\frac{\sin t+\cos t}{\cos t-\sin t}\)。</p>
+<p>对该式关于 \(t\) 求导得 \(\frac{2}{(\cos t-\sin t)^2}\)，再除以 \(dx/dt\)。</p>
+<p class="final">\(y''_{xx}=\dfrac{2}{e^t(\cos t-\sin t)^2}\)。</p>`},
+      {id:'D04',section:'D',mode:'choice',points:3,correct:0,
+        display:'\\((1+x^2)^{\\arctan x}\\left[\\dfrac{\\ln(1+x^2)}{1+x^2}+\\dfrac{2x\\arctan x}{1+x^2}\\right]\\)',
+        options:['\\((1+x^2)^{\\arctan x}\\left[\\dfrac{\\ln(1+x^2)}{1+x^2}+\\dfrac{2x\\arctan x}{1+x^2}\\right]\\)','\\((1+x^2)^{\\arctan x}\\left[\\dfrac{\\arctan x}{1+x^2}+\\dfrac{2x\\ln(1+x^2)}{1+x^2}\\right]\\)','\\((1+x^2)^{\\arctan x}\\dfrac{2x}{1+x^2}\\)','\\((1+x^2)^{\\arctan x}\\ln(1+x^2)\\)'],
+        statement:String.raw`<p>求 \(y=(1+x^2)^{\arctan x}\) 的导数。</p>`,
+        strategy:'先取对数，再分别对 \(\arctan x\ln(1+x^2)\) 使用乘积法则。',
+        solution:String.raw`<p>\(\frac{y'}y=\frac{\ln(1+x^2)}{1+x^2}
++\frac{2x\arctan x}{1+x^2}\)。</p>
+<p>再乘回 \(y=(1+x^2)^{\arctan x}\)，得到</p>
+<p class="final">\(y'=(1+x^2)^{\arctan x}
+\left[\frac{\ln(1+x^2)+2x\arctan x}{1+x^2}\right]\)。</p>`},
+      {id:'D05',section:'D',mode:'fill',points:3,
+        answers:['2(-1)^(n-3)(n-3)!/x^(n-2)','2(-1)^(n-3)(n-3)!x^(2-n)','2(-1)^(n-3)(n-3)!*x^(2-n)'],
+        display:'\\(2(-1)^{n-3}(n-3)!/x^{n-2}\\quad(n\\ge3)\\)',
+        statement:String.raw`<p>设 \(y=x^2\ln x\)，求 \(y^{(n)}\ (n\ge3)\)。</p>`,
+        strategy:'三阶以后 \(x^2\ln x\) 的导数形式稳定：三阶为 \(2/x\)，再每求一次导就乘一个负号和相应整数。',
+        solution:String.raw`<p>\(y'''=2/x\)。继续求导得</p>
+<p>\(y^{(n)}=2(-1)^{n-3}(n-3)!x^{2-n}\)。</p>`},
+      {id:'D06',section:'D',mode:'choice',points:3,correct:2,display:'\\(y\'(0)=-e^{-1},\ y\'\'(0)=e^{-2}\\)',
+        options:['\\(y\'(0)=-e^{-1},\ y\'\'(0)=0\\)','\\(y\'(0)=e^{-1},\ y\'\'(0)=e^{-2}\\)','\\(y\'(0)=-e^{-1},\ y\'\'(0)=e^{-2}\\)','\\(y\'(0)=-e,\ y\'\'(0)=e^2\\)'],
+        statement:String.raw`<p>由 \(e^y+xy=e\) 确定 \(y=y(x)\)。求 \(y'(0)\) 与 \(y''(0)\)。</p>`,
+        strategy:`定点为 \((0,1)\)。两次隐函数求导后立即代入，第二次求导包含 \(e^y(y')^2\)。`,
+        solution:String.raw`<p>\(e^yy'+y+xy'=0\)，代入得 \(y'(0)=-1/e\)。</p>
+<p>再求导：\(e^y(y')^2+e^yy''+2y'+xy''=0\)，代入得 \(y''(0)=e^{-2}\)。</p>`},
+      {id:'D07',section:'D',mode:'choice',points:3,correct:3,
+        display:'\\(\\dfrac1{1+x}e^{-x^2}-\\displaystyle\\int_0^x\\dfrac{t e^{-xt}}{1+t}dt\\)',
+        options:['\\(\\dfrac1{1+x}e^{-x^2}+\\displaystyle\\int_0^x\\dfrac{t e^{-xt}}{1+t}dt\\)','\\(\\displaystyle\\int_0^x\\dfrac{t e^{-xt}}{1+t}dt\\)','\\(e^{-x^2}\\)','\\(\\dfrac1{1+x}e^{-x^2}-\\displaystyle\\int_0^x\\dfrac{t e^{-xt}}{1+t}dt\\)'],
+        statement:String.raw`<p>设 \(F(x)=\displaystyle\int_0^x\frac{e^{-xt}}{1+t}dt\)，求 \(F'(x)\)。</p>`,
+        strategy:'使用 Leibniz 公式：上限边界项加上对参数 \(x\) 的偏导积分。偏导会带出 \(-t\)。',
+        solution:String.raw`<p>\(F'(x)=\left.\frac{e^{-xt}}{1+t}\right|_{t=x}
++\int_0^x\frac{\partial}{\partial x}\frac{e^{-xt}}{1+t}dt\)。</p>
+<p>即 \(\frac{e^{-x^2}}{1+x}-\int_0^x\frac{t e^{-xt}}{1+t}dt\)。</p>`},
+      {id:'D08',section:'D',mode:'fill',points:3,answers:['1,-2','1，-2'],display:'\\(g\'(0)=1,\\ g\'\'(0)=-2\\)',
+        statement:String.raw`<p>设 \(f(x)=x^3+x^2+x\)，\(g=f^{-1}\)。求 \(g'(0)\) 与 \(g''(0)\)。</p>`,
+        strategy:`由 \(f(0)=0\) 找到对应点。反函数一阶、二阶导数公式都按 \(f'(0)\) 的幂计算。`,
+        solution:String.raw`<p>\(f'(0)=1,\ f''(0)=2\)。因此
+\(g'(0)=1\)，且 \(g''(0)=-f''(0)/[f'(0)]^3=-2\)。</p>`},
+      {id:'D09',section:'D',mode:'choice',points:3,correct:0,
+        display:'\\(\\dfrac18[4^n\\cos(4x+\\frac{n\\pi}2)+4\\cdot2^n\\cos(2x+\\frac{n\\pi}2)]\\)',
+        options:['\\(\\dfrac18[4^n\\cos(4x+\\frac{n\\pi}2)+4\\cdot2^n\\cos(2x+\\frac{n\\pi}2)]\\)','\\(\\dfrac18[4^n\\sin(4x+\\frac{n\\pi}2)+4\\cdot2^n\\sin(2x+\\frac{n\\pi}2)]\\)','\\(\\dfrac14[4^n\\cos(4x)+2^n\\cos(2x)]\\)','\\(-\\dfrac18[4^n\\cos(4x+\\frac{n\\pi}2)-4\\cdot2^n\\cos(2x+\\frac{n\\pi}2)]\\)'],
+        statement:String.raw`<p>求 \(y=\cos^4x\) 的 \(n\) 阶导数。</p>`,
+        strategy:'降幂：\(\cos^4x=(\cos4x+4\cos2x+3)/8\)，然后用余弦的相位求导公式。',
+        solution:String.raw`<p>\(\cos^4x=\frac18\cos4x+\frac12\cos2x+\frac38\)。</p>
+<p>常数项高阶导数为零。由 \((\cos ax)^{(n)}=a^n\cos(ax+n\pi/2)\)，得到</p>
+<p class="final">\(y^{(n)}=\frac18\left[
+4^n\cos(4x+\frac{n\pi}{2})
++4\cdot2^n\cos(2x+\frac{n\pi}{2})\right]\)。</p>`},
+      {id:'D10',section:'D',mode:'fill',points:3,
+        answers:['2/(1+x^2)^2','2/(1+x²)^2'],display:'\\(\\dfrac2{(1+x^2)^2}\\)',
+        statement:String.raw`<p>设 \(y=x\arctan x\)，求 \(y''\)。</p>`,
+        strategy:'先求一阶导数，再对 \(x/(1+x^2)\) 使用商法则，化简即可。',
+        solution:String.raw`<p>\(y'=\arctan x+\frac{x}{1+x^2}\)。</p>
+<p>\(y''=\frac1{1+x^2}+\frac{1-x^2}{(1+x^2)^2}
+=\frac2{(1+x^2)^2}\)。</p>`},
+
+      {id:'I01',section:'I',mode:'fill',points:3,
+        answers:['pi/(2sqrt2)','π/(2√2)','π/(2sqrt2)'],display:'\\(\\dfrac{\\pi}{2\\sqrt2}\\)',
+        statement:String.raw`\[
+          \int_0^1\frac{x^2+1}{x^4+1}dx
+        \]`,
+        strategy:'分子、分母同除 \(x^2\)，令 \(u=x-1/x\)，分母变为 \(u^2+2\)。',
+        solution:String.raw`<p>\(I=\int_{-\infty}^0\frac{du}{u^2+2}
+=\frac1{\sqrt2}\arctan\frac{u}{\sqrt2}\big|_{-\infty}^0
+=\frac{\pi}{2\sqrt2}\)。</p>`},
+      {id:'I02',section:'I',mode:'choice',points:3,correct:0,display:'\\(\\dfrac\\pi8\\ln2\\)',
+        options:['\\(\\dfrac\\pi8\\ln2\\)','\\(\\dfrac\\pi4\\ln2\\)','\\(-\\dfrac\\pi8\\ln2\\)','\\(\\dfrac\\pi2\\)'],
+        statement:String.raw`\[
+          \int_0^1\frac{\arctan x}{1+x}dx
+        \]`,
+        strategy:'分部积分：把 \(1/(1+x)\) 积成 \(\ln(1+x)\)，剩下的积分正是经典值 \(\pi/8\ln2\)。',
+        solution:String.raw`<p>令 \(u=\arctan x,\ dv=dx/(1+x)\)：</p>
+<p>\(I=\frac\pi4\ln2-\int_0^1\frac{\ln(1+x)}{1+x^2}dx\)。</p>
+<p>而 \(\int_0^1\ln(1+x)/(1+x^2)dx=\pi/8\ln2\)，所以 \(I=\pi/8\ln2\)。</p>`},
+      {id:'I03',section:'I',mode:'fill',points:3,answers:['pi/sqrt3','π/√3','π/sqrt3'],display:'\\(\\dfrac\\pi{\\sqrt3}\\)',
+        statement:String.raw`\[
+          \int_0^\pi\frac{dx}{2+\cos x}
+        \]`,
+        strategy:'使用半角代换 \(t=\tan(x/2)\)，积分区间变为 \((0,\infty)\)，分母化成 \(t^2+3\)。',
+        solution:String.raw`<p>\(dx=\frac{2dt}{1+t^2}\)，\(\cos x=\frac{1-t^2}{1+t^2}\)，故</p>
+<p>\(I=2\int_0^\infty\frac{dt}{t^2+3}
+=\frac{\pi}{\sqrt3}\)。</p>`},
+      {id:'I04',section:'I',mode:'fill',points:3,
+        answers:['pi/4-ln2/2','π/4-1/2ln2','pi/4-0.5ln2'],display:'\\(\\dfrac\\pi4-\\dfrac12\\ln2\\)',
+        statement:String.raw`\[
+          \int_0^{\pi/4}x\sec^2x\,dx
+        \]`,
+        strategy:'直接分部积分，\(x\) 求导、\(\sec^2x\) 积分；边界项和 \(\tan x\) 积分都很简单。',
+        solution:String.raw`<p>\(I=[x\tan x]_0^{\pi/4}-\int_0^{\pi/4}\tan x\,dx
+=\frac\pi4+\ln(\cos\frac\pi4)\)。</p>
+<p>故 \(I=\pi/4-\frac12\ln2\)。</p>`},
+      {id:'I05',section:'I',mode:'choice',points:3,correct:1,display:'\\(e-2\\)',
+        options:['\\(e-1\\)','\\(e-2\\)','\\(e/2\\)','\\(2-e\\)'],
+        statement:String.raw`\[
+          \int_0^1x^2e^xdx
+        \]`,
+        strategy:'连续分部积分两次，二阶多项式求导两次归零。',
+        solution:String.raw`<p>\(\int x^2e^xdx=(x^2-2x+2)e^x\)。代入 \(0,1\) 得</p>
+<p>\(I=e-2\)。</p>`},
+      {id:'I06',section:'I',mode:'fill',points:3,answers:['0'],display:'\\(0\\)',
+        statement:String.raw`\[
+          \int_0^\infty\frac{x\ln x}{1+x^4}dx
+        \]`,
+        strategy:'令 \(u=x^2\)，积分变为 \(\ln u/(1+u^2)\) 型。使用 \(u\mapsto1/u\) 可证明该积分与其相反数相等。',
+        solution:String.raw`<p>令 \(u=x^2\)，\(x\,dx=du/2\)，\(\ln x=\frac12\ln u\)：</p>
+<p>\(I=\frac14\int_0^\infty\frac{\ln u}{1+u^2}du\)。</p>
+<p>由倒数换元，后一积分为零，所以 \(I=0\)。</p>`},
+      {id:'I07',section:'I',mode:'fill',points:3,answers:['1/2-ln2/2','1/2-1/2ln2'],display:'\\(\\dfrac12-\\dfrac12\\ln2\\)',
+        statement:String.raw`\[
+          \int_0^1\frac{\ln(1+x)}{(1+x)^2}dx
+        \]`,
+        strategy:'令 \(u=1+x\)，再用分部积分。分母平方使它容易作为 \(dv\)。',
+        solution:String.raw`<p>\(I=\int_1^2\frac{\ln u}{u^2}du
+=[-\frac{\ln u}{u}]_1^2+\int_1^2u^{-2}du\)。</p>
+<p>\(=-\frac12\ln2+\frac12\)。</p>`},
+      {id:'I08',section:'I',mode:'choice',points:3,correct:2,display:'\\(2-\\dfrac{\\pi^2}{6}\\)',
+        options:['\\(2+\\dfrac{\\pi^2}{6}\\)','\\(1-\\dfrac{\\pi^2}{12}\\)','\\(2-\\dfrac{\\pi^2}{6}\\)','\\(0\\)'],
+        statement:String.raw`\[
+          \int_0^1\ln x\ln(1-x)dx
+        \]`,
+        strategy:'展开 \(\ln(1-x)\)，并利用 \(\int_0^1x^n\ln x\,dx=-1/(n+1)^2\)，最后化成 \(\zeta(2)\)。',
+        solution:String.raw`<p>\(\ln(1-x)=-\sum_{n=1}^\infty x^n/n\)，所以</p>
+<p>\(I=\sum_{n=1}^\infty\frac1n\int_0^1x^n(-\ln x)dx
+=\sum_{n=1}^\infty\frac1{n(n+1)^2}\)。</p>
+<p>分解并求和可得 \(I=2-\pi^2/6\)。</p>`},
+      {id:'I09',section:'I',mode:'choice',points:3,correct:1,display:'\\(1/2\\)',
+        options:['\\(1\\)','\\(1/2\\)','\\(\\pi/4\\)','\\(0\\)'],
+        statement:String.raw`\[
+          \int_0^\infty e^{-x}\sin x\,dx
+        \]`,
+        strategy:'两次分部积分得到循环积分，或直接使用拉普拉斯变换公式。',
+        solution:String.raw`<p>令 \(I=\int_0^\infty e^{-x}\sin xdx\)。两次分部积分后得
+\(I=1-I\)。</p>
+<p>故 \(I=1/2\)。</p>`},
+      {id:'I10',section:'I',mode:'choice',points:3,correct:0,
+        display:'\\(\\dfrac{\\sqrt2}{2}\\ln(1+\\sqrt2)\\)',
+        options:['\\(\\dfrac{\\sqrt2}{2}\\ln(1+\\sqrt2)\\)','\\(\\sqrt2\\ln(1+\\sqrt2)\\)','\\(\\dfrac\\pi4\\)','\\(\\dfrac12\\)'],
+        statement:String.raw`\[
+          \int_0^{\pi/2}\frac{\sin^2x}{\sin x+\cos x}dx
+        \]`,
+        strategy:'作 \(x\mapsto\pi/2-x\)，正弦平方与余弦平方的同型积分相等。两式相加后分子变成 \(1\)。',
+        solution:String.raw`<p>设所求为 \(I\)。由对称性，余弦平方的同型积分也等于 \(I\)，故</p>
+<p>\(2I=\int_0^{\pi/2}\frac{dx}{\sin x+\cos x}
+=\sqrt2\ln(1+\sqrt2)\)。</p>
+<p>所以 \(I=\frac{\sqrt2}{2}\ln(1+\sqrt2)\)。</p>`},
+
+      {id:'O01',section:'O',mode:'choice',points:2,correct:0,display:'\\(y=x\\)',
+        options:['\\(y=x\\)','\\(y=e^x\\)','\\(y=\\ln(1+x)\\)','\\(y=\\sin x\\)'],
+        statement:String.raw`\[
+          y'=e^{x-y},\qquad y(0)=0.
+        \]`,
+        strategy:'分离变量：\(e^y\,dy=e^x\,dx\)。初值会消去积分常数。',
+        solution:String.raw`<p>积分得 \(e^y=e^x+C\)。由 \(y(0)=0\)，得 \(1=1+C\)，所以 \(C=0\)。</p>
+<p>故 \(y=x\)。</p>`},
+      {id:'O02',section:'O',mode:'fill',points:2,
+        answers:['(1+x)(x+C)','(1+x)(c+x)'],display:'\\(y=(1+x)(x+C)\\)',
+        statement:String.raw`\[
+          y'-\frac{y}{1+x}=1+x.
+        \]`,
+        strategy:`标准一阶线性方程。积分因子为 \(1/(1+x)\)，左端变为 \((y/(1+x))'\)。`,
+        solution:String.raw`<p>两边除以 \(1+x\)，得
+\(\left(\frac{y}{1+x}\right)'=1\)。</p>
+<p>所以 \(y=(1+x)(x+C)\)。</p>`},
+      {id:'O03',section:'O',mode:'choice',points:2,correct:1,
+        display:'\\(x v\'=\\frac{1-2v-v^2}{1+v}\\)',
+        options:['\\(x v\'=\\frac{1-v^2}{1+v}\\)','\\(x v\'=\\frac{1-2v-v^2}{1+v}\\)','\\(x v\'=v^2-v\\)','\\(x v\'=\\frac{1+v^2}{1-v}\\)'],
+        statement:String.raw`<p>设 \(y=xv(x)\)。将方程 \(y'=\dfrac{x-y}{x+y}\) 化为关于 \(v\) 的方程。</p>`,
+        strategy:`代入 \(y=xv,\ y'=v+xv'\)，右侧变为 \((1-v)/(1+v)\)，再减去 \(v\)。`,
+        solution:String.raw`<p>\(v+xv'=\frac{1-v}{1+v}\)，所以</p>
+<p>\(xv'=\frac{1-v-v-v^2}{1+v}
+=\frac{1-2v-v^2}{1+v}\)。</p>`},
+      {id:'O04',section:'O',mode:'choice',points:2,correct:1,
+        display:'\\(y=x(\\ln(-x)-1),\\ x&lt;0\\)',
+        options:['\\(y=-x(1+\\ln(-x))\\)','\\(y=x(\\ln(-x)-1)\\)','\\(y=x(1-\\ln x)\\)','\\(y=-x\\)'],
+        statement:String.raw`<p>求方程的通解及除通解外的奇解：</p>\[
+          y=xy'+e^{y'}.
+        \]`,
+        strategy:`这是 Clairaut 方程。令 \(p=y'\)，求导后分为 \(p'=0\) 的通解和 \(x=-e^p\) 的奇解。`,
+        solution:String.raw`<p>通解 \(y=Cx+e^C\)。奇解参数式为 \(x=-e^p,\ y=(1-p)e^p\)。</p>
+<p>消去 \(p=\ln(-x)\)，得 \(y=x(\ln(-x)-1),\ x&lt;0\)。</p>`},
+      {id:'O05',section:'O',mode:'fill',points:2,
+        answers:['(1/4+x/2)e^x+3/4e^(-x)','(1/4+x/2)e^x+3/4e^-x','(1/4+x/2)e^x+0.75e^-x'],
+        display:'\\(y=(\\frac14+\\frac x2)e^x+\\frac34e^{-x}\\)',
+        statement:String.raw`\[
+          y''-y=e^x,\qquad y(0)=1,\quad y'(0)=0.
+        \]`,
+        strategy:'齐次方程有两特征根 \(\pm1\)，右端 \(e^x\) 与齐次解共振，因此特解应设 \(\frac x2e^x\)。',
+        solution:String.raw`<p>设 \(y=C_1e^x+C_2e^{-x}+\frac x2e^x\)。</p>
+<p>由两个初值解得 \(C_1=1/4,\ C_2=3/4\)。</p>
+<p class="final">\(y=(\frac14+\frac x2)e^x+\frac34e^{-x}\)。</p>`},
+
+      {id:'P01',section:'P',mode:'proof',points:0,
+        statement:String.raw`<p>设 \(f\) 在 \([0,1]\) 上连续，在 \((0,1)\) 内可导，且 \(f(0)=0,\ f(1)=1\)。证明存在 \(\xi\in(0,1)\)，使</p>\[
+          f'(\xi)=2\xi.
+        \]`,
+        strategy:'构造 \(g(x)=f(x)-x^2\)。两个端点的函数值相等，因此可以应用 Rolle 定理。',
+        solution:String.raw`<p>令 \(g(x)=f(x)-x^2\)。则 \(g\) 在 \([0,1]\) 上连续、在 \((0,1)\) 内可导，并且</p>
+<p>\(g(0)=0=f(1)-1=g(1)\)。</p>
+<p>由 Rolle 定理，存在 \(\xi\in(0,1)\)，使 \(g'(\xi)=0\)，即 \(f'(\xi)=2\xi\)。</p>`},
+      {id:'P02',section:'P',mode:'proof',points:0,
+        statement:String.raw`<p>设 \(f\) 在 \([a,b]\) 上连续，在 \((a,b)\) 内可导，\(f(a)=f(b)=0\)，且 \(f\) 不恒为零。证明存在两个不同的点 \(\xi,\eta\in(a,b)\)，使 \(f'(\xi)f'(\eta)&lt;0\)。</p>`,
+        strategy:'在区间内部找到一个非零函数值，左右两段使用 Lagrange 中值定理，所得割线斜率符号相反。',
+        solution:String.raw`<p>存在 \(c\in(a,b)\) 使 \(f(c)\ne0\)。不妨设 \(f(c)>0\)。</p>
+<p>由 Lagrange 中值定理，存在 \(\xi\in(a,c),\eta\in(c,b)\)，满足</p>
+<p>\(f'(\xi)=\frac{f(c)}{c-a}>0,\qquad f'(\eta)=-\frac{f(c)}{b-c}&lt;0\)。</p>
+<p>因此 \(f'(\xi)f'(\eta)&lt;0\)。若 \(f(c)&lt;0\)，两个符号同时反转，结论不变。</p>`},
+      {id:'P03',section:'P',mode:'proof',points:0,
+        statement:String.raw`<p>设 \(f\) 在 \([a,b]\) 上可导且为凸函数。证明 Hermite–Hadamard 不等式：</p>\[
+          f\left(\frac{a+b}{2}\right)
+          \le\frac1{b-a}\int_a^bf(x)dx
+          \le\frac{f(a)+f(b)}2.
+        \]`,
+        strategy:'左边用凸函数在中点处的支撑直线，积分后一次项为零；右边用凸性的两点加权定义，再对参数积分。',
+        solution:String.raw`<p>令 \(m=(a+b)/2\)。凸函数在 \(m\) 处有支撑直线：
+\(f(x)\ge f(m)+f'(m)(x-m)\)。积分后 \(\int_a^b(x-m)dx=0\)，得到左不等式。</p>
+<p>另一方面，对 \(t\in[0,1]\)，
+\(f((1-t)a+tb)\le(1-t)f(a)+tf(b)\)。对 \(t\) 积分并换元 \(x=(1-t)a+tb\)，得到右不等式。</p>`},
+      {id:'P04',section:'P',mode:'proof',points:0,
+        statement:String.raw`<p>设 \(f\) 在 \([0,1]\) 上连续。证明</p>\[
+          \lim_{n\to\infty}n\int_0^1x^nf(x)dx=f(1).
+        \]`,
+        strategy:'\(x^n\) 的质量集中到 \(x=1\)。先减去 \(f(1)\)，再把积分在远离 \(1\) 与靠近 \(1\) 的两段分别控制。',
+        solution:String.raw`<p>注意 \(n\int_0^1x^ndx\to1\)。对任意 \(\varepsilon>0\)，由连续性取 \(\delta>0\)，使 \(1-\delta\le x\le1\) 时 \(|f(x)-f(1)|<\varepsilon\)。</p>
+<p>在 \([0,1-\delta]\) 上，积分不超过 \(2Mn(1-\delta)^n\to0\)；在 \([1-\delta,1]\) 上，不超过 \(\varepsilon\cdot n/(n+1)\)。令 \(n\to\infty\)，再由 \(\varepsilon\) 任意即可。</p>`},
+      {id:'P05',section:'P',mode:'proof',points:0,
+        statement:String.raw`<p>设 \(f:[0,1]\to[0,1]\) 可导，且 \(|f'(x)|\le1/2\)。证明 \(f\) 在 \([0,1]\) 上有且仅有一个不动点。</p>`,
+        strategy:'存在性用零点定理作用于 \(h(x)=f(x)-x\)；唯一性用 Lagrange 中值定理把两不动点的距离压到自身的 \(1/2\)。',
+        solution:String.raw`<p>令 \(h(x)=f(x)-x\)。则 \(h(0)\ge0,\ h(1)\le0\)，由零点定理存在 \(c\) 使 \(h(c)=0\)。</p>
+<p>若 \(x\ne y\) 都是不动点，则
+\(|x-y|=|f(x)-f(y)|=|f'(\xi)||x-y|\le\frac12|x-y|\)，矛盾。故不动点唯一。</p>`}
+    ];
+
+    const sections = [
+      {key:'L',title:'极限计算',no:'一'},
+      {key:'D',title:'导数计算',no:'二'},
+      {key:'I',title:'积分计算',no:'三'},
+      {key:'O',title:'微分方程',no:'四'},
+      {key:'P',title:'微积分定理证明',no:'五'}
+    ];
+
+    const problemById = new Map(PROBLEMS.map((problem) => [problem.id, problem]));
+
+    function renderCard(problem) {
+      const proofClass = problem.mode === 'proof' ? ' wide' : '';
+      const workspace = problem.mode === 'proof'
+        ? `<div class="work-space" role="textbox" aria-label="${problem.id} 证明作答区"><span class="work-label">证明作答区</span></div>`
+        : '';
+      return `<article class="problem${proofClass}" data-quiz-id="${problem.id}">
+        <div class="problem-top"><span class="num">${problem.id}</span></div>
+        <div class="question">${problem.statement}</div>
+        ${workspace}
+        <details class="solution"><summary>查看解析</summary><div class="answer">
+          <p class="strategy"><strong>思路与技巧：</strong>${problem.strategy}</p>
+          ${problem.solution}
+        </div></details>
+      </article>`;
+    }
+
+    function renderPage() {
+      const host = document.getElementById('exerciseContent');
+      host.innerHTML = sections.map((section) => {
+        const items = PROBLEMS.filter((problem) => problem.section === section.key);
+        const badge = section.key === 'P' ? '<span class="no-score">不计分</span>' : '';
+        return `<section class="section" id="section-${section.key}">
+          <div class="section-head"><h2><span class="section-no">${section.no}</span>${section.title}</h2>${badge}</div>
+          <div class="problem-grid">${items.map(renderCard).join('')}</div>
+        </section>`;
+      }).join('');
+    }
+
+    function widgetMarkup(problem) {
+      if (problem.mode === 'proof') return '';
+      const title = problem.mode === 'choice' ? '选择题' : '填空题';
+      const body = problem.mode === 'choice'
+        ? `<div class="choice-list">${problem.options.map((option, index) =>
+            `<label class="choice-option"><input type="radio" name="q-${problem.id}" value="${index}"><span>${option}</span></label>`
+          ).join('')}</div>`
+        : `<input class="fill-answer" type="text" data-quiz-id="${problem.id}" autocomplete="off" placeholder="请输入结果，例如 3/2、pi/2 或 sqrt(2)"><p class="answer-hint">使用普通文本或简单函数表达即可。</p>`;
+      return `<div class="quiz-widget" data-quiz-id="${problem.id}">
+        <div class="quiz-widget-head"><span>${title}</span><span class="quiz-points">${problem.points} 分</span></div>
+        ${body}<div class="answer-feedback"></div>
+      </div>`;
+    }
+
+    function initQuiz() {
+      for (const problem of PROBLEMS) {
+        if (problem.mode === 'proof') continue;
+        const card = document.querySelector(`article[data-quiz-id="${problem.id}"]`);
+        const details = card.querySelector('details.solution');
+        const holder = document.createElement('div');
+        holder.innerHTML = widgetMarkup(problem);
+        card.insertBefore(holder.firstElementChild, details);
+      }
+
+      const STORAGE_KEY = 'math-quiz-005-2026-12-08-v1';
+      const state = {answers:{}, submitted:false, score:null};
+      try { Object.assign(state, JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}')); } catch (_) {}
+      const quiz = PROBLEMS.filter((problem) => problem.mode !== 'proof');
+      const widgets = new Map(quiz.map((problem) => [problem.id, document.querySelector(`.quiz-widget[data-quiz-id="${problem.id}"]`)]));
+
+      const normalize = (value) => String(value).toLowerCase()
+        .replace(/[−–—]/g,'-').replace(/π/g,'pi').replace(/√/g,'sqrt')
+        .replace(/²/g,'^2').replace(/\s+/g,'').replace(/\\/g,'')
+        .replace(/[{}]/g,'').replace(/\$/g,'');
+
+      const getAnswer = (problem) => {
+        if (problem.mode === 'choice') {
+          const checked = document.querySelector(`input[name="q-${problem.id}"]:checked`);
+          return checked ? Number(checked.value) : null;
+        }
+        return document.querySelector(`input[data-quiz-id="${problem.id}"]`)?.value.trim() ?? '';
+      };
+      const answered = (problem) => problem.mode === 'choice' ? getAnswer(problem) !== null : getAnswer(problem) !== '';
+      const correct = (problem) => {
+        const answer = getAnswer(problem);
+        return problem.mode === 'choice'
+          ? answer === problem.correct
+          : problem.answers.some((candidate) => normalize(candidate) === normalize(answer));
+      };
+      const save = () => { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (_) {} };
+      const progress = () => {
+        const count = quiz.filter(answered).length;
+        if (!state.submitted) document.getElementById('scoreResult').textContent = `尚未提交。当前已作答 ${count}/35。`;
+      };
+      const clear = () => {
+        widgets.forEach((widget) => {
+          widget.classList.remove('is-correct','is-wrong','is-blank');
+          widget.querySelector('.answer-feedback').innerHTML = '';
+        });
+        document.querySelectorAll('.problem').forEach((card) => card.classList.remove('graded-correct','graded-wrong'));
+      };
+      const invalidate = () => {
+        if (state.submitted) {
+          state.submitted = false; state.score = null; clear();
+          document.getElementById('scoreValue').textContent = '--';
+          document.getElementById('toolbarScore').textContent = '总分 100';
+        }
+        progress();
+      };
+      const grade = (persist = true) => {
+        clear();
+        const totals = {L:0,D:0,I:0,O:0};
+        let score = 0, correctCount = 0, answeredCount = 0;
+        for (const problem of quiz) {
+          const widget = widgets.get(problem.id);
+          const didAnswer = answered(problem);
+          if (didAnswer) answeredCount += 1;
+          if (didAnswer && correct(problem)) {
+            score += problem.points; totals[problem.section] += problem.points; correctCount += 1;
+            widget.classList.add('is-correct');
+            widget.closest('.problem').classList.add('graded-correct');
+            widget.querySelector('.answer-feedback').innerHTML = `回答正确，获得 ${problem.points} 分。`;
+          } else {
+            widget.classList.add(didAnswer ? 'is-wrong' : 'is-blank');
+            widget.closest('.problem').classList.add('graded-wrong');
+            widget.querySelector('.answer-feedback').innerHTML = `${didAnswer ? '回答错误' : '未作答'}，正确答案：${problem.display}`;
+          }
+        }
+        state.submitted = true; state.score = score;
+        document.getElementById('scoreValue').textContent = String(score);
+        document.getElementById('toolbarScore').textContent = `得分 ${score}/100`;
+        document.getElementById('scoreResult').innerHTML =
+          `得分 <strong>${score}/100</strong>，答对 ${correctCount}/35，已作答 ${answeredCount}/35。` +
+          `<div class="breakdown"><span>极限 ${totals.L}/30</span><span>导数 ${totals.D}/30</span>` +
+          `<span>积分 ${totals.I}/30</span><span>微分方程 ${totals.O}/10</span></div>`;
+        if (persist) save();
+        if (window.MathJax?.typesetPromise) {
+          MathJax.typesetPromise([...widgets.values()].map((node) => node.querySelector('.answer-feedback'))).catch(() => {});
+        }
+      };
+
+      for (const problem of quiz) {
+        const saved = state.answers?.[problem.id];
+        if (saved === undefined) continue;
+        if (problem.mode === 'choice') {
+          const radio = document.querySelector(`input[name="q-${problem.id}"][value="${saved}"]`);
+          if (radio) radio.checked = true;
+        } else {
+          const input = document.querySelector(`input[data-quiz-id="${problem.id}"]`);
+          if (input) input.value = saved;
+        }
+      }
+      const remember = (problem) => {
+        state.answers[problem.id] = getAnswer(problem);
+        save(); invalidate();
+      };
+      for (const problem of quiz) {
+        if (problem.mode === 'choice') {
+          document.querySelectorAll(`input[name="q-${problem.id}"]`).forEach((radio) =>
+            radio.addEventListener('change', () => remember(problem)));
+        } else {
+          document.querySelector(`input[data-quiz-id="${problem.id}"]`)?.addEventListener('input', () => remember(problem));
+        }
+      }
+      document.getElementById('submitQuiz').addEventListener('click', () => {
+        state.answers = Object.fromEntries(quiz.map((problem) => [problem.id, getAnswer(problem)]));
+        grade(true);
+        document.querySelector('.score-panel')?.scrollIntoView?.({behavior:'smooth',block:'start'});
+      });
+      document.getElementById('resetQuiz').addEventListener('click', () => {
+        try { localStorage.removeItem(STORAGE_KEY); } catch (_) {}
+        location.reload();
+      });
+      if (state.submitted && state.answers) grade(false); else progress();
+    }
+
+    function initSolutions() {
+      const toggle = document.getElementById('toggleSolutions');
+      const printButton = document.getElementById('printPage');
+      const solutions = Array.from(document.querySelectorAll('details.solution'));
+      const sync = () => {
+        toggle.textContent = solutions.every((item) => item.open) ? '收起全部解析' : '展开全部解析';
+      };
+      toggle.addEventListener('click', () => {
+        const openAll = !solutions.every((item) => item.open);
+        solutions.forEach((item) => { item.open = openAll; });
+        sync();
+      });
+      solutions.forEach((item) => item.addEventListener('toggle', sync));
+      sync();
+      printButton.addEventListener('click', () => {
+        const withSolutions = solutions.some((item) => item.open);
+        if (withSolutions) solutions.forEach((item) => { item.open = true; });
+        document.body.classList.toggle('show-solutions', withSolutions);
+        window.print();
+        window.setTimeout(() => document.body.classList.remove('show-solutions'), 500);
+      });
+    }
+
+    renderPage();
+    initQuiz();
+    initSolutions();
+    window.addEventListener('load', () => {
+      if (window.MathJax?.typesetPromise) {
+        MathJax.typesetPromise([document.body]).catch(() => {});
+      }
+    });
+  </script>
+</body>
+</html>
