@@ -47,6 +47,13 @@ node scripts/generate-paper.mjs --date YYYY-MM-DD --force
 - 组卷脚本还会对题干生成规范化指纹，阻止同一题干换 ID 后再次进入试卷。
 - 如果某个板块的可用题量不足，脚本会停止并报告还需要补充的题数。
 
+## 难度校准
+
+- `/Users/dolbydot/dot-mono/math/target/instructions.md` 用于确定考试范围、题型和分值结构，不单独作为难度基准。
+- `/Users/dolbydot/dot-mono/math/target/` 中用户提供的全部 PDF 都是难度样本。
+- 扩充题库前应先查看参考 PDF 的题目分布、运算深度、综合程度和解答题长度。
+- 后续新增 PDF 时，默认继续保留旧参考卷，以整个参考集共同校准难度并避免题目重复。
+
 ## 题目格式
 
 每题至少包含：
