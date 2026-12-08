@@ -50,36 +50,11 @@
     }
   }
 
-  function renderCover(paper) {
-    return `<section class="paper-sheet cover-sheet" aria-label="试卷封面">
-      <div class="cover-topline">
-        <span>全国硕士研究生招生考试模拟试卷</span>
-        <span>数学（三）· 模拟题</span>
-      </div>
-      <div class="secrecy">绝密 ★ 启用前</div>
-      <table class="candidate-grid" aria-label="考生信息">
-        <tr><td>考生姓名</td><td></td></tr>
-        <tr><td>考生编号</td><td></td></tr>
-      </table>
-      <div class="cover-title">全国硕士研究生招生考试</div>
-      <div class="cover-subtitle">数学（三）模拟试题</div>
-      <div class="cover-code">（科目代码：303）· ${escapeHtml(paper.id)}</div>
-      <div class="notice-title">考生注意事项</div>
-      <div class="cover-rule"></div>
-      <ol class="exam-notice">
-        <li>考试时间为 180 分钟，满分 150 分。</li>
-        <li>选择题和填空题的答案请填写在答题区域；解答题须写出必要的文字说明、证明过程或演算步骤。</li>
-        <li>试卷内容涵盖微积分、线性代数和概率论与数理统计。</li>
-        <li>本页为模拟练习，不涉及真实考试身份信息。</li>
-      </ol>
-      <table class="score-table">
-        <thead><tr><th>题型</th><th>选择题</th><th>填空题</th><th>解答题</th></tr></thead>
-        <tbody>
-          <tr><td>分值</td><td>50 分</td><td>30 分</td><td>70 分</td></tr>
-          <tr><td>自测分</td><td></td><td></td><td></td></tr>
-        </tbody>
-      </table>
-    </section>`;
+  function renderSheetHeader(paper) {
+    return `<div class="sheet-header">
+      <span>全国硕士研究生招生考试模拟试卷</span>
+      <span>数学（三）· ${escapeHtml(paper.id)}</span>
+    </div>`;
   }
 
   function renderChoiceOptions(options) {
@@ -96,12 +71,29 @@
     const quick = question.solution.quick
       ? `<div class="solution-label">快捷方法</div><div class="quick-note">${question.solution.quick}</div>`
       : "";
-    return `<section class="answer-panel" aria-label="第${number}题参考答案">
-      <h4>参考答案</h4>
+    return `<article class="answer-entry" aria-label="第${number}题参考答案">
+      <h4>第 ${number} 题 · 参考答案</h4>
+      <div class="answer-question">${question.stem}</div>
       <div class="answer-value"><strong>答案：</strong>${answerText}</div>
       <div class="solution-label">通用解法</div>
       ${general}
       ${quick}
+    </article>`;
+  }
+
+  function renderAnswers(paper) {
+    let number = 0;
+    const answers = paper.sections.map((section) => {
+      const heading = `<h2>${sectionLabels[section.id]}、${section.title}</h2>`;
+      const items = section.questions.map((question) => {
+        number += 1;
+        return renderAnswer(question, number);
+      }).join("");
+      return heading + items;
+    }).join("");
+    return `<section class="answer-archive" id="answerArchive" aria-label="参考答案与解析">
+      <header><p>REFERENCE SOLUTIONS</p><h1>参考答案与详细解析</h1><span>${escapeHtml(paper.id)} · 共 ${number} 题</span></header>
+      ${answers}
     </section>`;
   }
 
@@ -112,27 +104,62 @@
         ? '<div class="fill-line"><span>答：</span></div>'
         : "";
     const options = question.type === "choice" ? renderChoiceOptions(question.options) : "";
-    return `<article class="question" id="question-${number}">
+    return `<article class="question question-${question.type}" id="question-${number}">
       <div class="question-stem"><strong>（${number}）</strong> ${question.stem}</div>
       ${options}
       ${answerSpace}
-      ${renderAnswer(question, number)}
     </article>`;
   }
 
-  function renderExamBody(paper) {
-    let number = 0;
-    return paper.sections.map((section) => {
-      const questions = section.questions.map((question) => {
-        number += 1;
-        return renderQuestion(question, number);
+  function renderSectionHeading(section) {
+    return `<h2 class="section-heading" id="section-${section.id}">${sectionLabels[section.id]}、${section.title}</h2>
+      <p class="section-instructions">${escapeHtml(section.instructions)}</p>`;
+  }
+
+  function renderPage(paper, page, number) {
+    const parts = page.parts.map((part) => {
+      const heading = part.withHeading ? renderSectionHeading(part.section) : "";
+      const questions = part.questions.map((question) => {
+        number.value += 1;
+        return renderQuestion(question, number.value);
       }).join("");
-      return `<section class="section-block" id="section-${section.id}">
-        <h2 class="section-heading">${sectionLabels[section.id]}、${section.title}</h2>
-        <p class="section-instructions">${escapeHtml(section.instructions)}</p>
-        ${questions}
-      </section>`;
+      return heading + questions;
     }).join("");
+    const title = page.showTitle
+      ? '<h1 class="exam-kicker">全国硕士研究生招生考试数学（三）模拟试题</h1>'
+      : "";
+    return `<section class="paper-sheet exam-sheet" data-page="${page.index}" aria-label="试卷第${page.index}页">
+      ${renderSheetHeader(paper)}
+      ${title}
+      ${parts}
+      <div class="page-footer">模拟试卷 · ${escapeHtml(paper.id)} · 第 ${page.index} / 4 页</div>
+    </section>`;
+  }
+
+  function renderExamPages(paper) {
+    const [choice, fill, solution] = paper.sections;
+    const pages = [
+      {index: 1, showTitle: true, parts: [
+        {section: choice, questions: choice.questions.slice(0, 5), withHeading: true}
+      ]},
+      {index: 2, showTitle: false, parts: [
+        {section: choice, questions: choice.questions.slice(5, 10), withHeading: false},
+        {section: fill, questions: fill.questions.slice(0, 1), withHeading: true}
+      ]},
+      {index: 3, showTitle: false, parts: [
+        {section: fill, questions: fill.questions.slice(1, 6), withHeading: false},
+        {section: solution, questions: solution.questions.slice(0, 2), withHeading: true}
+      ]},
+      {index: 4, showTitle: false, parts: [
+        {section: solution, questions: solution.questions.slice(2, 6), withHeading: false}
+      ]}
+    ];
+    const number = {value: 0};
+    const rendered = pages.map((page) => renderPage(paper, page, number)).join("");
+    if (number.value !== 22) {
+      throw new Error(`Expected 22 questions, rendered ${number.value}.`);
+    }
+    return rendered;
   }
 
   function renderSidePanel(paper) {
@@ -163,16 +190,7 @@
       return;
     }
     renderSidePanel(currentPaper);
-    paperHost.innerHTML = `${renderCover(currentPaper)}
-      <section class="paper-sheet exam-sheet" aria-label="试卷正文">
-        <div class="sheet-header">
-          <span>全国硕士研究生招生考试模拟试卷</span>
-          <span>数学（三）· ${escapeHtml(currentPaper.id)}</span>
-        </div>
-        <h1 class="exam-kicker">全国硕士研究生招生考试数学（三）模拟试题</h1>
-        ${renderExamBody(currentPaper)}
-        <div class="page-footer">模拟试卷 · ${escapeHtml(currentPaper.id)} · 共 ${currentPaper.sections.reduce((sum, section) => sum + section.questions.length, 0)} 题</div>
-      </section>`;
+    paperHost.innerHTML = `${renderExamPages(currentPaper)}${renderAnswers(currentPaper)}`;
     document.title = `${currentPaper.title} · ${currentPaper.id}`;
     paperSelect.value = currentPaper.id;
     try {
