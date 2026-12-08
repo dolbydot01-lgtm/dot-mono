@@ -482,34 +482,31 @@ export const questionBank = [
     }
   },
   {
-    id: "calc-series-telescoping-001",
+    id: "calc-taylor-proof-001",
     subject: "calculus",
-    topic: "数项级数求和",
+    topic: "泰勒定理证明",
     difficulty: "中等偏难",
     type: "solution",
     pointsHint: 10,
-    stem: String.raw`<p>计算数项级数
-      \[
-        \sum_{n=1}^{\infty}\frac{n}{(n+1)!}.
-      \]</p>`,
-    answer: String.raw`\(1\)`,
+    stem: String.raw`<p>设 \(f\) 在 \([0,1]\) 上二阶可导，且
+      \(f(0)=0,\ f'(0)=0,\ f(1)=1\)。证明存在
+      \(\xi\in(0,1)\)，使 \(f''(\xi)=2\)。</p>`,
+    answer: String.raw`存在 \(\xi\in(0,1)\)，使 \(f''(\xi)=2\)。`,
     solution: {
       general: [
-        String.raw`<p>注意到
+        String.raw`<p>令 \(g(x)=f(x)-x^2\)，则
+        \(g(0)=0,\ g'(0)=0,\ g(1)=0\)。</p>`,
+        String.raw`<p>对 \(g\) 在 \(0\) 处使用带 Lagrange 余项的 Taylor 公式：
         \[
-          \frac{n}{(n+1)!}
-          =\frac{(n+1)-1}{(n+1)!}
-          =\frac1{n!}-\frac1{(n+1)!}.
+          g(1)=g(0)+g'(0)+\frac12g''(\xi),\qquad \xi\in(0,1).
         \]</p>`,
-        String.raw`<p>部分和
+        String.raw`<p>代入三个已知值，得到
         \[
-          S_N=\sum_{n=1}^N
-          \left(\frac1{n!}-\frac1{(n+1)!}\right)
-          =1-\frac1{(N+1)!}.
-        \]</p>`,
-        String.raw`<p>令 \(N\to\infty\)，得到级数和为 \(1\)。</p>`
+          0=0+0+\frac12(f''(\xi)-2),
+        \]</p>
+        <p>因此 \(f''(\xi)=2\)。</p>`
       ],
-      quick: String.raw`把 \(n\) 写成 \((n+1)-1\)，立即裂项。`
+      quick: String.raw`构造 \(g=f-x^2\)，它在 \(0\) 处的函数值和导数都为零，Taylor 余项直接给出结论。`
     }
   },
   {

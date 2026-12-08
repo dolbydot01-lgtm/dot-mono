@@ -5,7 +5,7 @@ window.MATH_PAPERS = [
     "id": "2026-12-08",
     "title": "全国硕士研究生招生考试数学（三）模拟试卷",
     "subtitle": "数学（三）模拟试题 · 2026-12-08",
-    "generatedAt": "2026-12-08T13:30:22.841Z",
+    "generatedAt": "2026-12-08T13:32:13.222Z",
     "durationMinutes": 180,
     "totalPoints": 150,
     "seed": "2026-12-08",
@@ -418,25 +418,6 @@ window.MATH_PAPERS = [
             "points": 10
           },
           {
-            "id": "calc-series-telescoping-001",
-            "subject": "calculus",
-            "topic": "数项级数求和",
-            "difficulty": "中等偏难",
-            "type": "solution",
-            "pointsHint": 10,
-            "stem": "<p>计算数项级数\n      \\[\n        \\sum_{n=1}^{\\infty}\\frac{n}{(n+1)!}.\n      \\]</p>",
-            "answer": "\\(1\\)",
-            "solution": {
-              "general": [
-                "<p>注意到\n        \\[\n          \\frac{n}{(n+1)!}\n          =\\frac{(n+1)-1}{(n+1)!}\n          =\\frac1{n!}-\\frac1{(n+1)!}.\n        \\]</p>",
-                "<p>部分和\n        \\[\n          S_N=\\sum_{n=1}^N\n          \\left(\\frac1{n!}-\\frac1{(n+1)!}\\right)\n          =1-\\frac1{(N+1)!}.\n        \\]</p>",
-                "<p>令 \\(N\\to\\infty\\)，得到级数和为 \\(1\\)。</p>"
-              ],
-              "quick": "把 \\(n\\) 写成 \\((n+1)-1\\)，立即裂项。"
-            },
-            "points": 10
-          },
-          {
             "id": "calc-nonresonance-ode-001",
             "subject": "calculus",
             "topic": "二阶常系数方程",
@@ -453,6 +434,25 @@ window.MATH_PAPERS = [
                 "<p>由 \\(y(0)=0\\) 得 \\(C_1=-1/3\\)；由 \\(y'(0)=1\\) 得 \\(C_2=1/2\\)。</p>"
               ],
               "quick": "代入 \\(y=A\\cos x\\) 得 \\(3A\\cos x=\\cos x\\)，直接得到 \\(A=1/3\\)。"
+            },
+            "points": 10
+          },
+          {
+            "id": "calc-taylor-proof-001",
+            "subject": "calculus",
+            "topic": "泰勒定理证明",
+            "difficulty": "中等偏难",
+            "type": "solution",
+            "pointsHint": 10,
+            "stem": "<p>设 \\(f\\) 在 \\([0,1]\\) 上二阶可导，且\n      \\(f(0)=0,\\ f'(0)=0,\\ f(1)=1\\)。证明存在\n      \\(\\xi\\in(0,1)\\)，使 \\(f''(\\xi)=2\\)。</p>",
+            "answer": "存在 \\(\\xi\\in(0,1)\\)，使 \\(f''(\\xi)=2\\)。",
+            "solution": {
+              "general": [
+                "<p>令 \\(g(x)=f(x)-x^2\\)，则\n        \\(g(0)=0,\\ g'(0)=0,\\ g(1)=0\\)。</p>",
+                "<p>对 \\(g\\) 在 \\(0\\) 处使用带 Lagrange 余项的 Taylor 公式：\n        \\[\n          g(1)=g(0)+g'(0)+\\frac12g''(\\xi),\\qquad \\xi\\in(0,1).\n        \\]</p>",
+                "<p>代入三个已知值，得到\n        \\[\n          0=0+0+\\frac12(f''(\\xi)-2),\n        \\]</p>\n        <p>因此 \\(f''(\\xi)=2\\)。</p>"
+              ],
+              "quick": "构造 \\(g=f-x^2\\)，它在 \\(0\\) 处的函数值和导数都为零，Taylor 余项直接给出结论。"
             },
             "points": 10
           },

@@ -72,6 +72,19 @@ function hashString(value) {
   return hash >>> 0;
 }
 
+function stemFingerprint(stem) {
+  return hashString(
+    String(stem)
+      .replace(/<[^>]*>/g, " ")
+      .replace(/&lt;/g, "<")
+      .replace(/&gt;/g, ">")
+      .replace(/&amp;/g, "&")
+      .replace(/\\left|\\right/g, "")
+      .replace(/\s+/g, "")
+      .toLowerCase()
+  ).toString(16);
+}
+
 function validateQuestion(question) {
   const required = ["id", "subject", "topic", "difficulty", "type", "stem", "answer", "solution"];
   for (const key of required) {
@@ -112,13 +125,17 @@ async function readPapers() {
 
 function usedQuestionIds(papers, ignoredPaperId) {
   const ids = new Set();
+  const fingerprints = new Set();
   for (const paper of papers) {
     if (paper.id === ignoredPaperId) continue;
     for (const section of paper.sections ?? []) {
-      for (const question of section.questions ?? []) ids.add(question.id);
+      for (const question of section.questions ?? []) {
+        ids.add(question.id);
+        fingerprints.add(stemFingerprint(question.stem));
+      }
     }
   }
-  return ids;
+  return { ids, fingerprints };
 }
 
 function chooseQuestions(type, quotas, used, seed) {
@@ -126,7 +143,8 @@ function chooseQuestions(type, quotas, used, seed) {
   for (const [subject, count] of Object.entries(quotas.subjects)) {
     const candidates = questionBank
       .filter((question) => question.type === type && question.subject === subject)
-      .filter((question) => !used.has(question.id))
+      .filter((question) => !used.ids.has(question.id))
+      .filter((question) => !used.fingerprints.has(stemFingerprint(question.stem)))
       .sort((a, b) => {
         const ah = hashString(`${seed}:${a.id}`);
         const bh = hashString(`${seed}:${b.id}`);
@@ -197,6 +215,8 @@ async function main() {
   for (const question of questionBank) validateQuestion(question);
   const ids = questionBank.map((question) => question.id);
   if (new Set(ids).size !== ids.length) throw new Error("Question bank contains duplicate IDs.");
+  const stems = questionBank.map((question) => stemFingerprint(question.stem));
+  if (new Set(stems).size !== stems.length) throw new Error("Question bank contains duplicate or near-identical stems.");
 
   const paperPath = path.join(papersDir, `${date}.json`);
   const papers = await readPapers();
