@@ -1,0 +1,662 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <title>The Daily Ledger — 8 December 2026</title>
+  <style>
+    :root {
+      --paper: #f4efe5;
+      --ink: #171512;
+      --muted: #625d54;
+      --rule: #28241f;
+      --wash: #e6ddca;
+      --wash-strong: #d9cbb2;
+      --accent: #7b2019;
+      --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, "Times New Roman", serif;
+      --sans: "Avenir Next", Avenir, "Helvetica Neue", Helvetica, Arial, sans-serif;
+    }
+
+    html[data-theme="dark"] {
+      --paper: #171717;
+      --ink: #f0eadf;
+      --muted: #bdb5a8;
+      --rule: #d7cfc2;
+      --wash: #292723;
+      --wash-strong: #3a352e;
+      --accent: #e48d7f;
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      background: var(--paper);
+      color: var(--ink);
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background:
+        linear-gradient(90deg, color-mix(in srgb, var(--paper) 96%, black 4%) 0, var(--paper) 9%, var(--paper) 91%, color-mix(in srgb, var(--paper) 96%, black 4%) 100%);
+      color: var(--ink);
+      font-family: var(--serif);
+      line-height: 1.52;
+      text-rendering: optimizeLegibility;
+    }
+
+    .edition {
+      width: min(1180px, 100%);
+      margin: 0 auto;
+      padding:
+        max(1rem, env(safe-area-inset-top))
+        max(1rem, env(safe-area-inset-right))
+        max(2rem, env(safe-area-inset-bottom))
+        max(1rem, env(safe-area-inset-left));
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: .55rem;
+      margin-bottom: .75rem;
+      font-family: var(--sans);
+    }
+
+    button {
+      appearance: none;
+      border: 1px solid var(--rule);
+      background: transparent;
+      color: var(--ink);
+      min-height: 42px;
+      padding: .55rem .9rem;
+      font: 700 .78rem/1 var(--sans);
+      letter-spacing: .05em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    button:hover,
+    button:focus-visible {
+      background: var(--ink);
+      color: var(--paper);
+    }
+
+    .masthead {
+      text-align: center;
+      border-top: 5px solid var(--rule);
+      border-bottom: 6px double var(--rule);
+      padding: .5rem 0 .9rem;
+    }
+
+    .kicker {
+      margin: 0 0 .25rem;
+      font: 700 clamp(.66rem, 1.2vw, .82rem)/1.2 var(--sans);
+      letter-spacing: .18em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(3.4rem, 10.7vw, 8.4rem);
+      font-weight: 900;
+      line-height: .8;
+      letter-spacing: -.055em;
+      text-transform: uppercase;
+    }
+
+    .strap {
+      max-width: 780px;
+      margin: .7rem auto 0;
+      font-size: clamp(1rem, 2vw, 1.25rem);
+      font-style: italic;
+    }
+
+    .dateline {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: .5rem 1.25rem;
+      margin: .85rem 0 1.25rem;
+      padding: .48rem 0;
+      border-bottom: 1px solid var(--rule);
+      font: 700 .72rem/1.3 var(--sans);
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    .section {
+      margin: 0 0 1.75rem;
+    }
+
+    .section-banner {
+      margin: 0 0 .9rem;
+      padding: .55rem .8rem;
+      background: var(--ink);
+      color: var(--paper);
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 1rem;
+      break-after: avoid;
+    }
+
+    .section-banner h2 {
+      margin: 0;
+      font: 900 clamp(1.45rem, 4vw, 2.55rem)/1 var(--serif);
+      letter-spacing: .045em;
+      text-transform: uppercase;
+    }
+
+    .section-banner span {
+      font: 700 .65rem/1.25 var(--sans);
+      letter-spacing: .11em;
+      text-align: right;
+      text-transform: uppercase;
+    }
+
+    .story {
+      column-count: 2;
+      column-gap: 2rem;
+      column-rule: 1px solid color-mix(in srgb, var(--rule) 65%, transparent);
+      orphans: 3;
+      widows: 3;
+    }
+
+    .story > * {
+      margin-top: 0;
+    }
+
+    .headline,
+    .dek,
+    .byline,
+    .source,
+    .watch {
+      column-span: all;
+    }
+
+    .headline {
+      margin-bottom: .35rem;
+      font-size: clamp(2rem, 5vw, 4.15rem);
+      font-weight: 900;
+      line-height: .98;
+      letter-spacing: -.03em;
+      text-wrap: balance;
+    }
+
+    .dek {
+      margin-bottom: .45rem;
+      color: var(--muted);
+      font-size: clamp(1.05rem, 2.3vw, 1.45rem);
+      font-style: italic;
+      line-height: 1.3;
+    }
+
+    .byline {
+      margin-bottom: .95rem;
+      padding-bottom: .65rem;
+      border-bottom: 1px solid var(--rule);
+      font: 700 .7rem/1.4 var(--sans);
+      letter-spacing: .07em;
+      text-transform: uppercase;
+    }
+
+    .story p {
+      margin: 0 0 .75rem;
+      text-align: justify;
+      hyphens: auto;
+    }
+
+    .story p.dropcap::first-letter {
+      float: left;
+      margin: .08em .11em 0 0;
+      color: var(--accent);
+      font-size: 4.3em;
+      font-weight: 900;
+      line-height: .72;
+    }
+
+    .data-box {
+      break-inside: avoid;
+      margin: .25rem 0 1rem;
+      padding: .8rem .9rem;
+      border: 1px solid var(--rule);
+      border-top: 5px solid var(--rule);
+      background: var(--wash);
+      font-family: var(--sans);
+    }
+
+    .data-box h3 {
+      margin: 0 0 .45rem;
+      font-size: .78rem;
+      line-height: 1.2;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+
+    .data-box dl {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: .3rem .7rem;
+      margin: 0;
+      font-size: .79rem;
+      line-height: 1.25;
+    }
+
+    .data-box dt { font-weight: 700; }
+    .data-box dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; }
+
+    .data-box small {
+      display: block;
+      margin-top: .55rem;
+      font-size: .62rem;
+      line-height: 1.35;
+      color: var(--muted);
+    }
+
+    .watch {
+      margin: .2rem 0 .75rem;
+      padding: .68rem .8rem;
+      border-left: 5px solid var(--accent);
+      background: color-mix(in srgb, var(--wash) 72%, transparent);
+      font-size: .93rem;
+      line-height: 1.35;
+      break-inside: avoid;
+    }
+
+    .source {
+      margin: .2rem 0 0;
+      padding-top: .6rem;
+      border-top: 1px solid var(--rule);
+      color: var(--muted);
+      font: 600 .66rem/1.45 var(--sans);
+      letter-spacing: .035em;
+    }
+
+    .inside {
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap: 1rem;
+      margin-bottom: 1.2rem;
+      padding: .9rem 0;
+      border-top: 1px solid var(--rule);
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .inside p { margin: 0; }
+    .inside .lead { font-size: 1.12rem; }
+    .inside .note { color: var(--muted); font-style: italic; }
+
+    footer {
+      margin-top: 2rem;
+      padding-top: .8rem;
+      border-top: 5px double var(--rule);
+      font-family: var(--sans);
+      font-size: .69rem;
+      line-height: 1.45;
+      color: var(--muted);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      html:not([data-theme]) {
+        --paper: #171717;
+        --ink: #f0eadf;
+        --muted: #bdb5a8;
+        --rule: #d7cfc2;
+        --wash: #292723;
+        --wash-strong: #3a352e;
+        --accent: #e48d7f;
+      }
+    }
+
+    @media (max-width: 700px) {
+      .edition {
+        padding-left: max(.75rem, env(safe-area-inset-left));
+        padding-right: max(.75rem, env(safe-area-inset-right));
+      }
+
+      .controls { justify-content: stretch; }
+      .controls button { flex: 1 1 45%; }
+      .story { column-count: 1; }
+      .dateline { display: block; }
+      .dateline span { display: block; margin-top: .3rem; }
+      .section-banner { align-items: flex-start; flex-direction: column; gap: .35rem; }
+      .section-banner span { text-align: left; }
+      .inside { grid-template-columns: 1fr; }
+      .story p { text-align: left; }
+    }
+
+    @page {
+      size: A4;
+      margin: 11mm;
+    }
+
+    @media print {
+      .section + .section {
+        break-before: page;
+        page-break-before: always;
+      }
+      :root,
+      html,
+      html[data-theme],
+      html:not([data-theme]) {
+        --paper: #fff;
+        --ink: #000;
+        --muted: #222;
+        --rule: #000;
+        --wash: #eee;
+        --wash-strong: #ddd;
+        --accent: #000;
+        color-scheme: light;
+      }
+
+      html, body {
+        background: #fff !important;
+        color: #000 !important;
+      }
+
+      body {
+        font-size: 9.65pt;
+        line-height: 1.34;
+      }
+
+      .edition {
+        width: 100%;
+        max-width: none;
+        padding: 0;
+      }
+
+      .controls,
+      .inside {
+        display: none !important;
+      }
+
+      .masthead {
+        border-top-width: 3px;
+        border-bottom: 5px double #000;
+        padding-top: 0;
+      }
+
+      h1 {
+        font-size: 54pt;
+        line-height: .85;
+      }
+
+      .strap {
+        font-size: 10pt;
+      }
+
+      .dateline {
+        margin: 3mm 0 4mm;
+        font-size: 6.2pt;
+      }
+
+      .section { margin-bottom: 5mm; }
+
+      .section-banner {
+        margin-bottom: 3mm;
+        padding: 1.4mm 2mm;
+        break-after: avoid;
+      }
+
+      .section-banner h2 {
+        font-size: 17pt;
+      }
+
+      .section-banner span {
+        font-size: 5.8pt;
+      }
+
+      .story {
+        column-count: 2;
+        column-gap: 7mm;
+        column-rule: .4pt solid #000;
+      }
+
+      .headline {
+        font-size: 25pt;
+        line-height: 1;
+        break-after: avoid;
+      }
+
+      .dek {
+        font-size: 10pt;
+        break-after: avoid;
+      }
+
+      .byline {
+        font-size: 6pt;
+        margin-bottom: 2.5mm;
+      }
+
+      .story p {
+        font-size: 9.65pt;
+        text-align: justify;
+      }
+
+      .story p.dropcap::first-letter {
+        font-size: 4em;
+      }
+
+      .data-box {
+        border: .8pt solid #000;
+        border-top-width: 3pt;
+        background: #eee !important;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      .data-box dl { font-size: 7.3pt; }
+      .data-box h3 { font-size: 7.2pt; }
+      .data-box small { font-size: 5.8pt; color: #222; }
+
+      .watch {
+        border-left: 2.5pt solid #000;
+        background: #f1f1f1 !important;
+        font-size: 8.6pt;
+        break-inside: avoid;
+      }
+
+      .source {
+        font-size: 6pt;
+        color: #222;
+      }
+
+      footer {
+        font-size: 6.2pt;
+        color: #222;
+      }
+    }
+
+    .subhead {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 1rem;
+      margin: 1.15rem 0 .9rem;
+      padding-top: .9rem;
+      border-top: 5px double var(--rule);
+      break-before: avoid;
+    }
+    .subhead h2 {
+      margin: 0;
+      font-size: clamp(1.75rem, 4vw, 3rem);
+      line-height: 1;
+      text-transform: uppercase;
+    }
+    .subhead span {
+      font: 700 .65rem/1.25 var(--sans);
+      letter-spacing: .11em;
+      text-align: right;
+      text-transform: uppercase;
+    }
+    @media (max-width: 700px) {
+      .subhead { align-items: flex-start; flex-direction: column; }
+      .subhead span { text-align: left; }
+    }
+  </style>
+</head>
+<body>
+  <main class="edition">
+    <nav class="controls" aria-label="Edition controls">
+      <button type="button" id="theme-toggle">Dark theme</button>
+      <button type="button" onclick="window.print()">Print this edition</button>
+    </nav>
+    <header class="masthead">
+      <p class="kicker">Independent daily digest · Verified close to publication</p>
+      <h1>The Daily Ledger</h1>
+      <p class="strap">The world, the markets and the streets beyond the closing bell</p>
+    </header>
+    <div class="dateline">
+      <span>Tuesday, 8 December 2026</span>
+      <span>Edition compiled in London</span>
+      <span>All story times are stated at source</span>
+    </div>
+    <div class="inside">
+      <p class="lead"><strong>Today at a glance:</strong> Longer stock-trading hours raise execution risks as the Federal Reserve prepares its latest rate decision. A tiger hunt continues near Chennai, the Uncle Nearest founders face fraud charges, and Heathrow remains Europe’s busiest airport.</p>
+      <p class="note">This edition uses bylined reports with visible dates and articles that were opened and read in full. Market figures are labelled by session; official claims and unresolved damage reports are identified as such.</p>
+    </div>
+
+    <section class="section" aria-labelledby="markets">
+      <header class="section-banner">
+        <h2 id="markets">Markets &amp; Technology</h2>
+        <span>Markets · Around-the-clock trading</span>
+      </header>
+
+      <article class="story" data-story="markets">
+        <h2 class="headline">Longer trading hours bring new risks for ordinary investors</h2>
+        <p class="dek">The move towards 24-hour equity trading offers instant access, but thin overnight markets can widen spreads and invite costly overtrading.</p>
+        <p class="byline">Markets desk · CNBC report published 7 December 2026 at 12:19 GMT</p>
+        <p class="dropcap">Nasdaq, NYSE Arca and Cboe’s EDGX exchange have expanded their schedules to 23 hours a day, five days a week. The new overnight session runs from 9pm to 4am Eastern, with an hour reserved for maintenance. Supporters see it as an intermediate step toward round-the-clock trading, driven by brokers, international investors and the expectation that markets should respond whenever major news breaks.</p>
+        <p>The benefit is convenience. A US event can occur while Europe or Asia is awake, and retail investors can reduce or add risk without waiting for the New York open. Charles Schwab and Robinhood already offer extended-hours trading, while futures and cryptocurrencies have normalised continuous access. Exchanges do not want to lose volume to venues operating outside their own hours.</p>
+        <p>The danger is that open hours do not create liquidity. Themis Trading’s Joseph Saluzzi warned that overnight bid-ask spreads can widen from a few cents to 10 or 20 cents on smaller stocks, with little depth and sharp price swings on modest trades. A quoted price may be technically available but impossible to execute in meaningful size without moving the market.</p>
+        <p>Behavioural and tax risks follow. Saluzzi fears a more gambling-like approach to investing, with traders reacting to overnight headlines before a full market has formed. Frequent buying and selling creates short-term capital gains taxed at ordinary-income rates. The wash-sale rule can also become harder to apply because the overnight session is technically assigned to the next trading date.</p>
+        <p>A full 24/7 market may still arrive, but Cboe’s JJ Kinahan said it should begin selectively with heavily traded stocks, popular ETFs, oil and gold rather than every security. The test is not whether the exchange can keep the lights on; it is whether ordinary investors receive fair prices when few participants are awake.</p>
+        <aside class="data-box" aria-label="Longer US trading hours">
+          <h3>Longer US trading hours</h3>
+          <dl><dt>Current extended schedule</dt><dd>23 hours × 5 days</dd><dt>Overnight session</dt><dd>9pm–4am ET</dd><dt>Typical small-cap spread</dt><dd>2–3 cents</dd><dt>Possible overnight spread</dt><dd>10–20 cents or wider</dd><dt>Maximum short-term federal capital-gains rate</dt><dd>37%</dd></dl>
+          <small>CNBC report published 7 December 2026. Spread examples are illustrative, not guarantees.</small>
+        </aside>
+        <p class="watch"><strong>What to watch —</strong> Watch overnight volumes, spreads and the share of small-cap trades during thin hours; the fairness of the new schedule will be visible in execution quality rather than total hours open.</p>
+        <p class="source">Source: CNBC, “Stock trading is moving toward 24/7. Here are the risks for retail investors,” by Sean Conlon and Darla Mercado, published 7 December 2026 and read in full.</p>
+      </article>
+    </section>
+    <section class="section" aria-labelledby="rates">
+      <header class="section-banner">
+        <h2 id="rates">Interest Rates &amp; Economy</h2>
+        <span>Federal Reserve · Monetary policy</span>
+      </header>
+
+      <article class="story" data-story="rates">
+        <h2 class="headline">The Fed’s expected hike may be its easiest decision</h2>
+        <p class="dek">Markets expect a quarter-point rise, but weak hiring and sticky inflation leave policymakers divided over how far to go next year.</p>
+        <p class="byline">Economy desk · CNBC report published 7 December 2026 at 20:42 GMT</p>
+        <p class="dropcap">Markets have fully priced a quarter-point Federal Reserve increase on Wednesday, which would lift the benchmark rate to 4% to 4.25%. The harder question is what follows. Inflation remains well above 2%, but November payrolls fell by 6,000 and downward revisions cut the three-month average to just 47,000 jobs, creating a conflict between the Fed’s two mandates.</p>
+        <p>JPMorgan Asset Management’s David Kelly said the economy does not need another quick series of increases. He described growth of 4.3% alongside weak job creation as an “immaculate expansion” and argued that tighter policy now affects financial markets and housing much more than the broader real economy.</p>
+        <p>Apollo’s Torsten Slok went further, saying an increase would be a mistake. He pointed to a slowing labour market, fading energy-price shocks and research suggesting most of the current core-inflation wave comes from supply problems that monetary policy cannot solve quickly. His conclusion was that the Fed should pause and gather more information.</p>
+        <p>Other investors disagree. Bank of America expects three increases and argues that the labour market remains tight despite weak payroll growth. Its rates strategist, Mark Cabana, said the federal funds rate may need to be closer to 5.2%, well above the current level around 3.89%, because inflation could prove sticky enough to require a longer campaign.</p>
+        <p>The split is about timing as much as direction. Raising rates before inflation is defeated risks a policy error; waiting too long risks allowing price growth to become entrenched. The Fed will publish new projections after the meeting, and the vote split will matter almost as much as the decision itself.</p>
+        <aside class="data-box" aria-label="Federal Reserve outlook">
+          <h3>Federal Reserve outlook</h3>
+          <dl><dt>Expected rate increase</dt><dd>25 basis points</dd><dt>Resulting target range</dt><dd>4%–4.25%</dd><dt>November payroll change</dt><dd>−6,000</dd><dt>Three-month average job growth</dt><dd>47,000</dd><dt>October PCE inflation</dt><dd>3.8%</dd><dt>Bank of America forecast</dt><dd>3 increases</dd></dl>
+          <small>CNBC report published 7 December 2026. Market expectations and analyst forecasts are not FOMC decisions.</small>
+        </aside>
+        <p class="watch"><strong>What to watch —</strong> Watch Wednesday’s vote split and the Fed’s 2027 projections; a close vote or a lower projected rate path would show that weak hiring has begun to outweigh inflation concerns.</p>
+        <p class="source">Source: CNBC, “The Fed’s looming interest rate increase is the easy part. What comes next will be harder,” by Jeff Cox, published 7 December 2026 and read in full.</p>
+      </article>
+    </section>
+    <section class="section" aria-labelledby="world">
+      <header class="section-banner">
+        <h2 id="world">World</h2>
+        <span>India · Wildlife emergency</span>
+      </header>
+
+      <article class="story" data-story="world">
+        <h2 class="headline">Drones join hunt for tiger that escaped a Chennai zoo</h2>
+        <p class="dek">T37 is suspected of killing two people last year and remains inside the zoo perimeter, where more than 100 searchers are using goats as bait.</p>
+        <p class="byline">World desk · Metro report published 7 December 2026 at 09:11 GMT</p>
+        <p class="dropcap">A 12-year-old male tiger escaped its enclosure at Arignar Anna Zoological Park near Chennai on Saturday, prompting a large search involving soldiers, forest officers and drones. The animal, identified as T37, was suspected of killing two people in southern India last year. The zoo remained closed while the operation continued.</p>
+        <p>Officials sighted the tiger inside the zoo’s protected campus on Monday. The site is surrounded by a two-metre perimeter wall, and Forest Officer Mohan Kumar said the animal could not escape that boundary. More than 100 people and 10 drones were deployed to track it, while live goats were used as bait and camera traps recorded movements.</p>
+        <p>Tamil Nadu’s forest minister, R V Ranjith Kumar, said the search had taken longer than hoped and thanked teams for trying to secure a safe capture. The priority was public safety as well as the animal’s welfare. The operation is constrained by dense vegetation, the need to identify a clear shot for tranquilisation and the danger of moving too quickly.</p>
+        <p>The case has renewed scrutiny of zoo containment and the management of animals linked to previous human deaths. An escape from an enclosure is different from an animal roaming freely through a city, but the public distinction may be small to nearby residents. A two-metre wall provides a physical boundary only if gates, drainage channels and vegetation are also secure.</p>
+        <p>The next phase depends on whether T37 remains within the campus and can be sedated without causing injury. Officials must also explain how the tiger left its enclosure and whether the zoo’s safety systems need immediate review. Until capture is complete, the closure and patrols will remain.</p>
+        <aside class="data-box" aria-label="T37 escape">
+          <h3>T37 escape</h3>
+          <dl><dt>Tiger age</dt><dd>12</dd><dt>Escape date</dt><dd>Saturday, 5 December</dd><dt>Perimeter wall</dt><dd>2 metres</dd><dt>Search personnel</dt><dd>more than 100</dd><dt>Drones</dt><dd>10</dd></dl>
+          <small>Metro report published 7 December 2026. The tiger remained inside a walled zoo campus when sighted.</small>
+        </aside>
+        <p class="watch"><strong>What to watch —</strong> Watch whether the capture succeeds before the tiger tests the perimeter and whether zoo officials publish how the enclosure was breached; the safety response must address both the animal and the facility.</p>
+        <p class="source">Source: Metro, “Tiger that ‘killed two people’ on the loose after escaping zoo,” published 7 December 2026 and read in full.</p>
+      </article>
+    </section>
+    <section class="section" aria-labelledby="us">
+      <header class="section-banner">
+        <h2 id="us">United States</h2>
+        <span>Business · Federal charges</span>
+      </header>
+
+      <article class="story" data-story="us">
+        <h2 class="headline">Uncle Nearest founders charged in $250m fraud</h2>
+        <p class="dek">Prosecutors say the whiskey company’s founders inflated sales and collateral for years, leaving lenders and investors with huge losses.</p>
+        <p class="byline">US desk · CNBC report published 7 December 2026 at 15:47 GMT</p>
+        <p class="dropcap">Fawn Weaver and Keith Weaver, founders of whiskey maker Uncle Nearest, were charged in a federal criminal indictment accusing them of defrauding investors and lenders of more than $250 million. The company marketed itself as one of the fastest-growing American whiskey brands and was valued at $1.1 billion by Forbes in 2024.</p>
+        <p>Prosecutors said the couple began manipulating the Tennessee company’s financials in 2018 to meet promised triple-digit growth targets. By 2023, they were allegedly inventing revenue. Statements shown to investors reported more than $270 million in sales from 2019 through 2024, while actual records showed less than half that amount, according to the Securities and Exchange Commission.</p>
+        <p>The SEC filed a parallel civil case against the Weavers, former chief financial officer Michael Senzaki and the company. Senzaki pleaded guilty on 30 November and is cooperating. The indictment alleges the founders lied about whiskey-barrel collateral to Farm Credit Mid-America and concealed Uncle Nearest’s inability to pay about $128 million owed to the lender.</p>
+        <p>Investors included MarcyPen Capital Partners, a venture firm backed by Jay-Z, which bought $20 million of convertible notes in 2025. The indictment says the Weavers also raised money for a proposed cognac venture, diverted $1.6 million to personal debts and later moved a $20 million investment into personal accounts. The company entered receivership in August 2025.</p>
+        <p>Fawn Weaver, 50, was arrested at Dallas-Fort Worth airport and released after an initial court appearance. Her lawyer said she would plead not guilty. Keith Weaver, 54, was scheduled to appear in Georgia. Uncle Nearest’s story had centred on Nathan “Nearest” Green, the enslaved distiller credited with teaching Jack Daniel, making the fraud allegations a sharp reversal for a brand built around history and trust.</p>
+        <aside class="data-box" aria-label="Uncle Nearest charges">
+          <h3>Uncle Nearest charges</h3>
+          <dl><dt>Alleged fraud</dt><dd>more than $250m</dd><dt>SEC investor fundraising</dt><dd>more than $136m</dd><dt>Reported 2019–24 revenue</dt><dd>more than $270m</dd><dt>Actual sales reported by SEC</dt><dd>less than half</dd><dt>Company debt to lender</dt><dd>about $128m</dd><dt>MarcyPen investment</dt><dd>$20m</dd></dl>
+          <small>CNBC report published 7 December 2026. The criminal charges are allegations; Fawn Weaver’s lawyer said she would plead not guilty.</small>
+        </aside>
+        <p class="watch"><strong>What to watch —</strong> Watch the criminal proceedings and the SEC case, including whether the cooperating former CFO can substantiate the alleged revenue inflation and transfers of investor funds.</p>
+        <p class="source">Source: CNBC, “Uncle Nearest whiskey founders charged in $250 million fraud,” by Dan Mangan, published 7 December 2026 and read in full.</p>
+      </article>
+    </section>
+    <section class="section" aria-labelledby="uk">
+      <header class="section-banner">
+        <h2 id="uk">United Kingdom</h2>
+        <span>London · Aviation</span>
+      </header>
+
+      <article class="story" data-story="uk">
+        <h2 class="headline">Heathrow is Europe’s busiest airport but slips globally</h2>
+        <p class="dek">OAG counts 51.5 million departure seats for 2026, placing Heathrow eighth worldwide and second for international capacity.</p>
+        <p class="byline">UK desk · Time Out London report published 7 December 2026 at 12:04 GMT</p>
+        <p class="dropcap">Heathrow is the busiest airport in Europe by scheduled departing seat capacity, according to the Official Airline Guide. The hub is expected to offer 51.5 million seats on departures during 2026, serving more than 200 destinations in 87 countries through 85 airlines. OAG counts available seats rather than passengers or ticket sales, and excludes arrivals.</p>
+        <p>Globally, Heathrow ranked eighth, down from fourth in 2025, as departure capacity fell 1.2% year on year. Atlanta’s Hartsfield-Jackson remained first with 63 million scheduled departure seats. Chicago O’Hare rose six places to second after a 10.9% increase. The same ten airports appeared in the global top ten in both years, split across North America, Asia, Europe and the Middle East.</p>
+        <p>Heathrow performs more strongly when the measurement is restricted to international departures. Its 48.3 million seats ranked second behind Dubai’s 54 million. The distinction matters because domestic routes inflate the figures for large US hubs, while Heathrow’s role is overwhelmingly international. It also lost OAG’s title as the world’s most connected airport to Istanbul after holding it from 2023 through 2025.</p>
+        <p>The ranking is a snapshot of scheduled capacity rather than an audit of passenger experience. Airlines can add seats on large aircraft without increasing flight numbers, and a congested hub may carry fewer passengers than its available-seat total implies. Heathrow’s data nevertheless confirms its position as a major long-haul gateway with stronger international reach than most competitors.</p>
+        <p>For London, the figures support arguments for better surface access, airline slots and terminal capacity. They also expose the environmental tension in expanding aviation. The airport’s prominence is economically significant, but the ranking says little about delays, affordability or whether capacity is being allocated efficiently.</p>
+        <aside class="data-box" aria-label="Heathrow capacity">
+          <h3>Heathrow capacity</h3>
+          <dl><dt>Heathrow departure seats</dt><dd>51.5 million</dd><dt>Global rank</dt><dd>8th</dd><dt>Prior global rank</dt><dd>4th</dd><dt>Capacity change</dt><dd>−1.2%</dd><dt>International departure rank</dt><dd>2nd</dd><dt>International seats</dt><dd>48.3 million</dd></dl>
+          <small>Time Out London report published 7 December 2026, citing OAG’s January–December 2026 schedule data.</small>
+        </aside>
+        <p class="watch"><strong>What to watch —</strong> Watch 2027 capacity data and airport-connection rankings; a second year of declining seat growth would increase pressure to address slots, terminal constraints and surface links.</p>
+        <p class="source">Source: Time Out London, “London’s biggest airport is officially the busiest in Europe,” by Ed Cunningham, published 7 December 2026 and read in full.</p>
+      </article>
+    </section>
+    <footer>
+      <strong>Editorial note.</strong> Stories were selected only when the complete article could be read and its publication time checked. Figures retain their source dates and attribution. Fed changes remain expectations before the vote, the Uncle Nearest charges are allegations, and airport rankings measure scheduled seats rather than passengers. No unverified political round-up was added merely to fill the UK section.
+    </footer>
+  </main>
+  <script>
+    (() => {
+      const root = document.documentElement;
+      const button = document.getElementById("theme-toggle");
+      const media = window.matchMedia("(prefers-color-scheme: dark)");
+      const current = () => root.dataset.theme || (media.matches ? "dark" : "light");
+      const label = () => { button.textContent = current() === "dark" ? "Light theme" : "Dark theme"; };
+      button.addEventListener("click", () => {
+        root.dataset.theme = current() === "dark" ? "light" : "dark";
+        label();
+      });
+      media.addEventListener("change", label);
+      label();
+    })();
+  </script>
+</body>
+</html>
