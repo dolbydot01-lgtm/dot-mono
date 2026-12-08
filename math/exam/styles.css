@@ -332,6 +332,7 @@ button.primary:hover {
 }
 
 .sheet-header {
+  flex: 0 0 auto;
   display: flex;
   justify-content: space-between;
   padding-bottom: 8px;
@@ -367,22 +368,32 @@ button.primary:hover {
 }
 
 .question {
+  flex: 0 0 auto;
   padding: 5mm 0 3mm;
-  border-top: 1px solid #edf0f2;
   break-inside: avoid;
 }
 
-.question:first-of-type {
-  border-top: 0;
+.question-line {
+  display: flex;
+  align-items: baseline;
+  gap: 7px;
 }
 
 .question-stem {
+  flex: 1;
+  min-width: 0;
   font-size: 14px;
   line-height: 1.9;
 }
 
 .question-stem p {
   margin: 4px 0;
+}
+
+.question-number {
+  flex: 0 0 auto;
+  font-weight: 400;
+  white-space: nowrap;
 }
 
 .display {
@@ -410,18 +421,19 @@ button.primary:hover {
   font-weight: 700;
 }
 
-.fill-line {
-  display: flex;
+.inline-answer {
+  display: inline-flex;
   align-items: center;
-  gap: 9px;
-  margin-top: 18px;
-  font-size: 13px;
+  gap: 5px;
+  margin-left: 10px;
+  white-space: nowrap;
 }
 
-.fill-line::after {
-  flex: 1;
-  height: 1.2em;
-  content: "";
+.answer-rule {
+  display: inline-block;
+  width: 65px;
+  height: 1.1em;
+  vertical-align: -0.15em;
   border-bottom: 1px solid #5b6670;
 }
 
@@ -461,10 +473,6 @@ button.primary:hover {
   padding: 0.2mm 0;
 }
 
-.paper-sheet[data-page="3"] .fill-line {
-  margin-top: 3px;
-}
-
 .paper-sheet[data-page="3"] .display {
   padding: 0;
 }
@@ -478,13 +486,13 @@ button.primary:hover {
 }
 
 .paper-sheet[data-page="3"] .work-area {
-  min-height: 8mm;
-  height: 8mm;
+  min-height: 38mm;
+  height: 38mm;
 }
 
 .paper-sheet[data-page="4"] .work-area {
-  min-height: 16mm;
-  height: 16mm;
+  min-height: 36mm;
+  height: 36mm;
 }
 
 .paper-sheet[data-page="4"] .question {
@@ -642,7 +650,7 @@ body.show-answers .answer-archive {
   }
 
   .paper-sheet {
-    display: flex;
+    display: block;
     width: 186mm;
     height: 273mm;
     padding: 0;
@@ -658,6 +666,17 @@ body.show-answers .answer-archive {
 
   .paper-sheet:last-child {
     break-after: auto;
+  }
+
+  .paper-sheet[data-page="3"] {
+    padding-top: 8mm;
+  }
+
+  .paper-sheet[data-page="3"] .sheet-header {
+    position: absolute;
+    top: 0;
+    right: 0;
+    left: 0;
   }
 
   .question {

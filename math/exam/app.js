@@ -100,12 +100,18 @@
   function renderQuestion(question, number) {
     const answerSpace = question.type === "solution"
       ? '<div class="work-area" aria-label="解答作答区"></div>'
-      : question.type === "fill"
-        ? '<div class="fill-line"><span>答：</span></div>'
-        : "";
+      : "";
     const options = question.type === "choice" ? renderChoiceOptions(question.options) : "";
+    const displayMatch = question.stem.match(/^\s*\\\[([\s\S]*?)\\\]\s*$/);
+    const stem = displayMatch ? `\\(${displayMatch[1]}\\)` : question.stem;
+    const fillBlank = question.type === "fill" && !stem.includes("\\underline")
+      ? '<span class="inline-answer">答：<span class="answer-rule"></span></span>'
+      : "";
     return `<article class="question question-${question.type}" id="question-${number}">
-      <div class="question-stem"><strong>（${number}）</strong> ${question.stem}</div>
+      <div class="question-line">
+        <strong class="question-number">（${number}）</strong>
+        <div class="question-stem">${stem}${fillBlank}</div>
+      </div>
       ${options}
       ${answerSpace}
     </article>`;
