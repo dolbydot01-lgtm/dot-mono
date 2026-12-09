@@ -10,7 +10,8 @@ exam/
 ├── styles.css                # 页面与打印样式
 ├── app.js                    # 试卷渲染与交互
 ├── data/
-│   └── question-bank.mjs     # 唯一需要持续维护的题库源文件
+│   ├── question-bank.mjs     # 汇总所有每日批次
+│   └── question-bank-YYYY-MM-DD.mjs # 每日新增题库批次
 ├── papers/
 │   ├── YYYY-MM-DD.json       # 生成后的试卷快照
 │   ├── index.json            # 自动生成的试卷索引
@@ -21,14 +22,15 @@ exam/
 
 ## 每日扩充流程
 
-1. 在 `data/question-bank.mjs` 中追加新题，保证 `id` 唯一。
-2. 运行：
+1. 新建或更新当天批次文件，例如 `data/question-bank-2026-12-09.mjs`，保证 `id` 唯一。
+2. 在 `data/question-bank.mjs` 中导入该批次并加入汇总数组。
+3. 运行：
 
    ```bash
    node scripts/generate-paper.mjs --date YYYY-MM-DD
    ```
 
-3. 打开 `index.html` 查看、切换和打印试卷。
+4. 打开 `index.html` 查看、切换和打印试卷。
 
 需要覆盖同日旧试卷时：
 

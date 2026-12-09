@@ -2,6 +2,503 @@
 window.MATH_PAPERS = [
   {
     "version": 1,
+    "id": "2026-12-09",
+    "title": "全国硕士研究生招生考试数学（三）模拟试卷",
+    "subtitle": "数学（三）模拟试题 · 2026-12-09",
+    "generatedAt": "2026-12-09T02:01:09.156Z",
+    "durationMinutes": 180,
+    "totalPoints": 150,
+    "seed": "2026-12-09",
+    "subjectPoints": {
+      "calculus": 90,
+      "linear-algebra": 30,
+      "probability": 30
+    },
+    "sections": [
+      {
+        "id": "choice",
+        "title": "单项选择题",
+        "instructions": "本大题共 10 小题，每小题 5 分，共 50 分。在每小题给出的四个选项中，只有一项符合题目要求。",
+        "points": 50,
+        "questions": [
+          {
+            "id": "calc-limit-sin-xcos-002",
+            "subject": "calculus",
+            "topic": "三阶极限",
+            "difficulty": "中等",
+            "type": "choice",
+            "stem": "\\[\n      \\lim_{x\\to0}\\frac{\\sin x-x\\cos x}{x^3}\n    \\]",
+            "options": [
+              "\\(-\\frac13\\)",
+              "\\(0\\)",
+              "\\(\\frac13\\)",
+              "\\(\\frac12\\)"
+            ],
+            "answerIndex": 2,
+            "answer": "\\(\\frac13\\)",
+            "solution": {
+              "general": [
+                "<p>\\(\\sin x=x-\\frac{x^3}{6}+O(x^5)\\)，\n        \\(x\\cos x=x-\\frac{x^3}{2}+O(x^5)\\)。</p>",
+                "<p>相减得 \\(\\sin x-x\\cos x=\\frac{x^3}{3}+O(x^5)\\)。</p>",
+                "<p>所以极限为 \\(1/3\\)。</p>"
+              ],
+              "quick": "分母是三阶，两项只需展开到 \\(x^3\\)。"
+            },
+            "points": 5
+          },
+          {
+            "id": "calc-tangent-plane-002",
+            "subject": "calculus",
+            "topic": "曲面切平面",
+            "difficulty": "中等",
+            "type": "choice",
+            "stem": "<p>曲面 \\(z=x^2y\\) 在点 \\((1,2,2)\\) 处的切平面方程为</p>",
+            "options": [
+              "\\(z-2=4(x-1)+(y-2)\\)",
+              "\\(z-2=(x-1)+4(y-2)\\)",
+              "\\(z-2=2(x-1)+2(y-2)\\)",
+              "\\(z=4x+y\\)"
+            ],
+            "answerIndex": 0,
+            "answer": "\\(z-2=4(x-1)+(y-2)\\)",
+            "solution": {
+              "general": [
+                "<p>\\(f_x=2xy,\\ f_y=x^2\\)。在 \\((1,2)\\) 处\n        \\(f_x=4,\\ f_y=1\\)。</p>",
+                "<p>因此切平面为\n        \\(z-2=4(x-1)+(y-2)\\)。</p>"
+              ],
+              "quick": "切平面公式 \\(z-z_0=f_x(x_0,y_0)(x-x_0)+f_y(x_0,y_0)(y-y_0)\\)。"
+            },
+            "points": 5
+          },
+          {
+            "id": "calc-series-root-test-002",
+            "subject": "calculus",
+            "topic": "正项级数",
+            "difficulty": "基础",
+            "type": "choice",
+            "stem": "<p>级数\n      \\(\\displaystyle\\sum_{n=1}^{\\infty}\\left(\\frac n{2n+1}\\right)^n\\)</p>",
+            "options": [
+              "绝对收敛",
+              "条件收敛",
+              "发散",
+              "收敛性无法判定"
+            ],
+            "answerIndex": 0,
+            "answer": "绝对收敛",
+            "solution": {
+              "general": [
+                "<p>由根值判别法，\n        \\[\n          \\lim_{n\\to\\infty}\\sqrt[n]{\\left(\\frac n{2n+1}\\right)^n}\n          =\\frac12<1.\n        \\]</p>",
+                "<p>所以级数绝对收敛。</p>"
+              ],
+              "quick": "通项本身是正的，根值极限为 \\(1/2\\)。"
+            },
+            "points": 5
+          },
+          {
+            "id": "calc-derivative-logpower-002",
+            "subject": "calculus",
+            "topic": "幂指函数求导",
+            "difficulty": "基础",
+            "type": "choice",
+            "stem": "<p>设 \\(y=x^{\\ln x}\\ (x>0)\\)，则 \\(y'=\\)</p>",
+            "options": [
+              "\\(x^{\\ln x}\\ln x\\)",
+              "\\(2x^{\\ln x-1}\\ln x\\)",
+              "\\(x^{\\ln x}/x\\)",
+              "\\(2x^{\\ln x}\\ln x\\)"
+            ],
+            "answerIndex": 1,
+            "answer": "\\(2x^{\\ln x-1}\\ln x\\)",
+            "solution": {
+              "general": [
+                "<p>取对数：\\(\\ln y=(\\ln x)^2\\)。</p>",
+                "<p>求导得 \\(\\frac{y'}y=2\\ln x/x\\)，因此\n        \\(y'=2x^{\\ln x}\\ln x/x\\)。</p>"
+              ],
+              "quick": "\\(\\ln(x^{\\ln x})=(\\ln x)^2\\)，再乘回 \\(y\\)。"
+            },
+            "points": 5
+          },
+          {
+            "id": "calc-limit-e-base-002",
+            "subject": "calculus",
+            "topic": "幂指函数极限",
+            "difficulty": "中等偏难",
+            "type": "choice",
+            "stem": "\\[\n      \\lim_{x\\to0}\\frac{(1+x)^{1/x}-e}{x}\n    \\]",
+            "options": [
+              "\\(-\\frac e2\\)",
+              "\\(\\frac e2\\)",
+              "\\(-e\\)",
+              "\\(e\\)"
+            ],
+            "answerIndex": 0,
+            "answer": "\\(-\\frac e2\\)",
+            "solution": {
+              "general": [
+                "<p>展开 \\(\\ln(1+x)=x-\\frac{x^2}{2}+O(x^3)\\)，得</p>\n        <p>\\[\n          (1+x)^{1/x}\n          =e\\left(1-\\frac x2+O(x^2)\\right).\n        \\]</p>",
+                "<p>因此分子为 \\(-\\frac e2x+O(x^2)\\)，除以 \\(x\\) 后极限为 \\(-e/2\\)。</p>"
+              ],
+              "quick": "这是 \\(e\\) 的一阶修正项，系数由对数展开的 \\(x^2\\) 项产生。"
+            },
+            "points": 5
+          },
+          {
+            "id": "calc-gaussian-first-moment-002",
+            "subject": "calculus",
+            "topic": "定积分换元",
+            "difficulty": "基础",
+            "type": "choice",
+            "stem": "\\[\n      \\int_0^1xe^{-x^2}dx\n    \\]",
+            "options": [
+              "\\(\\frac{1-e^{-1}}2\\)",
+              "\\(1-e^{-1}\\)",
+              "\\(\\frac11-e\\)",
+              "\\(\\frac e2\\)"
+            ],
+            "answerIndex": 0,
+            "answer": "\\(\\frac{1-e^{-1}}2\\)",
+            "solution": {
+              "general": [
+                "<p>令 \\(u=x^2\\)，则 \\(x\\,dx=du/2\\)。</p>",
+                "<p>\\[\n          I=\\frac12\\int_0^1e^{-u}du\n          =\\frac{1-e^{-1}}2.\n        \\]</p>"
+              ],
+              "quick": "\\(-e^{-x^2}/2\\) 的导数正是 \\(xe^{-x^2}\\)。"
+            },
+            "points": 5
+          },
+          {
+            "id": "linalg-det-three-002",
+            "subject": "linear-algebra",
+            "topic": "三阶行列式",
+            "difficulty": "基础",
+            "type": "choice",
+            "stem": "<p>设\n      \\[\n        A=\\begin{pmatrix}1&2&0\\\\0&1&3\\\\2&0&1\\end{pmatrix},\n      \\]\n      则 \\(\\det A=\\)</p>",
+            "options": [
+              "\\(1\\)",
+              "\\(7\\)",
+              "\\(13\\)",
+              "\\(17\\)"
+            ],
+            "answerIndex": 2,
+            "answer": "\\(13\\)",
+            "solution": {
+              "general": [
+                "<p>按第一行展开：\n        \\[\n          \\det A\n          =1\\cdot\\begin{vmatrix}1&3\\\\0&1\\end{vmatrix}\n          -2\\cdot\\begin{vmatrix}0&3\\\\2&1\\end{vmatrix}.\n        \\]</p>",
+                "<p>\\(=1-2(-6)=13\\)。</p>"
+              ],
+              "quick": "第二项展开含有零与 \\(3\\)，只需注意符号。"
+            },
+            "points": 5
+          },
+          {
+            "id": "linalg-nullity-002",
+            "subject": "linear-algebra",
+            "topic": "齐次线性方程组",
+            "difficulty": "基础",
+            "type": "choice",
+            "stem": "<p>设 \\(A\\) 为 \\(3\\) 阶矩阵且 \\(\\operatorname{rank}A=2\\)，则齐次方程组\n      \\(Ax=0\\) 的解空间维数为</p>",
+            "options": [
+              "\\(0\\)",
+              "\\(1\\)",
+              "\\(2\\)",
+              "\\(3\\)"
+            ],
+            "answerIndex": 1,
+            "answer": "\\(1\\)",
+            "solution": {
+              "general": [
+                "<p>由秩—零度定理：\n        \\[\n          \\dim\\ker A=3-\\operatorname{rank}A=1.\n        \\]</p>"
+              ],
+              "quick": "未知量个数减去矩阵秩。"
+            },
+            "points": 5
+          },
+          {
+            "id": "prob-union-independent-002",
+            "subject": "probability",
+            "topic": "事件的概率",
+            "difficulty": "基础",
+            "type": "choice",
+            "stem": "<p>设事件 \\(A,B\\) 相互独立，\\(P(A)=0.4,\\ P(B)=0.5\\)，则\n      \\(P(A\\cup B)=\\)</p>",
+            "options": [
+              "\\(0.6\\)",
+              "\\(0.7\\)",
+              "\\(0.8\\)",
+              "\\(0.9\\)"
+            ],
+            "answerIndex": 1,
+            "answer": "\\(0.7\\)",
+            "solution": {
+              "general": [
+                "<p>独立性给出\n        \\(P(A\\cap B)=P(A)P(B)=0.2\\)。</p>",
+                "<p>所以\n        \\(P(A\\cup B)=0.4+0.5-0.2=0.7\\)。</p>"
+              ],
+              "quick": "先算交集 \\(0.2\\)，再用加法公式。"
+            },
+            "points": 5
+          },
+          {
+            "id": "prob-normal-tail-002",
+            "subject": "probability",
+            "topic": "正态分布",
+            "difficulty": "基础",
+            "type": "choice",
+            "stem": "<p>设 \\(X\\sim N(\\mu,\\sigma^2)\\)，则 \\(P(X\\le\\mu-\\sigma)=\\)</p>",
+            "options": [
+              "\\(\\Phi(1)\\)",
+              "\\(1-\\Phi(1)\\)",
+              "\\(\\Phi(1/2)\\)",
+              "\\(1-\\Phi(1/2)\\)"
+            ],
+            "answerIndex": 1,
+            "answer": "\\(1-\\Phi(1)\\)",
+            "solution": {
+              "general": [
+                "<p>标准化：\n        \\[\n          P(X\\le\\mu-\\sigma)\n          =P\\left(\\frac{X-\\mu}{\\sigma}\\le-1\\right)\n          =\\Phi(-1).\n        \\]</p>",
+                "<p>由 \\(\\Phi(-1)=1-\\Phi(1)\\)。</p>"
+              ],
+              "quick": "\\(\\mu-\\sigma\\) 位于均值左侧一个标准差。"
+            },
+            "points": 5
+          }
+        ]
+      },
+      {
+        "id": "fill",
+        "title": "填空题",
+        "instructions": "本大题共 6 小题，每小题 5 分，共 30 分。请把答案写在横线上。",
+        "points": 30,
+        "questions": [
+          {
+            "id": "calc-linear-ode-003",
+            "subject": "calculus",
+            "topic": "一阶线性方程",
+            "difficulty": "基础",
+            "type": "fill",
+            "stem": "\\[\n      y'-y=e^{2x},\\qquad y(0)=0.\n    \\]",
+            "answer": "\\(y=e^{2x}-e^x\\)",
+            "solution": {
+              "general": [
+                "<p>积分因子为 \\(e^{-x}\\)，故\n        \\((e^{-x}y)'=e^x\\)。</p>",
+                "<p>积分得 \\(e^{-x}y=e^x+C\\)，即 \\(y=e^{2x}+Ce^x\\)。\n        由 \\(y(0)=0\\) 得 \\(C=-1\\)。</p>"
+              ],
+              "quick": "也可以先求齐次解 \\(Ce^x\\)，再设特解 \\(Ae^{2x}\\)。"
+            },
+            "points": 5
+          },
+          {
+            "id": "calc-limit-loglinear-002",
+            "subject": "calculus",
+            "topic": "二阶展开",
+            "difficulty": "中等",
+            "type": "fill",
+            "stem": "\\[\n      \\lim_{x\\to0}\\frac{\\ln(1+x)-x}{x^2}.\n    \\]",
+            "answer": "\\(-\\frac12\\)",
+            "solution": {
+              "general": [
+                "<p>\\(\\ln(1+x)=x-\\frac{x^2}{2}+o(x^2)\\)，故分子为\n        \\(-x^2/2+o(x^2)\\)。</p>",
+                "<p>极限为 \\(-1/2\\)。</p>"
+              ],
+              "quick": "Taylor 展开的第二项直接决定结果。"
+            },
+            "points": 5
+          },
+          {
+            "id": "calc-integral-tan-line-002",
+            "subject": "calculus",
+            "topic": "三角函数积分",
+            "difficulty": "基础",
+            "type": "fill",
+            "stem": "\\[\n      \\int_0^{\\pi/4}\\tan x\\,dx.\n    \\]",
+            "answer": "\\(\\frac12\\ln2\\)",
+            "solution": {
+              "general": [
+                "<p>\\[\n          \\int\\tan x\\,dx=-\\ln|\\cos x|+C.\n        \\]</p>",
+                "<p>代入上下限：\n        \\(-\\ln(\\cos\\pi/4)+\\ln1=\\frac12\\ln2\\)。</p>"
+              ],
+              "quick": "\\(\\cos(\\pi/4)=1/\\sqrt2\\)，故结果为 \\(\\ln\\sqrt2\\)。"
+            },
+            "points": 5
+          },
+          {
+            "id": "calc-coefficient-product-002",
+            "subject": "calculus",
+            "topic": "函数幂级数展开",
+            "difficulty": "中等",
+            "type": "fill",
+            "stem": "<p>\\(e^{-x^2}\\cos x\\) 的 Maclaurin 展开式中，\\(x^4\\) 的系数为\n      \\(\\underline{\\qquad}\\)。</p>",
+            "answer": "\\(\\frac{25}{24}\\)",
+            "solution": {
+              "general": [
+                "<p>\\[\n          e^{-x^2}=1-x^2+\\frac{x^4}{2}+O(x^6),\n          \\qquad\n          \\cos x=1-\\frac{x^2}{2}+\\frac{x^4}{24}+O(x^6).\n        \\]</p>",
+                "<p>收集 \\(x^4\\) 项：\n        \\(\\frac12+\\frac12+\\frac1{24}=\\frac{25}{24}\\)。</p>"
+              ],
+              "quick": "只取 \\(0+4,2+2,4+0\\) 三种组合。"
+            },
+            "points": 5
+          },
+          {
+            "id": "linalg-adjugate-det-002",
+            "subject": "linear-algebra",
+            "topic": "伴随矩阵行列式",
+            "difficulty": "中等",
+            "type": "fill",
+            "stem": "<p>设 \\(A\\) 为三阶矩阵，\\(\\det A=-2\\)，则 \\(\\det(A^*)=\\underline{\\qquad}\\)。</p>",
+            "answer": "\\(4\\)",
+            "solution": {
+              "general": [
+                "<p>对 \\(n\\) 阶矩阵有\n        \\(\\det(A^*)=(\\det A)^{n-1}\\)。</p>",
+                "<p>这里 \\(n=3,\\ \\det A=-2\\)，所以\n        \\(\\det(A^*)=(-2)^2=4\\)。</p>"
+              ],
+              "quick": "三阶伴随矩阵的行列式等于原行列式的平方。"
+            },
+            "points": 5
+          },
+          {
+            "id": "prob-uniform-second-moment-002",
+            "subject": "probability",
+            "topic": "均匀分布数字特征",
+            "difficulty": "基础",
+            "type": "fill",
+            "stem": "<p>设 \\(X\\sim U(0,2)\\)，则 \\(E(X^2)=\\underline{\\qquad}\\)。</p>",
+            "answer": "\\(\\frac43\\)",
+            "solution": {
+              "general": [
+                "<p>\\[\n          E(X^2)=\\int_0^2x^2\\frac12dx\n          =\\frac12\\cdot\\frac83=\\frac43.\n        \\]</p>"
+              ],
+              "quick": "均匀分布 \\(U(0,b)\\) 的二阶矩为 \\(b^2/3\\)。"
+            },
+            "points": 5
+          }
+        ]
+      },
+      {
+        "id": "solution",
+        "title": "解答题",
+        "instructions": "本大题共 6 小题，共 70 分。解答应写出文字说明、证明过程或演算步骤。",
+        "points": 70,
+        "questions": [
+          {
+            "id": "calc-ode-cos2x-002",
+            "subject": "calculus",
+            "topic": "二阶常系数非齐次方程",
+            "difficulty": "中等",
+            "type": "solution",
+            "pointsHint": 10,
+            "stem": "<p>求初值问题\n      \\[\n        y''+y=\\cos2x,\\qquad y(0)=0,\\quad y'(0)=1.\n      \\]</p>",
+            "answer": "\\(y=\\frac13\\cos x+\\sin x-\\frac13\\cos2x\\)",
+            "solution": {
+              "general": [
+                "<p>齐次解 \\(y_h=C_1\\cos x+C_2\\sin x\\)。</p>",
+                "<p>设特解 \\(y_p=A\\cos2x\\)，代入得\n        \\(-4A+A=1\\)，所以 \\(A=-1/3\\)。</p>",
+                "<p>通解为\n        \\(y=C_1\\cos x+C_2\\sin x-\\frac13\\cos2x\\)。</p>",
+                "<p>由 \\(y(0)=0\\) 得 \\(C_1=1/3\\)；由 \\(y'(0)=1\\) 得 \\(C_2=1\\)。</p>"
+              ],
+              "quick": "右端频率不是齐次频率，特解无需乘 \\(x\\)。"
+            },
+            "points": 10
+          },
+          {
+            "id": "calc-rolle-integral-proof-002",
+            "subject": "calculus",
+            "topic": "Rolle 定理证明",
+            "difficulty": "中等偏难",
+            "type": "solution",
+            "pointsHint": 10,
+            "stem": "<p>设 \\(f\\) 在 \\([0,1]\\) 上连续，在 \\((0,1)\\) 内可导，且\n      \\(f(0)=0,\\ \\displaystyle\\int_0^1f(x)dx=0\\)。证明存在\n      \\(\\xi\\in(0,1)\\)，使 \\(f'(\\xi)=0\\)。</p>",
+            "answer": "先对变上限积分使用 Rolle，再对 \\(f\\) 使用 Rolle。",
+            "solution": {
+              "general": [
+                "<p>令 \\(F(x)=\\int_0^xf(t)dt\\)。则 \\(F(0)=0\\)，且由题设\n        \\(F(1)=0\\)。</p>",
+                "<p>由 Rolle 定理，存在 \\(c\\in(0,1)\\)，使\n        \\(F'(c)=f(c)=0\\)。</p>",
+                "<p>现在 \\(f(0)=f(c)=0\\)。对 \\(f\\) 在 \\([0,c]\\) 上再次使用 Rolle 定理，\n        存在 \\(\\xi\\in(0,c)\\)，使 \\(f'(\\xi)=0\\)。</p>"
+              ],
+              "quick": "积分条件先转成原函数 \\(F\\) 的端点相等，之后连续两次使用 Rolle。"
+            },
+            "points": 10
+          },
+          {
+            "id": "calc-log-square-integral-002",
+            "subject": "calculus",
+            "topic": "分部积分",
+            "difficulty": "中等偏难",
+            "type": "solution",
+            "pointsHint": 10,
+            "stem": "<p>计算\n      \\[\n        I=\\int_0^1\\frac{\\ln(1+x^2)}{x^2}\\,dx.\n      \\]</p>",
+            "answer": "\\(\\frac{\\pi}{2}-\\ln2\\)",
+            "solution": {
+              "general": [
+                "<p>\\(x=0\\) 处为可去奇点。令\n        \\(u=\\ln(1+x^2),\\ dv=x^{-2}dx\\)，则 \\(v=-1/x\\)。</p>",
+                "<p>\\[\n          I=\\left[-\\frac{\\ln(1+x^2)}x\\right]_0^1\n          +\\int_0^1\\frac{2}{1+x^2}dx.\n        \\]</p>",
+                "<p>边界项为 \\(-\\ln2\\)，积分为 \\(\\pi/2\\)，故\n        \\(I=\\pi/2-\\ln2\\)。</p>"
+              ],
+              "quick": "先分部去掉分母的 \\(x^2\\)，得到标准反正切积分。"
+            },
+            "points": 10
+          },
+          {
+            "id": "calc-solid-volume-002",
+            "subject": "calculus",
+            "topic": "旋转体体积",
+            "difficulty": "中等",
+            "type": "solution",
+            "pointsHint": 10,
+            "stem": "<p>设平面区域由 \\(y=x^2\\) 与 \\(y=x\\) 围成，求该区域绕 \\(x\\) 轴旋转所得旋转体的体积 \\(V\\)。</p>",
+            "answer": "\\(V=\\frac{2\\pi}{15}\\)",
+            "solution": {
+              "general": [
+                "<p>两曲线交于 \\(x=0,1\\)。在 \\((0,1)\\) 上 \\(x\\ge x^2\\)。</p>",
+                "<p>使用垫片法：\n        \\[\n          V=\\pi\\int_0^1\\left[(x)^2-(x^2)^2\\right]dx\n          =\\pi\\int_0^1(x^2-x^4)dx.\n        \\]</p>",
+                "<p>因此\n        \\(V=\\pi(\\frac13-\\frac15)=\\frac{2\\pi}{15}\\)。</p>"
+              ],
+              "quick": "外半径 \\(x\\)，内半径 \\(x^2\\)，直接套垫片公式。"
+            },
+            "points": 10
+          },
+          {
+            "id": "linalg-parameter-system-002",
+            "subject": "linear-algebra",
+            "topic": "含参线性方程组",
+            "difficulty": "中等",
+            "type": "solution",
+            "pointsHint": 15,
+            "stem": "<p>讨论线性方程组\n      \\[\n      \\begin{cases}\n      x+y+z=1,\\\\\n      x+2y+3z=2,\\\\\n      2x+3y+4z=\\lambda\n      \\end{cases}\n      \\]\n      何时有解；有解时求通解。</p>",
+            "answer": "仅当 \\(\\lambda=3\\) 时有解，通解为\n      \\((x,y,z)=(0,1,0)+t(1,-2,1)\\)。",
+            "solution": {
+              "general": [
+                "<p>第三行恰为前两行之和，因此系数矩阵的秩为 \\(2\\)。增广矩阵有解当且仅当右端也满足\n        \\(\\lambda=1+2=3\\)。</p>",
+                "<p>当 \\(\\lambda=3\\) 时，将第二式减第一式：\n        \\(y+2z=1\\)，即 \\(y=1-2z\\)。</p>",
+                "<p>代回第一式：\\(x+y+z=1\\)，得 \\(x=z\\)。令 \\(z=t\\)，则\n        \\[\n          (x,y,z)=(t,1-2t,t)\n          =(0,1,0)+t(1,-2,1).\n        \\]</p>"
+              ],
+              "quick": "直接观察第三方程左端等于前两方程左端之和，因此右端必须相加为 \\(3\\)。"
+            },
+            "points": 15
+          },
+          {
+            "id": "prob-conditional-uniform-002",
+            "subject": "probability",
+            "topic": "条件分布与条件期望",
+            "difficulty": "中等",
+            "type": "solution",
+            "pointsHint": 15,
+            "stem": "<p>设 \\(X\\sim U(0,1)\\)，在给定 \\(X=x\\) 时，\n      \\(Y\\mid X=x\\sim U(0,x)\\)。求联合概率密度、\\(Y\\) 的边缘密度以及\n      \\(E(X\\mid Y=y)\\)。</p>",
+            "answer": "\\(f_{X,Y}(x,y)=\\frac1x\\ (0&lt;y&lt;x&lt;1)\\)，\n      \\(f_Y(y)=-\\ln y\\)，\\(E(X\\mid Y=y)=\\frac{1-y}{-\\ln y}\\)。",
+            "solution": {
+              "general": [
+                "<p>条件密度为 \\(f_{Y\\mid X}(y\\mid x)=1/x\\ (0&lt;y&lt;x)\\)，\n        因此联合密度\n        \\[\n          f_{X,Y}(x,y)=\\frac1x,\\qquad0&lt;y&lt;x&lt;1.\n        \\]</p>",
+                "<p>对 \\(x\\) 在 \\((y,1)\\) 上积分：\n        \\[\n          f_Y(y)=\\int_y^1\\frac1x dx=-\\ln y,\\qquad0&lt;y&lt;1.\n        \\]</p>",
+                "<p>条件密度\n        \\(f_{X\\mid Y}(x\\mid y)=\\frac1{x(-\\ln y)}\\)，因此\n        \\[\n          E(X\\mid Y=y)\n          =\\int_y^1x\\frac1{x(-\\ln y)}dx\n          =\\frac{1-y}{-\\ln y}.\n        \\]</p>"
+              ],
+              "quick": "联合密度由“边缘乘条件”得到；条件期望中 \\(x\\) 与分母的 \\(x\\) 相消，只剩长度。"
+            },
+            "points": 15
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "version": 1,
     "id": "2026-12-08",
     "title": "全国硕士研究生招生考试数学（三）模拟试卷",
     "subtitle": "数学（三）模拟试题 · 2026-12-08",

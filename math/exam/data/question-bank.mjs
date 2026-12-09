@@ -1,6 +1,8 @@
-// Canonical question bank. Add new records here; do not edit generated paper files.
+import { batch20261209 } from "./question-bank-2026-12-09.mjs";
+
+// Canonical question bank. Daily additions live in separate batch files.
 // Math is stored as TeX/HTML fragments and rendered with MathJax.
-export const questionBank = [
+const questionBank20261208 = [
   {
     id: "calc-limit-hyperbolic-001",
     subject: "calculus",
@@ -585,4 +587,9 @@ export const questionBank = [
       quick: String.raw`似然函数是 \(\theta^{-n}\)，要让所有样本都小于 \(\theta\)，同时使 \(\theta\) 尽量小。`
     }
   }
+];
+
+export const questionBank = [
+  ...questionBank20261208,
+  ...batch20261209
 ];
