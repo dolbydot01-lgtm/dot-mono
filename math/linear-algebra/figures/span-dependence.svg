@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 480" width="700" height="480">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#475569"/></marker><marker id="arrowRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#dc2626"/></marker><marker id="arrowBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#2563eb"/></marker><marker id="arrowGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#16a34a"/></marker></defs>
+<rect x="0.5" y="0.5" width="699" height="479" rx="16" fill="#ffffff" stroke="#e5e7eb"/>
+<text x="350.00" y="32.00" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',system-ui,sans-serif" font-size="19" fill="#0f172a" text-anchor="middle" font-weight="600" >线性组合是“拼积木”；线性无关是“没有一块是多余的”</text>
+<line x1="80.00" y1="400.00" x2="640.00" y2="400.00" stroke="#475569" stroke-width="1.6" opacity="1.0" marker-end="url(#arrow)"/>
+<line x1="80.00" y1="400.00" x2="80.00" y2="70.00" stroke="#475569" stroke-width="1.6" opacity="1.0" marker-end="url(#arrow)"/>
+<text x="636.00" y="392.00" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',system-ui,sans-serif" font-size="15" fill="#475569" text-anchor="end" font-weight="normal" >x</text>
+<text x="68.00" y="82.00" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',system-ui,sans-serif" font-size="15" fill="#475569" text-anchor="end" font-weight="normal" >y</text>
+<line x1="173.33" y1="70.00" x2="173.33" y2="400.00" stroke="#e2e8f0" stroke-width="1" opacity="1.0"/>
+<line x1="266.67" y1="70.00" x2="266.67" y2="400.00" stroke="#e2e8f0" stroke-width="1" opacity="1.0"/>
+<line x1="360.00" y1="70.00" x2="360.00" y2="400.00" stroke="#e2e8f0" stroke-width="1" opacity="1.0"/>
+<line x1="453.33" y1="70.00" x2="453.33" y2="400.00" stroke="#e2e8f0" stroke-width="1" opacity="1.0"/>
+<line x1="546.67" y1="70.00" x2="546.67" y2="400.00" stroke="#e2e8f0" stroke-width="1" opacity="1.0"/>
+<line x1="80.00" y1="125.00" x2="640.00" y2="125.00" stroke="#e2e8f0" stroke-width="1" opacity="1.0"/>
+<line x1="80.00" y1="180.00" x2="640.00" y2="180.00" stroke="#e2e8f0" stroke-width="1" opacity="1.0"/>
+<line x1="80.00" y1="235.00" x2="640.00" y2="235.00" stroke="#e2e8f0" stroke-width="1" opacity="1.0"/>
+<line x1="80.00" y1="290.00" x2="640.00" y2="290.00" stroke="#e2e8f0" stroke-width="1" opacity="1.0"/>
+<line x1="80.00" y1="345.00" x2="640.00" y2="345.00" stroke="#e2e8f0" stroke-width="1" opacity="1.0"/>
+<polygon points="173.33,345.00 360.00,317.50 406.67,185.50 220.00,213.00" fill="#2563eb" stroke="none" stroke-width="1.5" opacity="0.1"/>
+<path d="M 173.33,345.00 L 360.00,317.50 L 406.67,185.50 L 220.00,213.00 L 173.33,345.00" stroke="#2563eb" stroke-width="1.4" fill="none" opacity="1.0" stroke-dasharray="5 4" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="173.33" y1="345.00" x2="360.00" y2="317.50" stroke="#2563eb" stroke-width="2.8" opacity="1" marker-end="url(#arrowBlue)"/>
+<text x="368.00" y="309.50" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',system-ui,sans-serif" font-size="14" fill="#2563eb" text-anchor="start" font-weight="normal" >v₁</text>
+<line x1="173.33" y1="345.00" x2="220.00" y2="213.00" stroke="#2563eb" stroke-width="2.8" opacity="1" marker-end="url(#arrowBlue)"/>
+<text x="228.00" y="205.00" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',system-ui,sans-serif" font-size="14" fill="#2563eb" text-anchor="start" font-weight="normal" >v₂</text>
+<line x1="173.33" y1="345.00" x2="406.67" y2="185.50" stroke="#dc2626" stroke-width="2.8" opacity="1" marker-end="url(#arrowRed)"/>
+<text x="414.67" y="177.50" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',system-ui,sans-serif" font-size="14" fill="#dc2626" text-anchor="start" font-weight="normal" >v₃=v₁+v₂</text>
+<text x="98.67" y="86.50" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',system-ui,sans-serif" font-size="14" fill="#2563eb" text-anchor="start" font-weight="normal" >span{v₁,v₂} 是整个平面</text>
+<text x="276.00" y="130.50" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',system-ui,sans-serif" font-size="13" fill="#dc2626" text-anchor="start" font-weight="normal" >v₃ 没有提供新方向</text>
+<text x="100.00" y="452.00" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',system-ui,sans-serif" font-size="14.2" fill="#64748b" text-anchor="start" font-weight="normal" >在 R² 中，任意 3 个向量必线性相关；秩就是“真正独立的方向数”。</text>
+</svg>

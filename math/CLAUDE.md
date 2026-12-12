@@ -1,6 +1,8 @@
 
+# instructions
+对于涉及的概念和定理或者公式，尽量做到以下几点
+- 介绍概念或定理的问题背景
+- 以口语化或者通俗的方式对定理进行解释
+- 提供可视化的图或者表格加强理解
+- 补充一个例子或者题目来加深理解。
 
-# rules
-- after introduce a theorem or provement, use math symbols to describe them.
-- use lean as default language to describe math formulas or definitions. 
-- no need to make sure the code can be compiled correctly, just show the key code simply.

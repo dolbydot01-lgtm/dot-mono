@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 390" width="760" height="390">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#475569"/></marker><marker id="arrowRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#dc2626"/></marker><marker id="arrowBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#2563eb"/></marker><marker id="arrowGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#16a34a"/></marker></defs>
+<rect x="0.5" y="0.5" width="759" height="389" rx="16" fill="#ffffff" stroke="#e5e7eb"/>
+<text x="380.00" y="32.00" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',system-ui,sans-serif" font-size="19" fill="#0f172a" text-anchor="middle" font-weight="600" >级数收敛：部分和是“越加越稳定”，还是“越加越跑偏”</text>
+<rect x="24" y="52" width="342" height="286" rx="12" fill="#f8fafc" stroke="#e5e7eb"/>
+<text x="40.00" y="78.00" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',system-ui,sans-serif" font-size="15" fill="#0f172a" text-anchor="start" font-weight="600" >① 几何级数：收敛</text>
+<text x="40.00" y="320.00" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',system-ui,sans-serif" font-size="13" fill="#64748b" text-anchor="start" font-weight="normal" >Sₙ = 1 − 2⁻ⁿ，越加越靠近 1</text>
+<line x1="64.00" y1="292.00" x2="354.00" y2="292.00" stroke="#475569" stroke-width="1.6" opacity="1.0" marker-end="url(#arrow)"/>
+<line x1="64.00" y1="292.00" x2="64.00" y2="96.00" stroke="#475569" stroke-width="1.6" opacity="1.0" marker-end="url(#arrow)"/>
+<text x="350.00" y="284.00" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',system-ui,sans-serif" font-size="15" fill="#475569" text-anchor="end" font-weight="normal" >x</text>
+<text x="52.00" y="108.00" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',system-ui,sans-serif" font-size="15" fill="#475569" text-anchor="end" font-weight="normal" >y</text>
+<line x1="64.00" y1="121.57" x2="354.00" y2="121.57" stroke="#dc2626" stroke-width="1.4" opacity="1.0" stroke-dasharray="5 5"/>
+<path d="M 86.31,206.78 L 108.62,164.17 L 130.92,142.87 L 153.23,132.22 L 175.54,126.89 L 197.85,124.23 L 220.15,122.90 L 242.46,122.23 L 264.77,121.90 L 287.08,121.73 L 309.38,121.65 L 331.69,121.61" stroke="#2563eb" stroke-width="2.4" fill="none" opacity="1.0" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="86.31" cy="206.78" r="3.2" fill="#2563eb" stroke="#ffffff" stroke-width="2"/>
+<circle cx="108.62" cy="164.17" r="3.2" fill="#2563eb" stroke="#ffffff" stroke-width="2"/>
+<circle cx="130.92" cy="142.87" r="3.2" fill="#2563eb" stroke="#ffffff" stroke-width="2"/>
+<circle cx="153.23" cy="132.22" r="3.2" fill="#2563eb" stroke="#ffffff" stroke-width="2"/>
+<circle cx="175.54" cy="126.89" r="3.2" fill="#2563eb" stroke="#ffffff" stroke-width="2"/>
+<circle cx="197.85" cy="124.23" r="3.2" fill="#2563eb" stroke="#ffffff" stroke-width="2"/>
+<circle cx="220.15" cy="122.90" r="3.2" fill="#2563eb" stroke="#ffffff" stroke-width="2"/>
+<circle cx="242.46" cy="122.23" r="3.2" fill="#2563eb" stroke="#ffffff" stroke-width="2"/>
+<circle cx="264.77" cy="121.90" r="3.2" fill="#2563eb" stroke="#ffffff" stroke-width="2"/>
+<circle cx="287.08" cy="121.73" r="3.2" fill="#2563eb" stroke="#ffffff" stroke-width="2"/>
+<circle cx="309.38" cy="121.65" r="3.2" fill="#2563eb" stroke="#ffffff" stroke-width="2"/>
+<circle cx="331.69" cy="121.61" r="3.2" fill="#2563eb" stroke="#ffffff" stroke-width="2"/>
+<text x="75.15" y="111.57" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',system-ui,sans-serif" font-size="13" fill="#dc2626" text-anchor="start" font-weight="normal" >极限 1</text>
+<text x="273.69" y="254.50" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',system-ui,sans-serif" font-size="13" fill="#2563eb" text-anchor="start" font-weight="normal" >Sₙ</text>
+<rect x="394" y="52" width="342" height="286" rx="12" fill="#f8fafc" stroke="#e5e7eb"/>
+<text x="410.00" y="78.00" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',system-ui,sans-serif" font-size="15" fill="#0f172a" text-anchor="start" font-weight="600" >② 调和级数：发散</text>
+<text x="410.00" y="320.00" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',system-ui,sans-serif" font-size="13" fill="#64748b" text-anchor="start" font-weight="normal" >Hₙ ≈ ln n + γ，增长很慢但没有上限</text>
+<line x1="434.00" y1="292.00" x2="724.00" y2="292.00" stroke="#475569" stroke-width="1.6" opacity="1.0" marker-end="url(#arrow)"/>
+<line x1="434.00" y1="292.00" x2="434.00" y2="96.00" stroke="#475569" stroke-width="1.6" opacity="1.0" marker-end="url(#arrow)"/>
+<text x="720.00" y="284.00" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',system-ui,sans-serif" font-size="15" fill="#475569" text-anchor="end" font-weight="normal" >x</text>
+<text x="422.00" y="108.00" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',system-ui,sans-serif" font-size="15" fill="#475569" text-anchor="end" font-weight="normal" >y</text>
+<path d="M 439.80,252.80 L 445.60,233.20 L 451.40,220.13 L 457.20,210.33 L 463.00,202.49 L 468.80,195.96 L 474.60,190.36 L 480.40,185.46 L 486.20,181.10 L 492.00,177.18 L 497.80,173.62 L 503.60,170.35 L 509.40,167.34 L 515.20,164.54 L 521.00,161.93 L 526.80,159.48 L 532.60,157.17 L 538.40,154.99 L 544.20,152.93 L 550.00,150.97 L 555.80,149.10 L 561.60,147.32 L 567.40,145.62 L 573.20,143.98 L 579.00,142.41 L 584.80,140.91 L 590.60,139.45 L 596.40,138.05 L 602.20,136.70 L 608.00,135.40 L 613.80,134.13 L 619.60,132.91 L 625.40,131.72 L 631.20,130.57 L 637.00,129.45 L 642.80,128.36 L 648.60,127.30 L 654.40,126.27 L 660.20,125.26 L 666.00,124.28 L 671.80,123.33 L 677.60,122.39 L 683.40,121.48 L 689.20,120.59 L 695.00,119.72 L 700.80,118.87 L 706.60,118.03 L 712.40,117.22 L 718.20,116.42 L 724.00,115.63" stroke="#ea580c" stroke-width="2.4" fill="none" opacity="1.0" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="439.80" cy="252.80" r="3.2" fill="#ea580c" stroke="#ffffff" stroke-width="2"/>
+<circle cx="468.80" cy="195.96" r="3.2" fill="#ea580c" stroke="#ffffff" stroke-width="2"/>
+<circle cx="497.80" cy="173.62" r="3.2" fill="#ea580c" stroke="#ffffff" stroke-width="2"/>
+<circle cx="526.80" cy="159.48" r="3.2" fill="#ea580c" stroke="#ffffff" stroke-width="2"/>
+<circle cx="555.80" cy="149.10" r="3.2" fill="#ea580c" stroke="#ffffff" stroke-width="2"/>
+<circle cx="584.80" cy="140.91" r="3.2" fill="#ea580c" stroke="#ffffff" stroke-width="2"/>
+<circle cx="613.80" cy="134.13" r="3.2" fill="#ea580c" stroke="#ffffff" stroke-width="2"/>
+<circle cx="642.80" cy="128.36" r="3.2" fill="#ea580c" stroke="#ffffff" stroke-width="2"/>
+<circle cx="671.80" cy="123.33" r="3.2" fill="#ea580c" stroke="#ffffff" stroke-width="2"/>
+<circle cx="700.80" cy="118.87" r="3.2" fill="#ea580c" stroke="#ffffff" stroke-width="2"/>
+<text x="538.40" y="121.48" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',system-ui,sans-serif" font-size="13" fill="#ea580c" text-anchor="start" font-weight="normal" >Hₙ</text>
+<text x="550.00" y="244.96" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',system-ui,sans-serif" font-size="13" fill="#64748b" text-anchor="start" font-weight="normal" >还在涨 →</text>
+<text x="90.00" y="368.00" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',system-ui,sans-serif" font-size="14.2" fill="#64748b" text-anchor="start" font-weight="normal" >收敛 = 部分和稳定靠近某个数；发散 = 部分和没有有限极限（哪怕每项都趋于 0）。</text>
+</svg>

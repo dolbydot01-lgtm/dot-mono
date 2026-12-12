@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 460" width="560" height="460">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#475569"/></marker><marker id="arrowRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#dc2626"/></marker><marker id="arrowBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#2563eb"/></marker><marker id="arrowGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#16a34a"/></marker></defs>
+<rect x="0.5" y="0.5" width="559" height="459" rx="16" fill="#ffffff" stroke="#e5e7eb"/>
+<text x="280.00" y="32.00" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',system-ui,sans-serif" font-size="19" fill="#0f172a" text-anchor="middle" font-weight="600" >二元极限：两条路都到原点，海拔却不一样</text>
+<defs><clipPath id="clip_pl"><rect x="70" y="64" width="430" height="286"/></clipPath></defs>
+<line x1="141.67" y1="64.00" x2="141.67" y2="350.00" stroke="#e2e8f0" stroke-width="1" opacity="1.0"/>
+<line x1="213.33" y1="64.00" x2="213.33" y2="350.00" stroke="#e2e8f0" stroke-width="1" opacity="1.0"/>
+<line x1="285.00" y1="64.00" x2="285.00" y2="350.00" stroke="#e2e8f0" stroke-width="1" opacity="1.0"/>
+<line x1="356.67" y1="64.00" x2="356.67" y2="350.00" stroke="#e2e8f0" stroke-width="1" opacity="1.0"/>
+<line x1="428.33" y1="64.00" x2="428.33" y2="350.00" stroke="#e2e8f0" stroke-width="1" opacity="1.0"/>
+<line x1="70.00" y1="111.67" x2="500.00" y2="111.67" stroke="#e2e8f0" stroke-width="1" opacity="1.0"/>
+<line x1="70.00" y1="159.33" x2="500.00" y2="159.33" stroke="#e2e8f0" stroke-width="1" opacity="1.0"/>
+<line x1="70.00" y1="207.00" x2="500.00" y2="207.00" stroke="#e2e8f0" stroke-width="1" opacity="1.0"/>
+<line x1="70.00" y1="254.67" x2="500.00" y2="254.67" stroke="#e2e8f0" stroke-width="1" opacity="1.0"/>
+<line x1="70.00" y1="302.33" x2="500.00" y2="302.33" stroke="#e2e8f0" stroke-width="1" opacity="1.0"/>
+<line x1="70.00" y1="350.00" x2="500.00" y2="350.00" stroke="#475569" stroke-width="1.6" opacity="1.0" marker-end="url(#arrow)"/>
+<line x1="70.00" y1="350.00" x2="70.00" y2="64.00" stroke="#475569" stroke-width="1.6" opacity="1.0" marker-end="url(#arrow)"/>
+<text x="496.00" y="342.00" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',system-ui,sans-serif" font-size="15" fill="#475569" text-anchor="end" font-weight="normal" >x</text>
+<text x="58.00" y="76.00" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',system-ui,sans-serif" font-size="15" fill="#475569" text-anchor="end" font-weight="normal" >y</text>
+<line x1="464.17" y1="344.04" x2="77.17" y2="344.04" stroke="#2563eb" stroke-width="3.2" opacity="1.0"/>
+<line x1="446.25" y1="99.75" x2="77.17" y2="345.23" stroke="#dc2626" stroke-width="3.2" opacity="1.0"/>
+<circle cx="70.00" cy="350.00" r="6" fill="#ffffff" stroke="#dc2626" stroke-width="2.2"/>
+<text x="87.92" y="321.40" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',system-ui,sans-serif" font-size="13" fill="#dc2626" text-anchor="start" font-weight="normal" >O=(0,0)</text>
+<text x="292.17" y="332.04" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',system-ui,sans-serif" font-size="14" fill="#2563eb" text-anchor="start" font-weight="normal" >沿 y=0：f ≡ 0</text>
+<text x="105.83" y="92.60" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',system-ui,sans-serif" font-size="14" fill="#dc2626" text-anchor="start" font-weight="normal" >沿 y=x：f ≡ 1/2</text>
+<text x="123.75" y="218.92" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',system-ui,sans-serif" font-size="14" fill="#64748b" text-anchor="start" font-weight="normal" >路径不同，</text>
+<text x="123.75" y="235.60" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',system-ui,sans-serif" font-size="14" fill="#64748b" text-anchor="start" font-weight="normal" >极限值不同</text>
+<text x="80.00" y="420.00" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',system-ui,sans-serif" font-size="14.2" fill="#64748b" text-anchor="start" font-weight="normal" >f(x,y)=xy/(x²+y²)：沿两条路趋于不同值 ⇒ 二重极限不存在。</text>
+</svg>

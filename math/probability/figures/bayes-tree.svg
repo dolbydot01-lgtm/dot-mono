@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 560" width="840" height="560">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#475569"/></marker><marker id="arrowRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#dc2626"/></marker><marker id="arrowBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#2563eb"/></marker><marker id="arrowGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#16a34a"/></marker></defs>
+<rect x="0.5" y="0.5" width="839" height="559" rx="16" fill="#ffffff" stroke="#e5e7eb"/>
+<text x="420.00" y="32.00" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',system-ui,sans-serif" font-size="19" fill="#0f172a" text-anchor="middle" font-weight="600" >全概率与贝叶斯：顺着树算总概率，逆着树找原因</text>
+<circle cx="62.00" cy="280.00" r="6" fill="#0f172a" stroke="#ffffff" stroke-width="2"/>
+<text x="50.00" y="266.00" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',system-ui,sans-serif" font-size="13" fill="#64748b" text-anchor="end" font-weight="normal" >开始</text>
+<line x1="70.00" y1="280.00" x2="270.00" y2="100.00" stroke="#2563eb" stroke-width="1.8" opacity="1.0" marker-end="url(#arrowBlue)"/>
+<text x="179.00" y="180.00" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',system-ui,sans-serif" font-size="14" fill="#2563eb" text-anchor="middle" font-weight="normal" >P(B₁)</text>
+<rect x="270" y="82" width="60" height="36" rx="8" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+<text x="300.00" y="105.00" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',system-ui,sans-serif" font-size="15" fill="#2563eb" text-anchor="middle" font-weight="600" >B₁</text>
+<line x1="330.00" y1="100.00" x2="586.00" y2="48.00" stroke="#64748b" stroke-width="1.4" opacity="1.0" marker-end="url(#arrow)"/>
+<text x="344.00" y="66.00" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',system-ui,sans-serif" font-size="13" fill="#64748b" text-anchor="start" font-weight="normal" >P(A|B₁)</text>
+<rect x="586" y="32" width="54" height="32" rx="7" fill="#ffffff" stroke="#64748b" stroke-width="1.8"/>
+<text x="613.00" y="53.00" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',system-ui,sans-serif" font-size="14" fill="#64748b" text-anchor="middle" font-weight="600" >A</text>
+<line x1="330.00" y1="100.00" x2="586.00" y2="152.00" stroke="#64748b" stroke-width="1.4" opacity="1.0" marker-end="url(#arrow)"/>
+<text x="344.00" y="118.00" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',system-ui,sans-serif" font-size="13" fill="#64748b" text-anchor="start" font-weight="normal" >P(Aᶜ|B₁)</text>
+<rect x="586" y="136" width="54" height="32" rx="7" fill="#ffffff" stroke="#64748b" stroke-width="1.8"/>
+<text x="613.00" y="157.00" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',system-ui,sans-serif" font-size="14" fill="#64748b" text-anchor="middle" font-weight="600" >Aᶜ</text>
+<line x1="70.00" y1="280.00" x2="270.00" y2="280.00" stroke="#dc2626" stroke-width="2.4" opacity="1.0" marker-end="url(#arrowRed)"/>
+<text x="179.00" y="270.00" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',system-ui,sans-serif" font-size="14" fill="#dc2626" text-anchor="middle" font-weight="normal" >P(B₂)</text>
+<rect x="270" y="262" width="60" height="36" rx="8" fill="#ffffff" stroke="#dc2626" stroke-width="2"/>
+<text x="300.00" y="285.00" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',system-ui,sans-serif" font-size="15" fill="#dc2626" text-anchor="middle" font-weight="600" >B₂</text>
+<line x1="330.00" y1="280.00" x2="586.00" y2="228.00" stroke="#16a34a" stroke-width="2.6" opacity="1.0" marker-end="url(#arrowGreen)"/>
+<text x="344.00" y="246.00" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',system-ui,sans-serif" font-size="13" fill="#16a34a" text-anchor="start" font-weight="normal" >P(A|B₂)</text>
+<rect x="586" y="212" width="54" height="32" rx="7" fill="#ffffff" stroke="#16a34a" stroke-width="1.8"/>
+<text x="613.00" y="233.00" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',system-ui,sans-serif" font-size="14" fill="#16a34a" text-anchor="middle" font-weight="600" >A</text>
+<line x1="330.00" y1="280.00" x2="586.00" y2="332.00" stroke="#64748b" stroke-width="1.4" opacity="1.0" marker-end="url(#arrow)"/>
+<text x="344.00" y="298.00" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',system-ui,sans-serif" font-size="13" fill="#64748b" text-anchor="start" font-weight="normal" >P(Aᶜ|B₂)</text>
+<rect x="586" y="316" width="54" height="32" rx="7" fill="#ffffff" stroke="#64748b" stroke-width="1.8"/>
+<text x="613.00" y="337.00" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',system-ui,sans-serif" font-size="14" fill="#64748b" text-anchor="middle" font-weight="600" >Aᶜ</text>
+<line x1="70.00" y1="280.00" x2="270.00" y2="460.00" stroke="#2563eb" stroke-width="1.8" opacity="1.0" marker-end="url(#arrowBlue)"/>
+<text x="179.00" y="360.00" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',system-ui,sans-serif" font-size="14" fill="#2563eb" text-anchor="middle" font-weight="normal" >P(B₃)</text>
+<rect x="270" y="442" width="60" height="36" rx="8" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+<text x="300.00" y="465.00" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',system-ui,sans-serif" font-size="15" fill="#2563eb" text-anchor="middle" font-weight="600" >B₃</text>
+<line x1="330.00" y1="460.00" x2="586.00" y2="408.00" stroke="#64748b" stroke-width="1.4" opacity="1.0" marker-end="url(#arrow)"/>
+<text x="344.00" y="426.00" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',system-ui,sans-serif" font-size="13" fill="#64748b" text-anchor="start" font-weight="normal" >P(A|B₃)</text>
+<rect x="586" y="392" width="54" height="32" rx="7" fill="#ffffff" stroke="#64748b" stroke-width="1.8"/>
+<text x="613.00" y="413.00" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',system-ui,sans-serif" font-size="14" fill="#64748b" text-anchor="middle" font-weight="600" >A</text>
+<line x1="330.00" y1="460.00" x2="586.00" y2="512.00" stroke="#64748b" stroke-width="1.4" opacity="1.0" marker-end="url(#arrow)"/>
+<text x="344.00" y="478.00" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',system-ui,sans-serif" font-size="13" fill="#64748b" text-anchor="start" font-weight="normal" >P(Aᶜ|B₃)</text>
+<rect x="586" y="496" width="54" height="32" rx="7" fill="#ffffff" stroke="#64748b" stroke-width="1.8"/>
+<text x="613.00" y="517.00" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',system-ui,sans-serif" font-size="14" fill="#64748b" text-anchor="middle" font-weight="600" >Aᶜ</text>
+<rect x="24" y="516" width="792" height="30" rx="8" fill="#dbeafe" opacity="0.65"/>
+<text x="40.00" y="537.00" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',system-ui,sans-serif" font-size="14.2" fill="#0f172a" text-anchor="start" font-weight="normal" >全概率：P(A)=Σ P(Bᵢ)P(A|Bᵢ)       贝叶斯：P(B₂|A)=P(B₂)P(A|B₂) / P(A)</text>
+</svg>

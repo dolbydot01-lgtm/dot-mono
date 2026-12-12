@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 560" width="780" height="560">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#475569"/></marker><marker id="arrowRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#dc2626"/></marker><marker id="arrowBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#2563eb"/></marker><marker id="arrowGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#16a34a"/></marker></defs>
+<rect x="0.5" y="0.5" width="779" height="559" rx="16" fill="#ffffff" stroke="#e5e7eb"/>
+<text x="390.00" y="32.00" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',system-ui,sans-serif" font-size="19" fill="#0f172a" text-anchor="middle" font-weight="600" >事件运算的集合图：概率就是“面积占比”</text>
+<rect x="24" y="54" width="352" height="220" rx="12" fill="#f8fafc" stroke="#e5e7eb"/>
+<text x="40.00" y="80.00" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',system-ui,sans-serif" font-size="15.5" fill="#0f172a" text-anchor="start" font-weight="600" >① A∪B：至少一个发生</text>
+<text x="40.00" y="258.00" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',system-ui,sans-serif" font-size="13" fill="#64748b" text-anchor="start" font-weight="normal" >并 = 两块一起涂</text>
+<rect x="42" y="96" width="316" height="150" rx="8" fill="#ffffff" stroke="#e5e7eb"/>
+<text x="340.00" y="120.00" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',system-ui,sans-serif" font-size="14" fill="#64748b" text-anchor="end" font-weight="normal" >Ω</text>
+<defs><clipPath id="so0"><circle cx="174" cy="166" r="62"/></clipPath></defs>
+<circle cx="174" cy="166" r="62" fill="#2563eb" opacity="0.42" stroke="#2563eb" stroke-width="2"/>
+<circle cx="259" cy="166" r="62" fill="#2563eb" opacity="0.42" stroke="#2563eb" stroke-width="2"/>
+<text x="132.00" y="120.00" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',system-ui,sans-serif" font-size="16" fill="#2563eb" text-anchor="start" font-weight="600" >A</text>
+<text x="301.00" y="120.00" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',system-ui,sans-serif" font-size="16" fill="#2563eb" text-anchor="start" font-weight="600" >B</text>
+<rect x="404" y="54" width="352" height="220" rx="12" fill="#f8fafc" stroke="#e5e7eb"/>
+<text x="420.00" y="80.00" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',system-ui,sans-serif" font-size="15.5" fill="#0f172a" text-anchor="start" font-weight="600" >② A∩B：同时发生</text>
+<text x="420.00" y="258.00" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',system-ui,sans-serif" font-size="13" fill="#64748b" text-anchor="start" font-weight="normal" >交 = 只涂重叠部分</text>
+<rect x="422" y="96" width="316" height="150" rx="8" fill="#ffffff" stroke="#e5e7eb"/>
+<text x="720.00" y="120.00" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',system-ui,sans-serif" font-size="14" fill="#64748b" text-anchor="end" font-weight="normal" >Ω</text>
+<defs><clipPath id="so1"><circle cx="554" cy="166" r="62"/></clipPath></defs>
+<circle cx="554" cy="166" r="62" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+<circle cx="639" cy="166" r="62" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+<circle cx="639" cy="166" r="62" fill="#dc2626" opacity="0.55" clip-path="url(#so1)"/>
+<text x="512.00" y="120.00" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',system-ui,sans-serif" font-size="16" fill="#2563eb" text-anchor="start" font-weight="600" >A</text>
+<text x="681.00" y="120.00" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',system-ui,sans-serif" font-size="16" fill="#2563eb" text-anchor="start" font-weight="600" >B</text>
+<rect x="24" y="294" width="352" height="220" rx="12" fill="#f8fafc" stroke="#e5e7eb"/>
+<text x="40.00" y="320.00" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',system-ui,sans-serif" font-size="15.5" fill="#0f172a" text-anchor="start" font-weight="600" >③ Aᶜ：A 不发生</text>
+<text x="40.00" y="498.00" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',system-ui,sans-serif" font-size="13" fill="#64748b" text-anchor="start" font-weight="normal" >补 = 涂满 A 的外面</text>
+<rect x="42" y="336" width="316" height="150" rx="8" fill="#ffffff" stroke="#e5e7eb"/>
+<text x="340.00" y="360.00" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',system-ui,sans-serif" font-size="14" fill="#64748b" text-anchor="end" font-weight="normal" >Ω</text>
+<defs><clipPath id="so2"><circle cx="174" cy="406" r="62"/></clipPath></defs>
+<rect x="42" y="336" width="316" height="150" rx="8" fill="#16a34a" opacity="0.18"/>
+<circle cx="174" cy="406" r="62" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+<text x="132.00" y="360.00" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',system-ui,sans-serif" font-size="16" fill="#2563eb" text-anchor="start" font-weight="600" >A</text>
+<text x="310.00" y="444.00" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',system-ui,sans-serif" font-size="17" fill="#16a34a" text-anchor="end" font-weight="600" >Aᶜ</text>
+<rect x="404" y="294" width="352" height="220" rx="12" fill="#f8fafc" stroke="#e5e7eb"/>
+<text x="420.00" y="320.00" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',system-ui,sans-serif" font-size="15.5" fill="#0f172a" text-anchor="start" font-weight="600" >④ A−B：A 发生且 B 不发生</text>
+<text x="420.00" y="498.00" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',system-ui,sans-serif" font-size="13" fill="#64748b" text-anchor="start" font-weight="normal" >差 = A 去掉 B</text>
+<rect x="422" y="336" width="316" height="150" rx="8" fill="#ffffff" stroke="#e5e7eb"/>
+<text x="720.00" y="360.00" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',system-ui,sans-serif" font-size="14" fill="#64748b" text-anchor="end" font-weight="normal" >Ω</text>
+<defs><clipPath id="so3"><circle cx="554" cy="406" r="62"/></clipPath></defs>
+<circle cx="554" cy="406" r="62" fill="#2563eb" opacity="0.42" stroke="#2563eb" stroke-width="2"/>
+<circle cx="639" cy="406" r="62" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+<text x="512.00" y="360.00" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',system-ui,sans-serif" font-size="16" fill="#2563eb" text-anchor="start" font-weight="600" >A</text>
+<text x="681.00" y="360.00" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',system-ui,sans-serif" font-size="16" fill="#2563eb" text-anchor="start" font-weight="600" >B</text>
+<text x="516.00" y="408.00" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',system-ui,sans-serif" font-size="14" fill="#2563eb" text-anchor="end" font-weight="600" >A−B</text>
+<text x="70.00" y="540.00" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',system-ui,sans-serif" font-size="14.5" fill="#64748b" text-anchor="start" font-weight="normal" >把中文事件翻译成集合后，概率的加减就变成了“涂色面积的加减”。</text>
+</svg>

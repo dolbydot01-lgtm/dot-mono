@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 500" width="720" height="500">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#475569"/></marker><marker id="arrowRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#dc2626"/></marker><marker id="arrowBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#2563eb"/></marker><marker id="arrowGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#16a34a"/></marker></defs>
+<rect x="0.5" y="0.5" width="719" height="499" rx="16" fill="#ffffff" stroke="#e5e7eb"/>
+<text x="360.00" y="32.00" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',system-ui,sans-serif" font-size="19" fill="#0f172a" text-anchor="middle" font-weight="600" >特征向量：变换后方向不变的向量；特征值就是伸缩倍数</text>
+<line x1="70.00" y1="430.00" x2="650.00" y2="430.00" stroke="#475569" stroke-width="1.6" opacity="1.0" marker-end="url(#arrow)"/>
+<line x1="70.00" y1="430.00" x2="70.00" y2="70.00" stroke="#475569" stroke-width="1.6" opacity="1.0" marker-end="url(#arrow)"/>
+<text x="646.00" y="422.00" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',system-ui,sans-serif" font-size="15" fill="#475569" text-anchor="end" font-weight="normal" >x</text>
+<text x="58.00" y="82.00" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',system-ui,sans-serif" font-size="15" fill="#475569" text-anchor="end" font-weight="normal" >y</text>
+<line x1="186.00" y1="70.00" x2="186.00" y2="430.00" stroke="#e2e8f0" stroke-width="1" opacity="1.0"/>
+<line x1="302.00" y1="70.00" x2="302.00" y2="430.00" stroke="#e2e8f0" stroke-width="1" opacity="1.0"/>
+<line x1="418.00" y1="70.00" x2="418.00" y2="430.00" stroke="#e2e8f0" stroke-width="1" opacity="1.0"/>
+<line x1="534.00" y1="70.00" x2="534.00" y2="430.00" stroke="#e2e8f0" stroke-width="1" opacity="1.0"/>
+<line x1="70.00" y1="142.00" x2="650.00" y2="142.00" stroke="#e2e8f0" stroke-width="1" opacity="1.0"/>
+<line x1="70.00" y1="214.00" x2="650.00" y2="214.00" stroke="#e2e8f0" stroke-width="1" opacity="1.0"/>
+<line x1="70.00" y1="286.00" x2="650.00" y2="286.00" stroke="#e2e8f0" stroke-width="1" opacity="1.0"/>
+<line x1="70.00" y1="358.00" x2="650.00" y2="358.00" stroke="#e2e8f0" stroke-width="1" opacity="1.0"/>
+<circle cx="360.00" cy="250.00" r="116.00" fill="none" stroke="#64748b" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="249.80" y="174.40" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',system-ui,sans-serif" font-size="13" fill="#64748b" text-anchor="start" font-weight="normal" >单位圆</text>
+<ellipse cx="360.00" cy="250.00" rx="232.00" ry="116.00" transform="rotate(-45 360.00 250.00)" fill="none" stroke="#2563eb" stroke-width="2.5"/>
+<text x="481.80" y="124.00" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',system-ui,sans-serif" font-size="13" fill="#2563eb" text-anchor="start" font-weight="normal" >A(单位圆)</text>
+<circle cx="442.02" cy="199.09" r="4.5" fill="#16a34a" stroke="#ffffff" stroke-width="2"/>
+<text x="450.02" y="213.09" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',system-ui,sans-serif" font-size="13" fill="#16a34a" text-anchor="start" font-weight="normal" >v₁</text>
+<line x1="360.00" y1="250.00" x2="524.05" y2="148.18" stroke="#dc2626" stroke-width="2.6" opacity="1" marker-end="url(#arrowRed)"/>
+<text x="534.05" y="164.18" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',system-ui,sans-serif" font-size="13" fill="#dc2626" text-anchor="start" font-weight="normal" >λ=2</text>
+<circle cx="442.02" cy="300.91" r="4.5" fill="#16a34a" stroke="#ffffff" stroke-width="2"/>
+<text x="450.02" y="318.91" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',system-ui,sans-serif" font-size="13" fill="#16a34a" text-anchor="start" font-weight="normal" >v₂</text>
+<line x1="360.00" y1="250.00" x2="442.02" y2="300.91" stroke="#dc2626" stroke-width="2.6" opacity="1" marker-end="url(#arrowRed)"/>
+<text x="452.02" y="288.91" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',system-ui,sans-serif" font-size="13" fill="#dc2626" text-anchor="start" font-weight="normal" >λ=1</text>
+<text x="90.00" y="475.00" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',system-ui,sans-serif" font-size="14.0" fill="#64748b" text-anchor="start" font-weight="normal" >实对称矩阵：特征向量互相正交；把坐标轴转到特征向量方向，变换就变成单纯的伸缩。</text>
+</svg>

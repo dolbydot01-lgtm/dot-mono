@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 400" width="780" height="400">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#475569"/></marker><marker id="arrowRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#dc2626"/></marker><marker id="arrowBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#2563eb"/></marker><marker id="arrowGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#16a34a"/></marker></defs>
+<rect x="0.5" y="0.5" width="779" height="399" rx="16" fill="#ffffff" stroke="#e5e7eb"/>
+<text x="390.00" y="32.00" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',system-ui,sans-serif" font-size="19" fill="#0f172a" text-anchor="middle" font-weight="600" >两个独立均匀分布相加：密度是“滑动重叠面积”</text>
+<rect x="24" y="52" width="352" height="300" rx="12" fill="#f8fafc" stroke="#e5e7eb"/>
+<text x="40.00" y="78.00" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',system-ui,sans-serif" font-size="15" fill="#0f172a" text-anchor="start" font-weight="600" >① 固定 f_X，滑动 f_Y</text>
+<line x1="60.00" y1="292.00" x2="350.00" y2="292.00" stroke="#475569" stroke-width="1.6" opacity="1.0" marker-end="url(#arrow)"/>
+<line x1="60.00" y1="292.00" x2="60.00" y2="102.00" stroke="#475569" stroke-width="1.6" opacity="1.0" marker-end="url(#arrow)"/>
+<text x="346.00" y="284.00" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',system-ui,sans-serif" font-size="15" fill="#475569" text-anchor="end" font-weight="normal" >x</text>
+<text x="48.00" y="114.00" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',system-ui,sans-serif" font-size="15" fill="#475569" text-anchor="end" font-weight="normal" >y</text>
+<rect x="60.00" y="145.85" width="145.00" height="146.15" fill="#2563eb" opacity="0.14" stroke="#2563eb" stroke-width="1.8"/>
+<rect x="103.50" y="145.85" width="145.00" height="146.15" fill="#ea580c" opacity="0.14" stroke="#ea580c" stroke-width="1.8" stroke-dasharray="5 4"/>
+<rect x="103.50" y="145.85" width="101.50" height="146.15" fill="#16a34a" opacity="0.35"/>
+<text x="154.25" y="211.62" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',system-ui,sans-serif" font-size="13" fill="#16a34a" text-anchor="middle" font-weight="600" >重叠长度</text>
+<text x="248.50" y="314.00" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',system-ui,sans-serif" font-size="14" fill="#ea580c" text-anchor="middle" font-weight="normal" >z</text>
+<text x="89.00" y="128.31" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',system-ui,sans-serif" font-size="14" fill="#2563eb" text-anchor="start" font-weight="normal" >f_X</text>
+<text x="212.25" y="128.31" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',system-ui,sans-serif" font-size="14" fill="#ea580c" text-anchor="start" font-weight="normal" >f_Y(z−·)</text>
+<rect x="404" y="52" width="352" height="300" rx="12" fill="#f8fafc" stroke="#e5e7eb"/>
+<text x="420.00" y="78.00" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',system-ui,sans-serif" font-size="15" fill="#0f172a" text-anchor="start" font-weight="600" >② X+Y 的密度：三角形</text>
+<line x1="440.00" y1="292.00" x2="730.00" y2="292.00" stroke="#475569" stroke-width="1.6" opacity="1.0" marker-end="url(#arrow)"/>
+<line x1="440.00" y1="292.00" x2="440.00" y2="102.00" stroke="#475569" stroke-width="1.6" opacity="1.0" marker-end="url(#arrow)"/>
+<text x="726.00" y="284.00" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',system-ui,sans-serif" font-size="15" fill="#475569" text-anchor="end" font-weight="normal" >z</text>
+<text x="428.00" y="114.00" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',system-ui,sans-serif" font-size="15" fill="#475569" text-anchor="end" font-weight="normal" >y</text>
+<path d="M 440.00,292.00 L 585.00,145.85 L 730.00,292.00" stroke="#dc2626" stroke-width="2.8" fill="#fee2e2" opacity="0.8" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="585.00" y="128.31" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',system-ui,sans-serif" font-size="14" fill="#dc2626" text-anchor="middle" font-weight="normal" >三角形密度 f(z)</text>
+<text x="40.00" y="372.00" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',system-ui,sans-serif" font-size="13.5" fill="#64748b" text-anchor="start" font-weight="normal" >卷积公式：f(z)=∫ f_X(x) f_Y(z−x) dx。</text>
+<text x="40.00" y="392.00" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',system-ui,sans-serif" font-size="13.5" fill="#64748b" text-anchor="start" font-weight="normal" >对两个均匀分布，积分就是两个矩形的重叠长度。</text>
+</svg>

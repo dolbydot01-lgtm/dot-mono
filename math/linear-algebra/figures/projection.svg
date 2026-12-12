@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 460" width="640" height="460">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#475569"/></marker><marker id="arrowRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#dc2626"/></marker><marker id="arrowBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#2563eb"/></marker><marker id="arrowGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#16a34a"/></marker></defs>
+<rect x="0.5" y="0.5" width="639" height="459" rx="16" fill="#ffffff" stroke="#e5e7eb"/>
+<text x="320.00" y="32.00" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',system-ui,sans-serif" font-size="19" fill="#0f172a" text-anchor="middle" font-weight="600" >内积就是投影：b 在 a 方向上的“影子”</text>
+<line x1="60.00" y1="390.00" x2="600.00" y2="390.00" stroke="#475569" stroke-width="1.6" opacity="1.0" marker-end="url(#arrow)"/>
+<line x1="60.00" y1="390.00" x2="60.00" y2="70.00" stroke="#475569" stroke-width="1.6" opacity="1.0" marker-end="url(#arrow)"/>
+<text x="596.00" y="382.00" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',system-ui,sans-serif" font-size="15" fill="#475569" text-anchor="end" font-weight="normal" >x</text>
+<text x="48.00" y="82.00" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',system-ui,sans-serif" font-size="15" fill="#475569" text-anchor="end" font-weight="normal" >y</text>
+<line x1="150.00" y1="70.00" x2="150.00" y2="390.00" stroke="#e2e8f0" stroke-width="1" opacity="1.0"/>
+<line x1="240.00" y1="70.00" x2="240.00" y2="390.00" stroke="#e2e8f0" stroke-width="1" opacity="1.0"/>
+<line x1="330.00" y1="70.00" x2="330.00" y2="390.00" stroke="#e2e8f0" stroke-width="1" opacity="1.0"/>
+<line x1="420.00" y1="70.00" x2="420.00" y2="390.00" stroke="#e2e8f0" stroke-width="1" opacity="1.0"/>
+<line x1="510.00" y1="70.00" x2="510.00" y2="390.00" stroke="#e2e8f0" stroke-width="1" opacity="1.0"/>
+<line x1="60.00" y1="123.33" x2="600.00" y2="123.33" stroke="#e2e8f0" stroke-width="1" opacity="1.0"/>
+<line x1="60.00" y1="176.67" x2="600.00" y2="176.67" stroke="#e2e8f0" stroke-width="1" opacity="1.0"/>
+<line x1="60.00" y1="230.00" x2="600.00" y2="230.00" stroke="#e2e8f0" stroke-width="1" opacity="1.0"/>
+<line x1="60.00" y1="283.33" x2="600.00" y2="283.33" stroke="#e2e8f0" stroke-width="1" opacity="1.0"/>
+<line x1="60.00" y1="336.67" x2="600.00" y2="336.67" stroke="#e2e8f0" stroke-width="1" opacity="1.0"/>
+<line x1="127.50" y1="344.29" x2="532.50" y2="252.86" stroke="#2563eb" stroke-width="2.8" opacity="1" marker-end="url(#arrowBlue)"/>
+<text x="540.50" y="244.86" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',system-ui,sans-serif" font-size="14" fill="#2563eb" text-anchor="start" font-weight="normal" >a</text>
+<line x1="127.50" y1="344.29" x2="330.00" y2="115.71" stroke="#16a34a" stroke-width="2.8" opacity="1" marker-end="url(#arrowGreen)"/>
+<text x="338.00" y="107.71" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',system-ui,sans-serif" font-size="14" fill="#16a34a" text-anchor="start" font-weight="normal" >b</text>
+<line x1="127.50" y1="344.29" x2="411.00" y2="280.29" stroke="#ea580c" stroke-width="3.2" opacity="1.0"/>
+<text x="403.00" y="302.29" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',system-ui,sans-serif" font-size="14" fill="#ea580c" text-anchor="end" font-weight="600" >projₐb</text>
+<line x1="330.00" y1="115.71" x2="411.00" y2="280.29" stroke="#dc2626" stroke-width="1.8" opacity="1.0" stroke-dasharray="5 4"/>
+<text x="378.50" y="198.00" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',system-ui,sans-serif" font-size="13" fill="#dc2626" text-anchor="start" font-weight="normal" >残差</text>
+<text x="438.00" y="202.57" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',system-ui,sans-serif" font-size="13" fill="#64748b" text-anchor="start" font-weight="normal" >a·(b−p)=0</text>
+<text x="80.00" y="430.00" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',system-ui,sans-serif" font-size="14.0" fill="#64748b" text-anchor="start" font-weight="normal" >投影 p = (a·b)/(a·a) · a；残差 b−p 与 a 垂直，这就是最小二乘的几何原型。</text>
+</svg>

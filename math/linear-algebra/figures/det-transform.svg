@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 440" width="800" height="440">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#475569"/></marker><marker id="arrowRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#dc2626"/></marker><marker id="arrowBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#2563eb"/></marker><marker id="arrowGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#16a34a"/></marker></defs>
+<rect x="0.5" y="0.5" width="799" height="439" rx="16" fill="#ffffff" stroke="#e5e7eb"/>
+<text x="400.00" y="32.00" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',system-ui,sans-serif" font-size="19" fill="#0f172a" text-anchor="middle" font-weight="600" >行列式是面积/体积的伸缩倍数；det=0 表示空间被压扁</text>
+<rect x="20" y="52" width="380" height="340" rx="12" fill="#f8fafc" stroke="#e5e7eb"/>
+<text x="36.00" y="78.00" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',system-ui,sans-serif" font-size="15" fill="#0f172a" text-anchor="start" font-weight="600" >① det=1.65：面积放大</text>
+<line x1="62.00" y1="360.00" x2="364.00" y2="360.00" stroke="#475569" stroke-width="1.6" opacity="1.0" marker-end="url(#arrow)"/>
+<line x1="62.00" y1="360.00" x2="62.00" y2="100.00" stroke="#475569" stroke-width="1.6" opacity="1.0" marker-end="url(#arrow)"/>
+<text x="360.00" y="352.00" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',system-ui,sans-serif" font-size="15" fill="#475569" text-anchor="end" font-weight="normal" >x</text>
+<text x="50.00" y="112.00" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',system-ui,sans-serif" font-size="15" fill="#475569" text-anchor="end" font-weight="normal" >y</text>
+<line x1="112.33" y1="100.00" x2="112.33" y2="360.00" stroke="#e2e8f0" stroke-width="1" opacity="1.0"/>
+<line x1="162.67" y1="100.00" x2="162.67" y2="360.00" stroke="#e2e8f0" stroke-width="1" opacity="1.0"/>
+<line x1="213.00" y1="100.00" x2="213.00" y2="360.00" stroke="#e2e8f0" stroke-width="1" opacity="1.0"/>
+<line x1="263.33" y1="100.00" x2="263.33" y2="360.00" stroke="#e2e8f0" stroke-width="1" opacity="1.0"/>
+<line x1="313.67" y1="100.00" x2="313.67" y2="360.00" stroke="#e2e8f0" stroke-width="1" opacity="1.0"/>
+<line x1="62.00" y1="143.33" x2="364.00" y2="143.33" stroke="#e2e8f0" stroke-width="1" opacity="1.0"/>
+<line x1="62.00" y1="186.67" x2="364.00" y2="186.67" stroke="#e2e8f0" stroke-width="1" opacity="1.0"/>
+<line x1="62.00" y1="230.00" x2="364.00" y2="230.00" stroke="#e2e8f0" stroke-width="1" opacity="1.0"/>
+<line x1="62.00" y1="273.33" x2="364.00" y2="273.33" stroke="#e2e8f0" stroke-width="1" opacity="1.0"/>
+<line x1="62.00" y1="316.67" x2="364.00" y2="316.67" stroke="#e2e8f0" stroke-width="1" opacity="1.0"/>
+<polygon points="129.11,302.22 213.00,302.22 213.00,230.00 129.11,230.00" fill="#64748b" stroke="none" stroke-width="1.5" opacity="0.13"/>
+<path d="M 129.11,302.22 L 213.00,302.22 L 213.00,230.00 L 129.11,230.00 L 129.11,302.22" stroke="#64748b" stroke-width="1.6" fill="none" opacity="1.0" stroke-dasharray="5 4" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="129.11,302.22 254.94,280.56 296.89,193.89 171.06,215.56" fill="#2563eb" stroke="none" stroke-width="1.5" opacity="0.22"/>
+<path d="M 129.11,302.22 L 254.94,280.56 L 296.89,193.89 L 171.06,215.56 L 129.11,302.22" stroke="#2563eb" stroke-width="2.2" fill="none" opacity="1.0" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="129.11" y1="302.22" x2="213.00" y2="302.22" stroke="#64748b" stroke-width="1.8" opacity="1" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
+<text x="221.00" y="294.22" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',system-ui,sans-serif" font-size="14" fill="#64748b" text-anchor="start" font-weight="normal" >e₁</text>
+<line x1="129.11" y1="302.22" x2="129.11" y2="230.00" stroke="#64748b" stroke-width="1.8" opacity="1" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
+<text x="137.11" y="222.00" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',system-ui,sans-serif" font-size="14" fill="#64748b" text-anchor="start" font-weight="normal" >e₂</text>
+<line x1="129.11" y1="302.22" x2="254.94" y2="280.56" stroke="#2563eb" stroke-width="2.6" opacity="1" marker-end="url(#arrowBlue)"/>
+<text x="262.94" y="272.56" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',system-ui,sans-serif" font-size="14" fill="#2563eb" text-anchor="start" font-weight="normal" >Ae₁</text>
+<line x1="129.11" y1="302.22" x2="171.06" y2="215.56" stroke="#2563eb" stroke-width="2.6" opacity="1" marker-end="url(#arrowBlue)"/>
+<text x="179.06" y="207.56" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',system-ui,sans-serif" font-size="14" fill="#2563eb" text-anchor="start" font-weight="normal" >Ae₂</text>
+<text x="133.31" y="125.28" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',system-ui,sans-serif" font-size="14" fill="#2563eb" text-anchor="start" font-weight="600" >det A = 1.65</text>
+<rect x="400" y="52" width="380" height="340" rx="12" fill="#f8fafc" stroke="#e5e7eb"/>
+<text x="416.00" y="78.00" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',system-ui,sans-serif" font-size="15" fill="#0f172a" text-anchor="start" font-weight="600" >② det=0：平面压成一条线</text>
+<line x1="442.00" y1="360.00" x2="744.00" y2="360.00" stroke="#475569" stroke-width="1.6" opacity="1.0" marker-end="url(#arrow)"/>
+<line x1="442.00" y1="360.00" x2="442.00" y2="100.00" stroke="#475569" stroke-width="1.6" opacity="1.0" marker-end="url(#arrow)"/>
+<text x="740.00" y="352.00" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',system-ui,sans-serif" font-size="15" fill="#475569" text-anchor="end" font-weight="normal" >x</text>
+<text x="430.00" y="112.00" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',system-ui,sans-serif" font-size="15" fill="#475569" text-anchor="end" font-weight="normal" >y</text>
+<line x1="492.33" y1="100.00" x2="492.33" y2="360.00" stroke="#e2e8f0" stroke-width="1" opacity="1.0"/>
+<line x1="542.67" y1="100.00" x2="542.67" y2="360.00" stroke="#e2e8f0" stroke-width="1" opacity="1.0"/>
+<line x1="593.00" y1="100.00" x2="593.00" y2="360.00" stroke="#e2e8f0" stroke-width="1" opacity="1.0"/>
+<line x1="643.33" y1="100.00" x2="643.33" y2="360.00" stroke="#e2e8f0" stroke-width="1" opacity="1.0"/>
+<line x1="693.67" y1="100.00" x2="693.67" y2="360.00" stroke="#e2e8f0" stroke-width="1" opacity="1.0"/>
+<line x1="442.00" y1="143.33" x2="744.00" y2="143.33" stroke="#e2e8f0" stroke-width="1" opacity="1.0"/>
+<line x1="442.00" y1="186.67" x2="744.00" y2="186.67" stroke="#e2e8f0" stroke-width="1" opacity="1.0"/>
+<line x1="442.00" y1="230.00" x2="744.00" y2="230.00" stroke="#e2e8f0" stroke-width="1" opacity="1.0"/>
+<line x1="442.00" y1="273.33" x2="744.00" y2="273.33" stroke="#e2e8f0" stroke-width="1" opacity="1.0"/>
+<line x1="442.00" y1="316.67" x2="744.00" y2="316.67" stroke="#e2e8f0" stroke-width="1" opacity="1.0"/>
+<polygon points="509.11,302.22 593.00,302.22 593.00,230.00 509.11,230.00" fill="#64748b" stroke="none" stroke-width="1.5" opacity="0.13"/>
+<path d="M 509.11,302.22 L 593.00,302.22 L 593.00,230.00 L 509.11,230.00 L 509.11,302.22" stroke="#64748b" stroke-width="1.6" fill="none" opacity="1.0" stroke-dasharray="5 4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M 509.11,302.22 L 676.89,230.00" stroke="#dc2626" stroke-width="4.0" fill="none" opacity="1.0" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="509.11" y1="302.22" x2="593.00" y2="266.11" stroke="#dc2626" stroke-width="2.6" opacity="1" marker-end="url(#arrowRed)"/>
+<text x="601.00" y="258.11" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',system-ui,sans-serif" font-size="14" fill="#dc2626" text-anchor="start" font-weight="normal" >Be₁</text>
+<line x1="509.11" y1="302.22" x2="676.89" y2="230.00" stroke="#dc2626" stroke-width="2.6" opacity="1" marker-end="url(#arrowRed)"/>
+<text x="684.89" y="222.00" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',system-ui,sans-serif" font-size="14" fill="#dc2626" text-anchor="start" font-weight="normal" >Be₂</text>
+<text x="513.31" y="125.28" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',system-ui,sans-serif" font-size="14" fill="#dc2626" text-anchor="start" font-weight="600" >det B = 0，rank B = 1</text>
+<text x="605.58" y="284.17" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',system-ui,sans-serif" font-size="13" fill="#dc2626" text-anchor="start" font-weight="normal" >像是一条线</text>
+<text x="90.00" y="418.00" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',system-ui,sans-serif" font-size="14.2" fill="#64748b" text-anchor="start" font-weight="normal" >det 的绝对值 = 面积伸缩倍数；符号 = 是否翻转定向。det=0 ⇔ 降维 ⇔ 不可逆。</text>
+</svg>

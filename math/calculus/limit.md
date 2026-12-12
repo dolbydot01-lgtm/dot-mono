@@ -12,43 +12,8 @@ $$
 
 > **阅读约定**
 >
-> 本文按 `# target` 的条目逐项展开：每个概念先给**数学定义**，再给 **Lean 4 / Mathlib** 写法。
-> Lean 代码只展示关键代码，不要求整段编译；所有 Mathlib 名称均写全限定名，并在注释中给出英文全称与中文含义。
-> 代码前的 `import` / `open` 是必要的准备工作：
+> 本文按 `# target` 的条目逐项展开：每个概念先给**数学定义**，再配“白话版”和示意图（图片在 `figures/` 下），帮助建立直观。
 
-```lean
-import Mathlib
--- `import Mathlib`：导入整个 Mathlib 数学库（学习阶段最省事）
-
-open Filter
--- `open Filter`：让 `Tendsto`、`atTop`、`atBot` 等名字无需前缀即可使用
-
-open scoped Topology
--- `open scoped Topology`：打开拓扑记号作用域，才能写 `𝓝`、`𝓝[≠]`、`𝓝[<]`、`𝓝[>]`
-
-open scoped Asymptotics
--- `open scoped Asymptotics`：打开渐近记号作用域，才能写 `=o`、`=O`、`~[l]`
-```
-
----
-
-## 0. 记号对照表
-
-| 数学写法 | Lean 4 / Mathlib 写法 | 说明 |
-|---|---|---|
-| $x \to x_0$（双侧、去心） | `Tendsto f (𝓝[≠] x₀) (𝓝 L)` | `𝓝` = `nhds`（neighborhoods，邻域滤子）；`𝓝[≠] x₀` = 去心邻域 |
-| $x \to x_0^-$ | `Tendsto f (𝓝[<] x₀) (𝓝 L)` | 左极限；`𝓝[<] x₀` = `nhdsWithin x₀ (Set.Iio x₀)` |
-| $x \to x_0^+$ | `Tendsto f (𝓝[>] x₀) (𝓝 L)` | 右极限；`𝓝[>] x₀` = `nhdsWithin x₀ (Set.Ioi x₀)` |
-| $x \to +\infty$ | `Tendsto f Filter.atTop (𝓝 L)` | `atTop` = 无穷远处的滤子 |
-| $x \to -\infty$ | `Tendsto f Filter.atBot (𝓝 L)` | `atBot` = 负无穷远处的滤子 |
-| $n \to \infty$ | `Tendsto u Filter.atTop (𝓝 a)` | 数列极限 |
-| $\lim f = L$ | `Tendsto f l (𝓝 L)` | 滤子（filter）统一语言 |
-| 「最终」$P$ 成立 | `∀ᶠ x in l, P x` | `∀ᶠ` 读作 eventually（最终） |
-| $f$ 在 $x_0$ 连续 | `ContinuousAt f x₀` | 极限用 `𝓝 x₀`（含 $x_0$），不是去心邻域 |
-| $f$ 连续 | `Continuous f` | 每一点连续 |
-| $f$ 在集合 $s$ 上连续 | `ContinuousOn f s` | 每点沿 `𝓝[s] x` 连续 |
-
-**记住三个核心名字**：`Filter.Tendsto`（极限）、`nhds`（邻域）、`Filter.atTop`（趋于正无穷）。
 
 ---
 
@@ -67,20 +32,6 @@ $$
 
 **表示法**：解析法（公式）、表格法、图像法。分段函数也是解析表示法的一种。
 
-```lean
--- 函数就是一个映射 f : α → β；α 是定义域所在的类型，β 是到达的类型
-def square (x : ℝ) : ℝ := x ^ 2
--- 这是一个从 ℝ 到 ℝ 的函数，对应法则为 x ↦ x²
-
--- 把定义域显式限制成集合 D : Set ℝ 时，用子类型（subtype）↥D 表示
-def squareOnD (D : Set ℝ) (x : D) : ℝ := (x : ℝ) ^ 2
--- `x : D` 读作“x 是 D 中的元素”；`(x : ℝ)` 把子类型元素强制转回实数
-
--- Set.graphOn：函数 f 在集合 s 上的图像（graph）
-#check Set.graphOn
--- 类型：Set.graphOn (f : α → β) (s : Set α) : Set (α × β)
--- 即图像是序对集合 {(x, f x) | x ∈ s}
-```
 
 > **考试要点**：判断两个函数是否相同，先看定义域是否相同。例如 $f(x) = x$ 与 $g(x) = \frac{x^2}{x}$ 不是同一函数（后者定义域不含 $0$）。
 
@@ -100,16 +51,6 @@ $$
 
 等价说法：$f$ 在 $s$ 上有界 ⇔ $f$ 在 $s$ 上既有上界又有下界。无界 ⇔ $\forall M > 0,\ \exists x \in s,\ |f(x)| > M$。
 
-```lean
--- 有界性（boundedness）：存在常数 M 控制 |f x| 的大小
-def BoundedOn (f : ℝ → ℝ) (s : Set ℝ) : Prop :=
-  ∃ M : ℝ, 0 ≤ M ∧ ∀ x ∈ s, |f x| ≤ M
--- `|f x|` 是实数绝对值（absolute value）
-
--- Mathlib 中对一般度量空间统一使用 Bornology.IsBounded（bornology = 有界性结构）
-#check Bornology.IsBounded
--- 类型：Bornology.IsBounded (s : Set α) : Prop
-```
 
 > **例.** $\sin x$ 在 $\mathbb{R}$ 上有界（$|\sin x|\le 1$）；$\frac{1}{x}$ 在 $(0,1)$ 上无界；$x\sin x$ 在 $\mathbb{R}$ 上无界（但不是无穷大，见 2.4）。
 
@@ -121,12 +62,6 @@ def BoundedOn (f : ℝ → ℝ) (s : Set ℝ) : Prop :=
 
 **判定**：后续可用导数符号判定（$f' \ge 0$ ⇒ 递增，$f' \le 0$ ⇒ 递减）；定义法通常用于分段函数与抽象函数。
 
-```lean
-#check Monotone    -- 单调递增（monotone）：a ≤ b ⇒ f a ≤ f b
-#check StrictMono  -- 严格单调递增（strictly monotone）
-#check Antitone    -- 单调递减（antitone）：a ≤ b ⇒ f a ≥ f b
-#check StrictAnti  -- 严格单调递减（strictly antitone）
-```
 
 #### 1.2.3 周期性（periodicity）
 
@@ -141,14 +76,6 @@ $$
 - $\sin x,\ \cos x$ 的最小正周期为 $2\pi$；
 - $\tan x$ 的最小正周期为 $\pi$。
 
-```lean
-#check Function.Periodic
--- 类型：Function.Periodic (f : α → β) (c : α) : Prop
--- 含义：∀ x, f (x + c) = f x，即 c 是 f 的一个周期（period）
-
-#check Function.Antiperiodic
--- 反周期（antiperiodic）：f (x + c) = - f x
-```
 
 #### 1.2.4 奇偶性（parity）
 
@@ -156,13 +83,6 @@ $$
 - 若 $\forall x \in D,\ f(-x) = -f(x)$，称 $f$ 为**奇函数**；图像关于原点对称。
 - 若 $\forall x \in D,\ f(-x) = f(x)$，称 $f$ 为**偶函数**；图像关于 $y$ 轴对称。
 
-```lean
-#check Function.Odd
--- 奇函数（odd function）：∀ x, f (-x) = - f x
-
-#check Function.Even
--- 偶函数（even function）：∀ x, f (-x) = f x
-```
 
 > **常用结论**：奇函数在对称区间上的定积分为 $0$；奇 × 奇 = 偶，偶 × 偶 = 偶，奇 × 偶 = 奇（在公共定义域上）。
 
@@ -180,14 +100,6 @@ $$
 
 称为由 $f$ 和 $g$ 复合而成的复合函数，记作 $f \circ g$。
 
-```lean
--- 复合（composition）：(g ∘ f) x = g (f x)
-#check Function.comp
--- 类型：Function.comp (f : β → δ) (g : α → β) : α → δ
-
-example (f g : ℝ → ℝ) (x : ℝ) : (g ∘ f) x = g (f x) := rfl
--- `rfl`（reflexivity，自反性）：两边按定义相同
-```
 
 #### 1.3.2 反函数（inverse function）
 
@@ -201,31 +113,11 @@ $y = f(x)$ 与 $y = f^{-1}(x)$ 的图像关于直线 $y = x$ 对称。
 
 **存在条件**：$f$ 严格单调 ⇒ $f$ 是单射，从而在其值域上存在反函数。若 $f$ 还在区间上连续，则 $f^{-1}$ 在值域上也连续。
 
-```lean
-#check Function.invFun
--- 反函数（inverse function）的默认构造：Function.invFun (f : α → β) : β → α
-
-#check Function.bijective_iff_has_inverse
--- 双射（bijective）↔ 存在左逆与右逆（left inverse / right inverse）
--- 类型：Function.Bijective f ↔ ∃ g, Function.LeftInverse g f ∧ Function.RightInverse g f
-```
 
 #### 1.3.3 分段函数（piecewise function）
 
 在定义域的不同子集上用不同解析式表示的函数。
 
-```lean
--- 分段函数（piecewise function）用 if ... then ... else ... 书写
-noncomputable def fOsc (x : ℝ) : ℝ :=
-  if x = 0 then 0 else x ^ 2 * Real.sin (1 / x)
--- `noncomputable`：因为用到实数正弦 Real.sin（不可计算函数）
--- 这是经典例子：x ≠ 0 时 f x = x² sin(1/x)，f 0 = 0
-
--- Set.piecewise：按 x ∈ s 选择 f 或 g，是更一般的分段写法
-#check Set.piecewise
--- 类型：Set.piecewise (s : Set α) (f g : (i : α) → β i) [(j : α) → Decidable (j ∈ s)] (i : α) : β i
--- 即 if i ∈ s then f i else g i
-```
 
 #### 1.3.4 隐函数（implicit function）
 
@@ -233,13 +125,6 @@ noncomputable def fOsc (x : ℝ) : ℝ :=
 
 **隐函数存在定理（了解）**：若 $F$ 在点 $(x_0, y_0)$ 附近有连续偏导数，$F(x_0,y_0)=0$，且 $F_y(x_0,y_0) \ne 0$，则在 $x_0$ 附近唯一确定连续可导的 $y=\varphi(x)$。求导时对两边关于 $x$ 求导并解出 $y'$。
 
-```lean
--- 隐函数（implicit function）：满足方程 F x y = 0 的点 (x, y)
-def SatisfiesEquation (F : ℝ → ℝ → ℝ) (x y : ℝ) : Prop :=
-  F x y = 0
--- 隐函数存在定理（implicit function theorem）在 Mathlib 中由多元微分理论给出，
--- 本章只需会“由方程解出 y，再求导”
-```
 
 ---
 
@@ -247,43 +132,19 @@ def SatisfiesEquation (F : ℝ → ℝ → ℝ) (x y : ℝ) : Prop :=
 
 基本初等函数共六类：**常数函数、幂函数、指数函数、对数函数、三角函数、反三角函数**。
 
-| 函数 | 定义域 | 值域 | 图像特征 | Lean 名称 |
-|---|---|---|---|---|
-| $y=C$ | $\mathbb{R}$ | $\{C\}$ | 水平直线 | `fun _ => C` |
-| $y=x^\alpha$ | 视 $\alpha$ 而定（$x>0$ 时总有意义） | 视 $\alpha$ 而定 | $\alpha>0$ 时在 $(0,+\infty)$ 递增；$\alpha<0$ 时递减且有渐近线 | `Real.rpow` |
-| $y=a^x\ (a>0,a\ne1)$ | $\mathbb{R}$ | $(0,+\infty)$ | 恒过 $(0,1)$；$a>1$ 递增，$0<a<1$ 递减；$y=0$ 是水平渐近线 | `Real.exp`（$a=e$ 时） |
-| $y=\log_a x\ (a>0,a\ne1)$ | $(0,+\infty)$ | $\mathbb{R}$ | 恒过 $(1,0)$；与 $y=a^x$ 互为反函数；$x=0$ 是铅直渐近线 | `Real.log`（$a=e$ 时） |
-| $y=\sin x$ | $\mathbb{R}$ | $[-1,1]$ | 周期 $2\pi$，奇函数 | `Real.sin` |
-| $y=\cos x$ | $\mathbb{R}$ | $[-1,1]$ | 周期 $2\pi$，偶函数 | `Real.cos` |
-| $y=\tan x$ | $x\ne\frac{\pi}{2}+k\pi$ | $\mathbb{R}$ | 周期 $\pi$，奇函数，有铅直渐近线 | `Real.tan` |
-| $y=\arcsin x$ | $[-1,1]$ | $\left[-\frac{\pi}{2},\frac{\pi}{2}\right]$ | 严格递增，奇函数 | `Real.arcsin` |
-| $y=\arccos x$ | $[-1,1]$ | $[0,\pi]$ | 严格递减 | `Real.arccos` |
-| $y=\arctan x$ | $\mathbb{R}$ | $\left(-\frac{\pi}{2},\frac{\pi}{2}\right)$ | 严格递增，奇函数；有两条水平渐近线 | `Real.arctan` |
+| 函数 | 定义域 | 值域 | 图像特征 |
+|---|---|---|---|
+| $y=C$ | $\mathbb{R}$ | $\{C\}$ | 水平直线 |
+| $y=x^\alpha$ | 视 $\alpha$ 而定（$x>0$ 时总有意义） | 视 $\alpha$ 而定 | $\alpha>0$ 时在 $(0,+\infty)$ 递增；$\alpha<0$ 时递减且有渐近线 |
+| $y=a^x\ (a>0,a\ne1)$ | $\mathbb{R}$ | $(0,+\infty)$ | 恒过 $(0,1)$；$a>1$ 递增，$0<a<1$ 递减；$y=0$ 是水平渐近线 |
+| $y=\log_a x\ (a>0,a\ne1)$ | $(0,+\infty)$ | $\mathbb{R}$ | 恒过 $(1,0)$；与 $y=a^x$ 互为反函数；$x=0$ 是铅直渐近线 |
+| $y=\sin x$ | $\mathbb{R}$ | $[-1,1]$ | 周期 $2\pi$，奇函数 |
+| $y=\cos x$ | $\mathbb{R}$ | $[-1,1]$ | 周期 $2\pi$，偶函数 |
+| $y=\tan x$ | $x\ne\frac{\pi}{2}+k\pi$ | $\mathbb{R}$ | 周期 $\pi$，奇函数，有铅直渐近线 |
+| $y=\arcsin x$ | $[-1,1]$ | $\left[-\frac{\pi}{2},\frac{\pi}{2}\right]$ | 严格递增，奇函数 |
+| $y=\arccos x$ | $[-1,1]$ | $[0,\pi]$ | 严格递减 |
+| $y=\arctan x$ | $\mathbb{R}$ | $\left(-\frac{\pi}{2},\frac{\pi}{2}\right)$ | 严格递增，奇函数；有两条水平渐近线 |
 
-```lean
-#check Real.rpow    -- 实数幂（real power）：Real.rpow (x y : ℝ) : ℝ
-#check Real.exp     -- 自然指数函数
-#check Real.log     -- 自然对数函数
-#check Real.sin
-#check Real.cos
-#check Real.tan
-#check Real.arcsin
-#check Real.arccos
-#check Real.arctan
-#check Real.sinh    -- 双曲正弦（hyperbolic sine），考研偶尔涉及
-#check Real.cosh    -- 双曲余弦
-```
-
-**常用性质（Lean 中可直接调用）**：
-
-```lean
-#check Real.exp_add          -- 指数律：exp (x + y) = exp x * exp y
-#check Real.exp_log          -- 互逆：exp (log x) = x（x > 0）
-#check Real.log_exp          -- 互逆：log (exp x) = x
-#check Real.log_mul          -- 对数律：log (x * y) = log x + log y（x, y > 0）
-#check Real.sin_sq_add_cos_sq -- 勾股恒等式：sin² x + cos² x = 1
-#check Real.tan_eq_sin_div_cos -- 正切定义：tan x = sin x / cos x
-```
 
 > **图像记忆口诀**
 > - 指数与对数关于 $y=x$ 对称：指数过 $(0,1)$、以 $x$ 轴为渐近线；对数过 $(1,0)$、以 $y$ 轴为渐近线。
@@ -304,12 +165,6 @@ $$
 
 都是初等函数。
 
-```lean
--- 初等函数（elementary function）示例：exp (sin x) + x²
-noncomputable def elementaryExample (x : ℝ) : ℝ :=
-  Real.exp (Real.sin x) + x ^ 2
--- 由 exp、sin 复合，再加 x²，属于初等函数
-```
 
 > **重要结论**：初等函数在其**定义区间**内连续（见 3.3）。因此求初等函数在其定义域内某点的极限时，可以直接代入。
 
@@ -340,14 +195,6 @@ $$
 L(p) = R(p) - C(p) = -2p^2 + 120p - 1200,\qquad 0 < p < 50.
 $$
 
-```lean
--- 收益（revenue）= 价格 × 需求量
-def revenue (demand : ℝ → ℝ) (p : ℝ) : ℝ := p * demand p
--- `demand : ℝ → ℝ` 是需求函数（demand function），把价格映为需求量
-
--- 利润（profit）= 收益 − 成本
-def profit (revenue cost : ℝ → ℝ) (q : ℝ) : ℝ := revenue q - cost q
-```
 
 > **考试要点**：建立函数关系后，一定写出**定义域**；应用题的最值问题往往要先确定定义区间，再用导数或均值不等式求最值。
 
@@ -369,20 +216,6 @@ $$
 
 几何意义：$a$ 的任意 $\varepsilon$ 邻域之外，数列至多有有限项。
 
-```lean
--- 数列极限（limit of a sequence）的 ε-N 定义
-def SeqLimit (u : ℕ → ℝ) (a : ℝ) : Prop :=
-  ∀ ε : ℝ, 0 < ε → ∃ N : ℕ, ∀ n : ℕ, N ≤ n → |u n - a| < ε
--- `∀ n : ℕ, N ≤ n → ...` 读作“对所有 n ≥ N 都有 ...”
-
--- Mathlib 用滤子（filter）语言统一写极限：u → a 记作 Tendsto u atTop (𝓝 a)
-#check Filter.Tendsto
-#check Filter.atTop          -- 正无穷远处的滤子（at top）
-#check nhds                  -- 邻域滤子（neighborhoods）
-#check Metric.tendsto_atTop
--- Metric.tendsto_atTop 把滤子写法展开成 ε-N：
--- Tendsto u atTop (𝓝 a) ↔ ∀ ε > 0, ∃ N, ∀ n ≥ N, dist (u n) a < ε
-```
 
 #### 2.1.2 收敛数列的性质
 
@@ -393,27 +226,6 @@ def SeqLimit (u : ℕ → ℝ) (a : ℝ) : Prop :=
 5. **子列性质**：若 $\{u_n\}$ 收敛于 $a$，则它的任意子列也收敛于 $a$。
 6. **四则运算**：见 2.6。
 
-```lean
--- 唯一性（uniqueness）：同一个数列不可能收敛到两个不同的实数
-#check tendsto_nhds_unique
--- 类型：Tendsto f l (𝓝 a) → Tendsto f l (𝓝 b) → a = b（需要 l.NeBot）
-
--- 保号性（sign preservation）：极限 a > 0 ⇒ 最终 u n > 0
-example (u : ℕ → ℝ) (a : ℝ) (ha : 0 < a)
-    (h : Tendsto u Filter.atTop (nhds a)) :
-    ∀ᶠ n in Filter.atTop, 0 < u n :=
-  h.eventually (isOpen_Ioi.mem_nhds ha)
--- `h.eventually`：若目标集合是极限 a 的邻域，则最终落入该集合
--- `isOpen_Ioi.mem_nhds ha`：0 < a ⇒ Set.Ioi 0 是 a 的邻域
-
--- 收敛 ⇒ 有界（convergent ⇒ bounded）
-example (u : ℕ → ℝ) (a : ℝ)
-    (h : Tendsto u Filter.atTop (nhds a)) :
-    ∃ M : ℝ, ∀ n, |u n| ≤ M := by
-  -- 思路：取 ε = 1，只有有限项落在 a 的 1-邻域外，
-  -- 用这有限项的最大值与 |a| + 1 作界
-  sorry
-```
 
 ---
 
@@ -437,29 +249,21 @@ $$
 
 **注意**：极限与 $f(x_0)$ 是否有定义、等于多少**无关**。
 
-```lean
--- 函数极限（limit of a function）在 x₀ 处的 ε-δ 定义（去心邻域）
-def FunLimitAt (f : ℝ → ℝ) (x₀ L : ℝ) : Prop :=
-  ∀ ε : ℝ, 0 < ε → ∃ δ : ℝ, 0 < δ ∧
-    ∀ x : ℝ, x ≠ x₀ → |x - x₀| < δ → |f x - L| < ε
 
--- 滤子写法：Tendsto f (𝓝[≠] x₀) (𝓝 L)，其中 𝓝[≠] x₀ 是去心邻域
-#check Metric.tendsto_nhds
--- 类型：Tendsto u f (𝓝 a) ↔ ∀ ε > 0, ∀ᶠ x in f, dist (u x) a < ε
-```
+> **白话版：ε 是“误差容忍度”，δ 是“安全距离”。**
+> 你说：“函数值不许离 $L$ 超过 $\varepsilon$。”我就回答：“只要 $x$ 离 $x_0$ 不超过 $\delta$，函数值就绝不会越界。”
+> 极限存在的意思是：**无论你把 $\varepsilon$ 压得多小，我总能找到一个 $\delta$**。$\varepsilon$ 是挑战，$\delta$ 是应战；$\delta$ 通常依赖 $\varepsilon$，$\varepsilon$ 越小，$\delta$ 往往也越小。
+>
+> 一句话：极限不是“走到 $x_0$”，而是“离 $x_0$ 足够近时，函数值被牢牢锁在 $L$ 附近”。
+
+![图 2-1：ε-δ 的“误差带 + 安全范围”](figures/epsilon-delta.svg)
+
+> 图里的蓝色横带是 $\varepsilon$ 误差带；绿色竖带是 $\delta$ 安全范围。曲线在绿色竖带内没有跑出蓝色横带，就说明这个 $\delta$ 对当前的 $\varepsilon$ 合格。
 
 #### 2.2.2 $x \to \infty$ 时的极限
 
 **定义.** 若对任意 $\varepsilon > 0$，存在 $X > 0$，当 $|x| > X$ 时 $|f(x) - L| < \varepsilon$，则称 $\lim_{x\to\infty} f(x) = L$。类似可定义 $x \to +\infty$ 与 $x \to -\infty$。
 
-```lean
--- x → +∞：Tendsto f Filter.atTop (𝓝 L)
-def FunLimitAtTop (f : ℝ → ℝ) (L : ℝ) : Prop :=
-  ∀ ε : ℝ, 0 < ε → ∃ X : ℝ, ∀ x : ℝ, X < x → |f x - L| < ε
-
--- x → −∞：把 Filter.atTop 换成 Filter.atBot
--- x → ∞（双侧）：可用 Filter.atTop ⊔ Filter.atBot 或写成 |x| > X 的形式
-```
 
 #### 2.2.3 函数极限的性质
 
@@ -472,35 +276,6 @@ def FunLimitAtTop (f : ℝ → ℝ) (L : ℝ) : Prop :=
 5. **复合运算**：若 $f(x) \to a$（$x \to x_0$），且 $g$ 在 $a$ 处连续，则 $g(f(x)) \to g(a)$。
 6. **归结原则（Heine 定理）**：$\lim_{x\to x_0} f(x) = L$ ⇔ 对任意满足 $x_n \ne x_0$、$x_n \to x_0$ 的数列，都有 $f(x_n) \to L$。
 
-```lean
--- 局部有界性（local boundedness）
-example (f : ℝ → ℝ) (x₀ L : ℝ)
-    (h : Tendsto f (𝓝[≠] x₀) (𝓝 L)) :
-    ∃ M : ℝ, ∀ᶠ x in 𝓝[≠] x₀, |f x| ≤ M := by
-  -- 取 ε = 1：最终 |f x − L| < 1，于是 |f x| ≤ |L| + 1
-  sorry
-
--- 局部保号性（local sign preservation）
-example (f : ℝ → ℝ) (x₀ L : ℝ) (hL : 0 < L)
-    (h : Tendsto f (𝓝[≠] x₀) (𝓝 L)) :
-    ∀ᶠ x in 𝓝[≠] x₀, 0 < f x :=
-  h.eventually (isOpen_Ioi.mem_nhds hL)
-
--- 复合极限（composition of limits）
-example (f : ℝ → ℝ) (g : ℝ → ℝ) (x₀ a : ℝ)
-    (hf : Tendsto f (𝓝[≠] x₀) (𝓝 a)) (hg : ContinuousAt g a) :
-    Tendsto (g ∘ f) (𝓝[≠] x₀) (𝓝 (g a)) :=
-  Filter.Tendsto.comp hg hf
--- 这里要写全限定名 `Filter.Tendsto.comp`：
--- `hg.comp hf` 会被解析成 `ContinuousAt.comp`，它要求 hf 也是 ContinuousAt
--- `ContinuousAt g a` 定义上就是 `Tendsto g (𝓝 a) (𝓝 (g a))`，所以可传给 Filter.Tendsto.comp
-
--- 归结原则（sequential criterion / Heine theorem）
-#check Filter.tendsto_iff_seq_tendsto
-#check tendsto_nhds_iff_seq_tendsto
--- 前者是滤子版本；后者专门陈述 𝓝 版本：
--- Tendsto f (𝓝 a) (𝓝 b) ↔ ∀ u : ℕ → X, Tendsto u atTop (𝓝 a) → Tendsto (f ∘ u) atTop (𝓝 b)
-```
 
 > **用归结原则证明极限不存在**：找出两个都趋于 $x_0$ 的数列 $\{x_n\}$、$\{y_n\}$，使 $f(x_n)$ 与 $f(y_n)$ 的极限不同。例如 $\sin\frac{1}{x}$ 在 $x \to 0$ 时不存在极限（见 3.2 振荡间断点）。
 
@@ -518,29 +293,6 @@ $$
 \lim_{x\to x_0} f(x) = L \iff \lim_{x\to x_0^-} f(x) = \lim_{x\to x_0^+} f(x) = L.
 $$
 
-```lean
--- 左极限（left limit）用滤子 𝓝[<] x₀ 表示
--- 右极限（right limit）用滤子 𝓝[>] x₀ 表示
--- 双侧去心极限用 𝓝[≠] x₀ 表示
-
-example (f : ℝ → ℝ) (x₀ L : ℝ) :
-    Tendsto f (𝓝[≠] x₀) (𝓝 L) ↔
-      (Tendsto f (𝓝[<] x₀) (𝓝 L) ∧ Tendsto f (𝓝[>] x₀) (𝓝 L)) := by
-  -- 关键等式：𝓝[≠] x₀ = 𝓝[<] x₀ ⊔ 𝓝[>] x₀
-  -- 由 nhdsWithin_union 与 Set.Iio x₀ ∪ Set.Ioi x₀ = {x₀}ᶜ 得到
-  -- 再用 Filter.tendsto_sup：
-  --   Tendsto f (l₁ ⊔ l₂) m ↔ Tendsto f l₁ m ∧ Tendsto f l₂ m
-  sorry
-```
-
-```lean
-#check nhdsWithin_union
--- 𝓝[s ∪ t] a = 𝓝[s] a ⊔ 𝓝[t] a（⊔ 是滤子的并 / 上确界）
-
-#check Filter.tendsto_sup
--- Tendsto f (x₁ ⊔ x₂) y ↔ Tendsto f x₁ y ∧ Tendsto f x₂ y
--- `sup` = 上确界（supremum），这里指两个滤子的并
-```
 
 **例（符号函数）.** 设
 
@@ -555,10 +307,6 @@ $$
 
 则 $f(0^-)=-1$，$f(0^+)=1$，左右极限不相等，故 $\lim_{x\to0}f(x)$ 不存在。
 
-```lean
--- 符号函数（sign function）的简化写法：0 处取 1 也可看出左右极限不同
-noncomputable def signExample (x : ℝ) : ℝ := if x < 0 then -1 else 1
-```
 
 > **考试要点**：分段函数在分界点处求极限、判断连续性、判断可导性，都必须先算左右极限。
 
@@ -572,19 +320,6 @@ noncomputable def signExample (x : ℝ) : ℝ := if x < 0 then -1 else 1
 
 **无穷大量（infinite quantity）.** 若 $|f(x)| \to +\infty$，则称 $f(x)$ 为无穷大量（正无穷大或负无穷大视符号而定）。
 
-```lean
--- 无穷小量（infinitesimal）：沿滤子 l 收敛到 0
-def Infinitesimal (f : ℝ → ℝ) (l : Filter ℝ) : Prop :=
-  Tendsto f l (𝓝 0)
-
--- 正无穷大（positive infinite）：沿 l 趋于 +∞
-def InfinitePos (f : ℝ → ℝ) (l : Filter ℝ) : Prop :=
-  Tendsto f l Filter.atTop
-
--- 负无穷大（negative infinite）：沿 l 趋于 −∞
-def InfiniteNeg (f : ℝ → ℝ) (l : Filter ℝ) : Prop :=
-  Tendsto f l Filter.atBot
-```
 
 #### 2.4.2 无穷小与无穷大的关系
 
@@ -596,19 +331,6 @@ $$
 
 注意单侧符号：$f(x) \to 0^+$ 时 $\frac{1}{f(x)} \to +\infty$；$f(x) \to 0^-$ 时 $\frac{1}{f(x)} \to -\infty$。
 
-```lean
--- 无穷大取倒数是无穷小
-#check Filter.Tendsto.inv_tendsto_atTop
--- f → +∞ ⇒ f⁻¹ → 0
-#check Filter.Tendsto.inv_tendsto_atBot
--- f → −∞ ⇒ f⁻¹ → 0
-
--- 单侧无穷小取倒数是单侧无穷大
-#check Filter.Tendsto.inv_tendsto_nhdsGT_zero
--- f → 0⁺ ⇒ f⁻¹ → +∞（nhdsGT = nhds greater than，右侧邻域）
-#check Filter.Tendsto.inv_tendsto_nhdsLT_zero
--- f → 0⁻ ⇒ f⁻¹ → −∞（nhdsLT = nhds less than，左侧邻域）
-```
 
 #### 2.4.3 无穷小的性质
 
@@ -618,22 +340,6 @@ $$
 4. 常数 $0$ 是唯一的常数无穷小；
 5. 无穷小是**变量**，不是“很小的数”（$10^{-100}$ 不是无穷小，$0$ 才是）。
 
-```lean
--- 有限个无穷小之和、积仍是无穷小（直接来自极限四则运算）
-#check Filter.Tendsto.add
-#check Filter.Tendsto.mul
--- 常数乘无穷小还是无穷小
-#check Filter.Tendsto.const_mul
-
--- 有界函数乘无穷小仍是无穷小
-example (f g : ℝ → ℝ) (l : Filter ℝ)
-    (hg : Tendsto g l (𝓝 0))
-    (hf : ∃ M : ℝ, ∀ x, |f x| ≤ M) :
-    Tendsto (fun x => f x * g x) l (𝓝 0) := by
-  -- 思路：|f x * g x| = |f x| * |g x| ≤ M * |g x| → 0
-  -- 用夹逼（squeeze_zero_norm 或 tendsto_of_tendsto_of_tendsto_of_le_of_le'）
-  sorry
-```
 
 **例.** $\lim_{x\to0} x\sin\frac{1}{x} = 0$，因为 $x$ 是无穷小，$\sin\frac{1}{x}$ 有界。
 
@@ -650,20 +356,6 @@ $$
 \lim f(x) = A \iff f(x) = A + \alpha(x),\quad \alpha(x) \text{ 是无穷小}.
 $$
 
-```lean
--- 极限与无穷小的关系：f → A ⇔ f − A 是无穷小
-example (f : ℝ → ℝ) (l : Filter ℝ) (A : ℝ) :
-    Tendsto f l (𝓝 A) ↔ Infinitesimal (fun x => f x - A) l := by
-  constructor
-  · -- 正向：f → A，常数 A → A，相减得 f − A → 0
-    intro h
-    simpa using h.sub (tendsto_const_nhds (x := A))
-  · -- 反向：(f − A) → 0，再加常数 A，得 f → A
-    intro h
-    simpa using h.add (tendsto_const_nhds (x := A))
--- `tendsto_const_nhds`：常函数收敛到该常数
--- 常数用 `(x := A)` 显式指定，否则 Lean 可能推断不出是哪个常数
-```
 
 ---
 
@@ -680,28 +372,6 @@ example (f : ℝ → ℝ) (l : Filter ℝ) (A : ℝ) :
 | $\lim \frac{\alpha}{\beta} = c \ne 0$ | $\alpha$ 与 $\beta$ **同阶** | $\alpha = O(\beta)$ | 趋于 $0$ 的速度相当 |
 | $\lim \frac{\alpha}{\beta} = 1$ | $\alpha$ 与 $\beta$ **等价** | $\alpha \sim \beta$ | 主部相同 |
 
-```lean
--- 渐近记号（asymptotic notation）：
-#check Asymptotics.IsLittleO
--- f =o[l] g：little-o，f 是比 g 高阶的无穷小（f/g → 0）
-
-#check Asymptotics.IsBigO
--- f =O[l] g：big-O，f 被 g 的常数倍控制
-
-#check Asymptotics.IsTheta
--- f =Θ[l] g：Theta，f 与 g 同阶（双向 big-O）
-
-#check Asymptotics.IsEquivalent
--- f ~[l] g：等价无穷小（equivalent）
-
-#check Asymptotics.isEquivalent_iff_tendsto_one
--- 等价 ↔ 商趋于 1：IsEquivalent l u v ↔ Tendsto (u / v) l (𝓝 1)
--- 前提：v 最终非零（hz : ∀ᶠ x in l, v x ≠ 0）
-
-#check Asymptotics.IsEquivalent.tendsto_nhds_iff
--- 等价替换（replacement）：u ~ v ⇒ (u → c ↔ v → c)
--- 这是“求极限时可用等价无穷小替换”的严格依据
-```
 
 #### 2.5.2 常用等价无穷小（$x \to 0$）
 
@@ -714,13 +384,6 @@ $$
 \end{aligned}
 $$
 
-```lean
--- Mathlib 中直接给出的两个基本极限：
-#check Real.tendsto_sin_div_nhdsNE_zero
--- sin x / x → 1（x → 0，去心邻域），即 sin x ~ x
-#check Real.tendsto_one_sub_cos_div_nhdsNE_zero
--- (1 − cos x) / x → 0；再结合 1 − cos x = 2 sin²(x/2)，可得 (1 − cos x)/x² → 1/2
-```
 
 #### 2.5.3 等价无穷小替换法则
 
@@ -755,14 +418,6 @@ $$
 
 **例 3.** $\displaystyle\lim_{x\to0}\frac{1-\cos x}{x\sin x}=\lim_{x\to0}\frac{x^2/2}{x\cdot x}=\frac12$。
 
-```lean
--- 例 1 的 Lean 语句（示意）
-example : Tendsto (fun x : ℝ => (Real.tan x - Real.sin x) / x ^ 3)
-    (𝓝[≠] (0 : ℝ)) (𝓝 (1 / 2)) := by
-  -- 证明：tan x − sin x = sin x (1 − cos x)/cos x
-  -- 再用等价无穷小 sin x ~ x、1 − cos x ~ x²/2、cos x → 1
-  sorry
-```
 
 ---
 
@@ -784,32 +439,11 @@ $$
 - 分母极限为 $0$ 时不能直接使用商的法则；
 - 常见未定式：$\frac00,\ \frac{\infty}{\infty},\ \infty-\infty,\ 0\cdot\infty,\ 1^\infty,\ \infty^0,\ 0^0$。这些需要变形（因式分解、有理化、等价无穷小、洛必达法则等）。
 
-```lean
--- 极限四则运算（limit arithmetic）
-#check Filter.Tendsto.add   -- f → a, g → b ⇒ f + g → a + b
-#check Filter.Tendsto.sub   -- f → a, g → b ⇒ f − g → a − b
-#check Filter.Tendsto.mul   -- f → a, g → b ⇒ f * g → a * b
-#check Filter.Tendsto.div   -- f → a, g → b, b ≠ 0 ⇒ f / g → a / b
-#check Filter.Tendsto.const_mul -- 常数乘：b * f → b * a
-#check Filter.Tendsto.pow   -- f → a ⇒ f^n → a^n
-#check Filter.Tendsto.inv₀  -- f → a, a ≠ 0 ⇒ f⁻¹ → a⁻¹
-#check Filter.Tendsto.neg   -- f → a ⇒ −f → −a
-#check tendsto_const_nhds   -- 常函数 → 该常数
-#check tendsto_id           -- 恒等函数 x ↦ x 在任意滤子下收敛到自身极限
-```
 
 **例 1.** $\displaystyle\lim_{x\to2}\frac{x^2-4}{x-2}=\lim_{x\to2}(x+2)=4$（先因式分解，约去 $x-2$）。
 
 **例 2.** $\displaystyle\lim_{n\to\infty}\frac{2n^2+3n-1}{n^2+1}=2$（分子分母同除以 $n^2$）。
 
-```lean
--- 例 1 的 Lean 写法（在去心邻域上函数与 x + 2 最终相等）
-example : Tendsto (fun x : ℝ => (x ^ 2 - 4) / (x - 2))
-    (𝓝[≠] (2 : ℝ)) (𝓝 4) := by
-  -- 在 x ≠ 2 时，(x² − 4)/(x − 2) = x + 2
-  -- 再用连续函数 x ↦ x + 2 的极限值
-  sorry
-```
 
 > **考试要点**：先判断是否为未定式；不是未定式就直接用四则运算，是未定式再选方法变形。
 
@@ -821,19 +455,6 @@ example : Tendsto (fun x : ℝ => (x ^ 2 - 4) / (x - 2))
 
 **定理（单调有界准则）.** 单调递增且有上界的数列必收敛，且极限等于其上确界；单调递减且有下界的数列必收敛，且极限等于其下确界。
 
-用 Lean 陈述：
-
-```lean
--- 单调有界准则（monotone bounded convergence theorem）
-#check tendsto_atTop_ciSup
--- 类型：Monotone f → BddAbove (Set.range f) → Tendsto f atTop (𝓝 (⨆ i, f i))
--- 读法：若 f 单调递增且值域有上界，则 f n 收敛到上确界 ⨆ i, f i
--- `BddAbove` = bounded above（有上界）
--- `⨆` = 上确界记号（supremum），`⨅` = 下确界（infimum）
-
-#check tendsto_atBot_ciInf
--- 对偶版本：单调函数有下界时，沿 atBot 收敛到下确界 ⨅ i, f i
-```
 
 **单调递减情形**：若 $\{u_n\}$ 单调递减且有下界，令 $v_n = -u_n$，则 $\{v_n\}$ 单调递增且有上界，由准则收敛，从而 $\{u_n\}$ 也收敛。
 
@@ -845,13 +466,6 @@ example : Tendsto (fun x : ℝ => (x ^ 2 - 4) / (x - 2))
 3. **收敛**：单调递增且有上界，由单调有界准则收敛。设极限为 $L$。
 4. **求极限**：对递推式两边取极限，$L=\sqrt{2+L}$，解得 $L=2$ 或 $L=-1$。因 $a_n \ge 0$，故 $L=2$。
 
-```lean
--- 递推数列 a₀ = √2，a_{n+1} = √(2 + aₙ)
-noncomputable def a : ℕ → ℝ
-  | 0 => Real.sqrt 2
-  | n + 1 => Real.sqrt (2 + a n)
--- 证明思路见上；关键工具是 tendsto_atTop_ciSup 与连续性（开方保持极限）
-```
 
 > **考试要点**：单调有界准则必须同时验证**单调**与**有界**；常用于递推数列、$e$ 的存在性证明。
 
@@ -869,21 +483,6 @@ $$
 \lim f(x)=a.
 $$
 
-```lean
--- 夹逼准则（squeeze theorem）
-#check tendsto_of_tendsto_of_tendsto_of_le_of_le'
--- 类型（最终不等式版）：
--- Tendsto g b (𝓝 a) → Tendsto h b (𝓝 a) →
---   (∀ᶠ x in b, g x ≤ f x) → (∀ᶠ x in b, f x ≤ h x) →
---   Tendsto f b (𝓝 a)
-#check tendsto_of_tendsto_of_tendsto_of_le_of_le
--- 逐点不等式版本（不带撇）：g ≤ f ≤ h 对每个点成立
-
-#check squeeze_zero
--- 特例：0 ≤ f ≤ g 且 g → 0 ⇒ f → 0
-#check squeeze_zero_norm
--- 范数版本：‖f x‖ ≤ a x 且 a → 0 ⇒ f → 0
-```
 
 **例.** 求 $\displaystyle\lim_{n\to\infty}\sum_{k=1}^{n}\frac{1}{\sqrt{n^2+k}}$。
 
@@ -939,17 +538,6 @@ $$
 
 **第四步：左极限.** $\frac{\sin x}{x}$ 是偶函数（$\frac{\sin(-x)}{-x}=\frac{\sin x}{x}$），故左极限也等于 $1$。因此双侧极限为 $1$。
 
-```lean
--- 第一个重要极限（the first important limit）
-#check Real.tendsto_sin_div_nhdsNE_zero
--- 类型：Tendsto (fun x : ℝ => sin x / x) (𝓝[≠] 0) (𝓝 1)
-
--- 证明中用到的两个不等式：
-#check Real.sin_lt
--- 类型：0 < x → sin x < x
-#check Real.lt_tan
--- 类型：0 < x → x < π/2 → x < tan x
-```
 
 **常用推论**（$x\to0$）：
 
@@ -960,11 +548,6 @@ $$
 \lim_{x\to0}\frac{\arctan x}{x}=1.
 $$
 
-```lean
--- 由第一个重要极限可直接得到：
-#check Real.tendsto_one_sub_cos_div_nhdsNE_zero
--- (1 − cos x)/x → 0（进一步可得 (1 − cos x)/x² → 1/2）
-```
 
 **例.**
 
@@ -1031,23 +614,6 @@ $$
 \lim_{x\to\infty}\left(1+\frac{a}{x}\right)^x=e^a.
 $$
 
-```lean
--- 第二个重要极限（the second important limit）
-#check Real.exp
--- e = Real.exp 1（自然指数在 1 处的值）
-
-#check Real.tendsto_one_add_div_pow_exp
--- 类型：Tendsto (fun n : ℕ => (1 + t/n) ^ n) atTop (𝓝 (exp t))
--- 即 n → ∞ 时 (1 + t/n)^n → e^t（数列版本）
-
-#check Real.tendsto_one_add_div_rpow_exp
--- 类型：Tendsto (fun x : ℝ => (1 + t/x) ^ x) atTop (𝓝 (exp t))
--- 即 x → ∞ 时 (1 + t/x)^x → e^t（实数版本）
-
-#check Real.tendsto_mul_log_one_add_div_atTop
--- 类型：Tendsto (fun x : ℝ => x * log (1 + t/x)) atTop (𝓝 t)
--- 等价形式：x log(1 + t/x) → t
-```
 
 #### 2.8.3 $1^\infty$ 型极限的处理
 
@@ -1079,12 +645,6 @@ $$
 
 故原极限 $=e^{-1/2}$。
 
-```lean
--- 例 2 的 Lean 语句（示意）
-example : Tendsto (fun x : ℝ => (1 + 2 / x) ^ x) Filter.atTop (𝓝 (Real.exp 2)) :=
-  Real.tendsto_one_add_div_rpow_exp 2
--- `Real.tendsto_one_add_div_rpow_exp` 已封装好这一结论
-```
 
 > **考试要点**：见到 $1^\infty$ 型，优先用公式 $\lim u^v=e^{\lim v(u-1)}$，或取对数后化为 $\frac{0}{0}$ 型 / 等价无穷小。
 
@@ -1114,33 +674,6 @@ $$
 
 **在区间上连续**：$f$ 在区间 $I$ 上每一点都连续；在闭区间端点处只要求单侧连续。
 
-```lean
--- 在一点连续（continuous at a point）：用 𝓝 x₀（含 x₀），不是去心邻域
-#check ContinuousAt
--- 类型：ContinuousAt (f : X → Y) (x : X) : Prop
--- 展开即 Tendsto f (𝓝 x) (𝓝 (f x))
-
--- 在集合上连续（continuous on a set）
-#check ContinuousOn
--- 类型：ContinuousOn (f : X → Y) (s : Set X) : Prop
-
--- 连续（continuous）：处处连续
-#check Continuous
-
--- 在集合内一点连续（continuous within a set at a point）
-#check ContinuousWithinAt
--- 左连续：ContinuousWithinAt f (Set.Iic x₀) x₀
--- 右连续：ContinuousWithinAt f (Set.Ioi x₀) x₀
-```
-
-用 $\varepsilon$-$\delta$ 语言写：
-
-```lean
--- 函数在一点连续的 ε-δ 定义
-def ContinuousAtPoint (f : ℝ → ℝ) (x₀ : ℝ) : Prop :=
-  ∀ ε : ℝ, 0 < ε → ∃ δ : ℝ, 0 < δ ∧
-    ∀ x : ℝ, |x - x₀| < δ → |f x - f x₀| < ε
-```
 
 #### 3.1.2 连续与极限的区别
 
@@ -1151,15 +684,28 @@ def ContinuousAtPoint (f : ℝ → ℝ) (x₀ : ℝ) : Prop :=
 
 **例.** $f(x)=x^2\sin\frac1x\ (x\ne0)$，$f(0)=0$ 在 $0$ 处连续：因为 $|f(x)|\le x^2\to0=f(0)$。
 
-```lean
--- f x = x² sin(1/x)，f 0 = 0
-noncomputable def fOsc (x : ℝ) : ℝ :=
-  if x = 0 then 0 else x ^ 2 * Real.sin (1 / x)
 
-example : ContinuousAt fOsc 0 := by
-  -- 思路：|x² sin(1/x)| ≤ x² → 0，故 fOsc x → 0 = fOsc 0
-  sorry
-```
+#### 3.1.3 白话理解：连续就是“不用抬笔”
+
+**一句话**：连续 = 函数图像可以一笔画成，中间没有洞、没有台阶、没有飞走、没有疯狂抖动。
+
+更准确地说，连续管的是“**靠近**”和“**到达**”是否一致：
+
+- 极限只关心 $x$ 靠近 $x_0$ 时 $f(x)$ 趋向哪里；
+- 连续还要求这个趋向值**真的等于** $f(x_0)$。
+
+所以连续是“极限 + 函数值对得上”。如果极限存在但函数值没定义、或者被挪到别处，就出了“洞”。
+
+![图 3-1：连续与三类间断](figures/continuity-intuition.svg)
+
+把间断想成路上的四种故障：
+
+1. **可去间断**：路上有个小坑，补一块砖就能走（重新定义 $f(x_0)$ 即可连续）；
+2. **跳跃间断**：路断成上下两级台阶，左右接不上；
+3. **无穷间断**：路通向悬崖，越走越“飞”；
+4. **振荡间断**：路在附近疯狂抖动，连方向都定不下来（如 $\sin(1/x)$）。
+
+> 考试判断连续性，先看三件事：$f(x_0)$ 有没有定义？左右极限是否存在？它们是否都等于 $f(x_0)$？
 
 ---
 
@@ -1176,20 +722,6 @@ example : ContinuousAt fOsc 0 := by
 | **第二类间断点** | 至少一侧极限不存在 | 无穷间断点：至少一侧趋于 $\pm\infty$ | $\frac1x$ 在 $0$ 处 |
 | | | 振荡间断点：函数值无限振荡 | $\sin\frac1x$ 在 $0$ 处 |
 
-```lean
--- 第一类间断点（first kind）：左右极限都存在
-def FirstKindAt (f : ℝ → ℝ) (x₀ Lm Lp : ℝ) : Prop :=
-  Tendsto f (𝓝[<] x₀) (𝓝 Lm) ∧ Tendsto f (𝓝[>] x₀) (𝓝 Lp)
--- 可去间断点（removable discontinuity）：Lm = Lp
--- 跳跃间断点（jump discontinuity）：Lm ≠ Lp
-
--- 第二类间断点（second kind）：至少一侧极限不存在
--- 无穷间断点（infinite discontinuity）：至少一侧趋于 ±∞
--- 振荡间断点（oscillatory discontinuity）：极限不存在且不趋于无穷
-
--- 例：振荡间断点 sin(1/x) 在 0 处
-noncomputable def oscExample (x : ℝ) : ℝ := Real.sin (1 / x)
-```
 
 **例 1（考研常见）.** $f(x)=\dfrac{x^2-1}{x^2-x}=\dfrac{(x-1)(x+1)}{x(x-1)}$。
 
@@ -1200,20 +732,18 @@ noncomputable def oscExample (x : ℝ) : ℝ := Real.sin (1 / x)
 
 **例 3.** $f(x)=\sin\dfrac1x$ 在 $x=0$：沿 $x_n=\frac{1}{n\pi}$ 有 $f(x_n)=0$，沿 $y_n=\frac{1}{\pi/2+2n\pi}$ 有 $f(y_n)=1$，故极限不存在，是**振荡间断点**。
 
-```lean
--- 例 2：跳跃间断点
-noncomputable def jumpExample (x : ℝ) : ℝ := |x| / x
--- x → 0⁻ 时值为 −1；x → 0⁺ 时值为 1，故为跳跃间断点
-
--- 例 3：振荡间断点
-noncomputable def oscExample (x : ℝ) : ℝ := Real.sin (1 / x)
--- 在 0 处极限不存在（可用两个不同的数列验证，归结原则）
-```
 
 > **易错点**
 > 1. **无穷间断点属于第二类**，不是第一类；
 > 2. 可去间断点必须左右极限存在且相等，只是函数值“缺失”或“错位”；
 > 3. 判断间断点类型前，先找出所有无定义点与分段点。
+
+> **白话版：间断点分诊表。**
+> - 左右极限都存在，只是没接上 → **第一类**（可去或跳跃）；
+> - 至少一边极限不存在 → **第二类**（无穷或振荡）。
+>
+> 判断口诀：**先算左右极限，再看是否相等，最后看是否等于函数值。**
+> 可去间断像“洞”，跳跃间断像“台阶”，无穷间断像“悬崖”，振荡间断像“地震”。
 
 ---
 
@@ -1229,32 +759,6 @@ $$
 \lim_{x\to x_0}f(x)=f(x_0).
 $$
 
-```lean
--- 基本初等函数的连续性
-#check Real.continuous_exp   -- exp 在 ℝ 上连续
-#check Real.continuous_sin   -- sin 连续
-#check Real.continuous_cos   -- cos 连续
-#check Real.continuousAt_log -- log 在 x ≠ 0 处连续（其定义域是 x > 0）
--- 其他基本初等函数类似：Real.continuous_tan（在定义域内）、
--- Real.continuous_arcsin、Real.continuous_arctan 等
-
--- 连续函数的四则运算与复合仍连续
-#check Continuous.add        -- 两个连续函数之和连续
-#check Continuous.sub        -- 差连续
-#check Continuous.mul        -- 积连续
-#check Continuous.div        -- 商连续（分母处处非零）
-#check Continuous.comp       -- 复合连续
-#check Continuous.pow        -- 幂连续
-#check Continuous.inv₀       -- 倒数连续（函数值处处非零）
-
--- 逐点版本（在一点处连续）
-#check ContinuousAt.add
-#check ContinuousAt.sub
-#check ContinuousAt.mul
-#check ContinuousAt.div
-#check ContinuousAt.comp
-#check ContinuousAt.inv₀
-```
 
 **例.** 求 $\displaystyle\lim_{x\to1}\frac{x^2+\ln x}{1+e^x}$。
 
@@ -1280,21 +784,6 @@ $$
 
 **证明思路（紧性）**：$[a,b]$ 是**紧集**（compact）；连续函数把紧集映成紧集；紧集在度量空间中有界。
 
-```lean
--- 紧性视角：
-#check isCompact_Icc
--- [a, b] 是紧集（compact set）
-#check IsCompact.image_of_continuousOn
--- 紧集在连续函数下的像仍是紧集
-#check IsCompact.isBounded
--- 紧集在度量空间中是有界的（bounded）
-
--- 有界性定理（boundedness theorem）
-example (f : ℝ → ℝ) (a b : ℝ) (hf : ContinuousOn f (Set.Icc a b)) :
-    Bornology.IsBounded (f '' Set.Icc a b) :=
-  (isCompact_Icc.image_of_continuousOn hf).isBounded
--- `f '' Set.Icc a b` 是像集（image）
-```
 
 > **注意**：开区间上连续函数**不一定有界**，例如 $f(x)=\frac1x$ 在 $(0,1)$ 上无界。闭区间条件不可少。
 
@@ -1306,22 +795,14 @@ $$
 f(x_1)=\min_{x\in[a,b]}f(x),\qquad f(x_2)=\max_{x\in[a,b]}f(x).
 $$
 
-```lean
--- 最值定理（extreme value theorem）
-#check IsCompact.exists_isMinOn
--- 类型：IsCompact s → s.Nonempty → ContinuousOn f s → ∃ x ∈ s, IsMinOn f s x
-#check IsCompact.exists_isMaxOn
--- 最大值版本：∃ x ∈ s, IsMaxOn f s x
 
--- 例：闭区间上的连续函数取到最小值与最大值
-example (f : ℝ → ℝ) {a b : ℝ} (hab : a ≤ b) (hf : ContinuousOn f (Set.Icc a b)) :
-    (∃ x ∈ Set.Icc a b, IsMinOn f (Set.Icc a b) x) ∧
-    (∃ x ∈ Set.Icc a b, IsMaxOn f (Set.Icc a b) x) := by
-  -- Set.nonempty_Icc.mpr hab : (Set.Icc a b).Nonempty
-  exact ⟨isCompact_Icc.exists_isMinOn (Set.nonempty_Icc.mpr hab) hf,
-         isCompact_Icc.exists_isMaxOn (Set.nonempty_Icc.mpr hab) hf⟩
--- `IsMinOn` / `IsMaxOn`：f 在 s 上在 x 处取到最小 / 最大值
-```
+> **白话版：闭区间像一只盒子。**
+> 连续函数在闭区间上，就像一根被关在盒子里的橡皮筋：它不可能跑到无穷远（有界），而且盒子的最高点和最低点一定被它碰到（最值）。
+> 注意两个条件缺一不可：**闭区间**（不能是开区间）和**连续**（不能断）。开区间上 $f(x)=1/x$ 在 $(0,1)$ 就既无界也取不到最值；闭区间上如果有断点，也可能“飞出去”。
+
+![图 3-2：闭区间上的连续函数有界且取到最值](figures/evt.svg)
+
+**证明的拓扑本质（进阶）**：$[a,b]$ 是**紧集**（compact set），连续函数把紧集映成紧集，而 $\mathbb R$ 中的紧集一定有界且闭，所以像集有界并包含上下确界。这就是有界性定理与最值定理的统一解释。
 
 #### 3.4.3 介值定理
 
@@ -1331,17 +812,19 @@ $$
 f(\xi)=\mu.
 $$
 
-```lean
--- 介值定理（intermediate value theorem）
-#check intermediate_value_Icc
--- 类型（f a ≤ f b 情形）：
--- a ≤ b → ContinuousOn f (Set.Icc a b) →
---   Set.Icc (f a) (f b) ⊆ f '' Set.Icc a b
--- 读法：[f a, f b] 中的每个值都在像集中，即都能被取到
 
-#check intermediate_value_Icc'
--- 对偶情形（f b ≤ f a）：Set.Icc (f b) (f a) ⊆ f '' Set.Icc a b
-```
+> **白话版：不能瞬移。**
+> 你从一楼走到三楼，无论路线怎么绕，一定经过二楼；体温从 $36^\circ\mathrm C$ 升到 $39^\circ\mathrm C$，中间一定出现过 $37.5^\circ\mathrm C$。连续曲线的“高度”不能跳过任何中间值。
+>
+> 数学上：$f$ 连续，起点低于 $\mu$、终点高于 $\mu$，那么图像必须穿过水平线 $y=\mu$ 至少一次。**介值定理只保证“存在”，不保证“唯一”**；图里就可能穿过多次。
+
+![图 3-3：介值定理——从下到上，必经过 μ](figures/ivt.svg)
+
+> 反例提醒：如果函数不连续，就可以“跳过去”。例如
+> $$
+> f(x)=\begin{cases}0,&x<0,\\1,&x\ge0,\end{cases}
+> $$
+> 在 $[-1,1]$ 上取不到 $\mu=\frac12$。所以“连续”这个条件是必需的。
 
 #### 3.4.4 零点定理
 
@@ -1355,16 +838,6 @@ $$
 
 零点定理是介值定理取 $\mu=0$ 的特例。
 
-```lean
--- 零点定理（zero point theorem）：f a < 0 < f b ⇒ 存在零点
-example (f : ℝ → ℝ) {a b : ℝ} (hab : a ≤ b) (hf : ContinuousOn f (Set.Icc a b))
-    (ha : f a < 0) (hb : 0 < f b) :
-    ∃ x ∈ Set.Ioo a b, f x = 0 := by
-  -- 0 ∈ Set.Icc (f a) (f b)，由 intermediate_value_Icc 得到
-  -- 0 ∈ f '' Set.Icc a b，即存在 x ∈ [a, b] 使 f x = 0
-  -- 再由 f a < 0、f b > 0 可知零点不在端点，故 x ∈ (a, b)
-  sorry
-```
 
 **例 1.** 证明方程 $x^3-x-1=0$ 在 $(1,2)$ 内至少有一个根。
 
@@ -1384,20 +857,141 @@ $$
 
 证明：令 $g(x)=f(x)+x-1$。则 $g(0)=-1<0$，$g(1)=1>0$，且 $g$ 连续。由零点定理，存在 $\xi\in(0,1)$ 使 $g(\xi)=0$，即 $f(\xi)=1-\xi$。
 
-```lean
--- 例 3 的 Lean 语句（示意）
-example (f : ℝ → ℝ) (hf : ContinuousOn f (Set.Icc 0 1))
-    (h0 : f 0 = 0) (h1 : f 1 = 1) :
-    ∃ ξ ∈ Set.Ioo (0 : ℝ) 1, f ξ = 1 - ξ := by
-  -- 对 g x = f x + x − 1 用零点定理：
-  -- g 0 = −1 < 0，g 1 = 1 > 0
-  sorry
-```
 
 > **考试要点**
 > 1. 有界性定理、最值定理、介值定理、零点定理都要求**闭区间**上的**连续**函数；
 > 2. 零点定理常用于证明方程根的存在性；结合单调性可证明根的唯一性；
 > 3. 抽象函数的证明题（如例 3）通常先构造辅助函数，再对辅助函数用零点定理或介值定理。
+
+---
+
+### 3.5 进阶：闭区间连续函数的二级结论
+
+> **什么是二级结论？** 它不是课本主干定理，而是由主干定理很快推出的“考场即用”结论。会用，也要知道它从哪来。
+
+#### 3.5.1 连续函数把闭区间映成闭区间（值域定理）
+
+设 $f\in C[a,b]$，记
+
+$$
+m=\min_{[a,b]}f,\qquad M=\max_{[a,b]}f.
+$$
+
+则
+
+$$
+f([a,b])=[m,M].
+$$
+
+**白话**：连续函数在闭区间上的值域不是“东一块西一块”，而是一整段区间：最低值和最高值之间的每一层都被踩到。它其实就是“最值定理 + 介值定理”的合体。
+
+
+**用法**：证明“方程 $f(x)=c$ 在 $[a,b]$ 上有解”，只要验证 $c$ 落在 $f$ 的最小值与最大值之间。
+
+#### 3.5.2 连续函数的局部保号性
+
+若 $f$ 在 $x_0$ 连续且 $f(x_0)>0$，则存在 $\delta>0$，使
+
+$$
+x\in(x_0-\delta,x_0+\delta)\implies f(x)>0.
+$$
+
+$f(x_0)<0$ 同理。
+
+**白话**：连续函数在一点为正，附近一圈都为正；它不会“瞬间翻脸”。这是很多不等式证明里“先取一个小邻域”的依据。
+
+
+#### 3.5.3 零点定理 + 单调性 = 唯一根
+
+设 $f\in C[a,b]$，在 $(a,b)$ 内可导且 $f'(x)>0$（或 $f'(x)<0$），又
+
+$$
+f(a)f(b)<0.
+$$
+
+则存在唯一的 $\xi\in(a,b)$，使 $f(\xi)=0$。
+
+**白话**：零点定理负责“有一个”，单调性负责“只有一个”。考试里的“证明方程有且仅有一个根”，几乎都是这两步。
+
+
+#### 3.5.4 一维不动点与压缩映射（进阶）
+
+**不动点定理（一维 Brouwer）**：若 $f:[0,1]\to[0,1]$ 连续，则存在 $x\in[0,1]$，使
+
+$$
+f(x)=x.
+$$
+
+证明只要令 $g(x)=f(x)-x$，则
+
+$$
+g(0)=f(0)\ge0,\qquad g(1)=f(1)-1\le0,
+$$
+
+对 $g$ 用零点定理即可。
+
+**白话**：把一根长度为 1 的绳子“揉”回 $[0,1]$，无论怎么揉，总有一点留在原地。
+
+**压缩映射原理（进阶）**：若还存在常数 $q\in(0,1)$，使
+
+$$
+|f(x)-f(y)|\le q|x-y|,\qquad \forall x,y\in[0,1],
+$$
+
+则不动点唯一，且迭代
+
+$$
+x_{n+1}=f(x_n)
+$$
+
+从任意初值出发都收敛到该不动点，并有误差估计
+
+$$
+|x_n-x^*|\le\frac{q^n}{1-q}|x_1-x_0|.
+$$
+
+
+#### 3.5.5 一致连续与 Heine–Cantor 定理（进阶）
+
+**定义（一致连续）**：设 $I\subseteq\mathbb R$。若
+
+$$
+\forall\varepsilon>0,\ \exists\delta>0,\ \forall x,y\in I,\quad
+|x-y|<\delta\implies|f(x)-f(y)|<\varepsilon,
+$$
+
+则称 $f$ 在 $I$ 上**一致连续**。
+
+**和普通连续的区别**：普通连续的 $\delta$ 可以依赖点 $x_0$；一致连续的 $\delta$ 只依赖 $\varepsilon$，整段区间共用一把尺子。
+
+**定理（Heine–Cantor）**：闭区间上的连续函数一定一致连续。即
+
+$$
+f\in C[a,b]\implies f\text{ 在 }[a,b]\text{ 上一致连续}.
+$$
+
+**白话**：普通连续是“每个点各自找到安全距离”，一致连续是“整段区间共用一把尺子”。在闭区间上，紧性把“各自为政”升级成了“统一标准”。
+
+
+**反例**：$f(x)=1/x$ 在 $(0,1)$ 上连续但不一致连续；越靠近 0，同样的函数值误差需要越小的 $x$ 误差。开区间把“紧性”弄丢了。
+
+#### 3.5.6 连续与可积、拓扑视角
+
+**定理**：闭区间上的连续函数一定黎曼可积：
+
+$$
+f\in C[a,b]\implies f\in\mathcal R[a,b].
+$$
+
+**白话**：连续函数在闭区间上不会“坏到无法求面积”。进一步，有界且只有有限个间断点（或间断点集为零测集）的函数也可积——这是实变函数与勒贝格积分的入口。
+
+
+**拓扑总结（进阶）**：
+
+- 连续函数把**紧集**映成紧集 $\Rightarrow$ 有界性定理、最值定理；
+- 连续函数把**连通集**映成连通集 $\Rightarrow$ 介值定理、值域定理。
+
+所以“闭区间上连续函数的四大性质”，本质上就是一句话：**连续映射保持紧性与连通性。**
 
 ---
 
@@ -1426,101 +1020,9 @@ example (f : ℝ → ℝ) (hf : ContinuousOn f (Set.Icc 0 1))
 
 ---
 
-## 五、Mathlib 名词速查表
+## 五、复习自查清单
 
-| 数学概念 | Lean 4 / Mathlib 全限定名 | 说明 |
-|---|---|---|
-| 极限 | `Filter.Tendsto` | `Tendsto f l (𝓝 a)` |
-| 数列趋于无穷 | `Filter.atTop` | `Tendsto u atTop (𝓝 a)` |
-| 趋于负无穷 | `Filter.atBot` | |
-| 邻域 | `nhds` | 记号 `𝓝 a` |
-| 集合内的邻域 | `nhdsWithin` | 记号 `𝓝[s] a` |
-| 去心邻域 | `nhdsWithin a {a}ᶜ` | 记号 `𝓝[≠] a` |
-| 左极限邻域 | `nhdsWithin a (Set.Iio a)` | 记号 `𝓝[<] a` |
-| 右极限邻域 | `nhdsWithin a (Set.Ioi a)` | 记号 `𝓝[>] a` |
-| ε-N 展开 | `Metric.tendsto_atTop` | 数列极限 |
-| ε-δ 展开 | `Metric.tendsto_nhds` | 函数极限 |
-| 极限唯一 | `tendsto_nhds_unique` | |
-| 夹逼准则（最终版） | `tendsto_of_tendsto_of_tendsto_of_le_of_le'` | 用 `∀ᶠ` 不等式 |
-| 夹逼准则（逐点版） | `tendsto_of_tendsto_of_tendsto_of_le_of_le` | 逐点不等式 |
-| 夹逼到 0 | `squeeze_zero` | |
-| 范数夹逼 | `squeeze_zero_norm` | |
-| 单调有界准则 | `tendsto_atTop_ciSup` | 单调递增 + 有上界 |
-| 对偶准则 | `tendsto_atBot_ciInf` | 单调 + 有下界 |
-| 第一个重要极限 | `Real.tendsto_sin_div_nhdsNE_zero` | `sin x / x → 1` |
-| 相关极限 | `Real.tendsto_one_sub_cos_div_nhdsNE_zero` | `(1 − cos x)/x → 0` |
-| 第二个重要极限（数列） | `Real.tendsto_one_add_div_pow_exp` | `(1 + t/n)^n → e^t` |
-| 第二个重要极限（实数） | `Real.tendsto_one_add_div_rpow_exp` | `(1 + t/x)^x → e^t` |
-| 对数形式 | `Real.tendsto_mul_log_one_add_div_atTop` | `x log(1 + t/x) → t` |
-| 无穷大取倒数 | `Filter.Tendsto.inv_tendsto_atTop` | `f → +∞ ⇒ f⁻¹ → 0` |
-| 单侧无穷小取倒数 | `Filter.Tendsto.inv_tendsto_nhdsGT_zero` | `f → 0⁺ ⇒ f⁻¹ → +∞` |
-| 极限四则（加） | `Filter.Tendsto.add` | |
-| 极限四则（减） | `Filter.Tendsto.sub` | |
-| 极限四则（乘） | `Filter.Tendsto.mul` | |
-| 极限四则（除） | `Filter.Tendsto.div` | 分母极限非零 |
-| 常数乘 | `Filter.Tendsto.const_mul` | |
-| 幂 | `Filter.Tendsto.pow` | |
-| 倒数 | `Filter.Tendsto.inv₀` | 极限非零 |
-| 复合 | `Filter.Tendsto.comp` | |
-| 归结原则 | `Filter.tendsto_iff_seq_tendsto` | 数列刻画 |
-| 归结原则（𝓝 版） | `tendsto_nhds_iff_seq_tendsto` | |
-| 高阶无穷小 | `Asymptotics.IsLittleO` | 记号 `=o[l]` |
-| 同阶（上界） | `Asymptotics.IsBigO` | 记号 `=O[l]` |
-| 同阶（双向） | `Asymptotics.IsTheta` | 记号 `=Θ[l]` |
-| 等价无穷小 | `Asymptotics.IsEquivalent` | 记号 `~[l]` |
-| 等价 ↔ 商 → 1 | `Asymptotics.isEquivalent_iff_tendsto_one` | |
-| 等价替换 | `Asymptotics.IsEquivalent.tendsto_nhds_iff` | |
-| 在一点连续 | `ContinuousAt` | |
-| 在集合上连续 | `ContinuousOn` | |
-| 连续 | `Continuous` | |
-| 集合内一点连续 | `ContinuousWithinAt` | 左/右连续的基础 |
-| 连续加法 | `Continuous.add` | |
-| 连续乘法 | `Continuous.mul` | |
-| 连续除法 | `Continuous.div` | 分母处处非零 |
-| 连续复合 | `Continuous.comp` | |
-| 连续幂 | `Continuous.pow` | |
-| 连续倒数 | `Continuous.inv₀` | 函数值处处非零 |
-| 逐点连续加法 | `ContinuousAt.add` | |
-| 逐点连续乘法 | `ContinuousAt.mul` | |
-| 逐点连续除法 | `ContinuousAt.div` | |
-| 逐点连续复合 | `ContinuousAt.comp` | |
-| 基本初等函数连续 | `Real.continuous_exp` 等 | 另有 `Real.continuous_sin`、`Real.continuous_cos`、`Real.continuousAt_log` |
-| 闭区间紧性 | `isCompact_Icc` | `IsCompact (Set.Icc a b)` |
-| 紧集的连续像 | `IsCompact.image_of_continuousOn` | |
-| 紧集有界 | `IsCompact.isBounded` | |
-| 最值定理（最小） | `IsCompact.exists_isMinOn` | |
-| 最值定理（最大） | `IsCompact.exists_isMaxOn` | |
-| 介值定理 | `intermediate_value_Icc` | `f a ≤ f b` 情形 |
-| 介值定理（对偶） | `intermediate_value_Icc'` | `f b ≤ f a` 情形 |
-| 函数图像 | `Set.graphOn` | |
-| 分段函数 | `Set.piecewise` | |
-| 复合函数 | `Function.comp` | 记作 `g ∘ f` |
-| 反函数构造 | `Function.invFun` | |
-| 双射 ↔ 有逆 | `Function.bijective_iff_has_inverse` | |
-| 周期函数 | `Function.Periodic` | |
-| 反周期 | `Function.Antiperiodic` | |
-| 奇函数 | `Function.Odd` | |
-| 偶函数 | `Function.Even` | |
-| 单调递增 | `Monotone` | |
-| 严格单调递增 | `StrictMono` | |
-| 单调递减 | `Antitone` | |
-| 严格单调递减 | `StrictAnti` | |
-| 有界性 | `Bornology.IsBounded` | |
-| 有上界 | `BddAbove` | |
-| 有下界 | `BddBelow` | |
-| 上确界 | `sSup` | |
-| 下确界 | `sInf` | |
-| 指数律 | `Real.exp_add` | |
-| 指数对数互逆 | `Real.exp_log`、`Real.log_exp` | |
-| 对数律 | `Real.log_mul` | |
-| 三角恒等式 | `Real.sin_sq_add_cos_sq` | |
-| 正切定义 | `Real.tan_eq_sin_div_cos` | |
-
----
-
-## 六、复习自查清单
-
-对照 `# target` 逐条自查（能用自己的话复述定义、写出 Lean 名字、独立完成例题，才算掌握）：
+对照 `# target` 逐条自查（能用自己的话复述定义、独立完成例题，才算掌握）：
 
 - [ ] 能说出函数的三要素，判断两个函数是否相同（1.1）
 - [ ] 能判断函数的有界性、单调性、周期性、奇偶性（1.2）
@@ -1541,10 +1043,12 @@ example (f : ℝ → ℝ) (hf : ContinuousOn f (Set.Icc 0 1))
 - [ ] 能判断间断点类型（第一类：可去、跳跃；第二类：无穷、振荡）（3.2）
 - [ ] 能利用初等函数的连续性直接代入求极限（3.3）
 - [ ] 能叙述并应用闭区间上连续函数的四条性质（3.4）
+- [ ] 能用自己的话解释连续、间断四型和闭区间四大性质的几何直观（3.1—3.4）
+- [ ] 能叙述值域定理、局部保号性、唯一根、一维不动点、一致连续等二级结论（3.5）
 
 ---
 
-## 七、与 `target/day-01.md` 的对应
+## 六、与 `target/day-01.md` 的对应
 
 | day-01 题号 | 考点 | 对应章节 |
 |---|---|---|
@@ -1552,3 +1056,210 @@ example (f : ℝ → ℝ) (hf : ContinuousOn f (Set.Icc 0 1))
 | 第 2 题 | 间断点的类型 | 3.2 |
 | 第 3 题 | 连续、可导与导函数连续（导数为下一章内容） | 3.1 |
 | 第 17 题 | 零点定理 + 拉格朗日中值定理（后者在下一章） | 3.4 |
+
+---
+
+## 七、例题精讲（5 题）
+
+> 本节 5 道例题覆盖本章核心方法；每题按“题目 → 思路 → 解答 → 对应知识点”展开。知识点地址采用 `文件名 §节号` 的形式。
+
+### 例 1：根式极限
+
+**题目.** 求
+
+$$
+\lim_{x\to0}\frac{\sqrt{1+x}-1}{x}.
+$$
+
+**思路.** 分子是根式之差，直接代入是 $0/0$。用“分子有理化”消去零因子。
+
+**解答.** 分子分母同乘共轭式 $\sqrt{1+x}+1$：
+
+$$
+\begin{aligned}
+\frac{\sqrt{1+x}-1}{x}
+&=\frac{(\sqrt{1+x}-1)(\sqrt{1+x}+1)}
+{x(\sqrt{1+x}+1)}\\
+&=\frac{(1+x)-1}{x(\sqrt{1+x}+1)}\\
+&=\frac{x}{x(\sqrt{1+x}+1)}
+=\frac1{\sqrt{1+x}+1}.
+\end{aligned}
+$$
+
+当 $x\to0$ 时，分母趋于 $1+1=2$，所以
+
+$$
+\lim_{x\to0}\frac{\sqrt{1+x}-1}{x}=\frac12.
+$$
+
+**对应知识点**：`limit.md` §2.6（极限的四则运算）；有理化是处理根式差分的常用代数变形。
+
+---
+
+### 例 2：无穷大减无穷大
+
+**题目.** 求
+
+$$
+\lim_{x\to+\infty}\left(\sqrt{x^2+x}-x\right).
+$$
+
+**思路.** 这是 $\infty-\infty$ 型。把 $\sqrt{x^2+x}+x$ 乘到分子分母，制造“分母趋于无穷”。
+
+**解答.**
+
+$$
+\begin{aligned}
+\sqrt{x^2+x}-x
+&=\frac{(\sqrt{x^2+x}-x)(\sqrt{x^2+x}+x)}
+{\sqrt{x^2+x}+x}\\
+&=\frac{(x^2+x)-x^2}{\sqrt{x^2+x}+x}
+=\frac{x}{\sqrt{x^2+x}+x}.
+\end{aligned}
+$$
+
+分子分母同除以 $x>0$：
+
+$$
+\frac{x}{\sqrt{x^2+x}+x}
+=\frac1{\sqrt{1+\frac1x}+1}.
+$$
+
+令 $x\to+\infty$，得
+
+$$
+\lim_{x\to+\infty}\left(\sqrt{x^2+x}-x\right)=\frac1{1+1}=\frac12.
+$$
+
+**对应知识点**：`limit.md` §2.6（四则运算、分子分母同除最高阶项）；$\infty-\infty$ 型优先考虑有理化。
+
+---
+
+### 例 3：等价无穷小
+
+**题目.** 求
+
+$$
+\lim_{x\to0}\frac{1-\cos x}{x\sin x}.
+$$
+
+**思路.** 分子用 $1-\cos x\sim\frac{x^2}{2}$，分母用 $\sin x\sim x$；乘积因子可以直接替换。
+
+**解答.** 当 $x\to0$ 时，
+
+$$
+1-\cos x\sim\frac{x^2}{2},\qquad \sin x\sim x.
+$$
+
+因此
+
+$$
+\frac{1-\cos x}{x\sin x}
+\sim
+\frac{\frac{x^2}{2}}{x\cdot x}
+=\frac12.
+$$
+
+所以
+
+$$
+\lim_{x\to0}\frac{1-\cos x}{x\sin x}=\frac12.
+$$
+
+**对应知识点**：`limit.md` §2.5（等价无穷小替换）；常用等价无穷小 $1-\cos x\sim\frac{x^2}{2}$、$\sin x\sim x$。
+
+---
+
+### 例 4：间断点分类
+
+**题目.** 讨论函数
+
+$$
+f(x)=\frac{x^2-1}{x^2-x}
+$$
+
+在 $x=0$ 与 $x=1$ 处的连续性；若是间断点，指出类型。
+
+**思路.** 先因式分解、约去公因子，再分别看两个点的左右极限。
+
+**解答.** 因式分解：
+
+$$
+f(x)=\frac{(x-1)(x+1)}{x(x-1)}.
+$$
+
+当 $x\ne0,1$ 时，
+
+$$
+f(x)=\frac{x+1}{x}.
+$$
+
+**在 $x=1$ 处：** 原式在 $x=1$ 无定义，但约分后
+
+$$
+\lim_{x\to1}f(x)=\lim_{x\to1}\frac{x+1}{x}=2.
+$$
+
+极限存在且有限，所以 $x=1$ 是**可去间断点**（第一类）。
+
+**在 $x=0$ 处：** 约分后
+
+$$
+\lim_{x\to0^+}\frac{x+1}{x}=+\infty,\qquad
+\lim_{x\to0^-}\frac{x+1}{x}=-\infty.
+$$
+
+至少一侧趋于无穷，所以 $x=0$ 是**无穷间断点**（第二类）。
+
+**对应知识点**：`limit.md` §3.2（间断点的分类）；可去间断点看“极限存在但函数值缺失/错位”，无穷间断点看“至少一侧趋于 $\pm\infty$”。
+
+---
+
+### 例 5：零点定理与唯一性
+
+**题目.** 证明方程
+
+$$
+x^3-x-1=0
+$$
+
+在区间 $(1,2)$ 内恰有一个实根。
+
+**思路.** 先用零点定理证明“存在”，再用单调性证明“唯一”。本题可以在不用导数的情况下，用代数式证明严格递增。
+
+**解答.** 令
+
+$$
+f(x)=x^3-x-1.
+$$
+
+**存在性：** $f$ 在 $[1,2]$ 上连续，且
+
+$$
+f(1)=1-1-1=-1<0,\qquad
+f(2)=8-2-1=5>0.
+$$
+
+由零点定理，存在 $\xi\in(1,2)$，使 $f(\xi)=0$。
+
+**唯一性：** 设 $1<a<b<2$。则
+
+$$
+\begin{aligned}
+f(b)-f(a)
+&=(b^3-a^3)-(b-a)\\
+&=(b-a)(a^2+ab+b^2-1).
+\end{aligned}
+$$
+
+因为 $a>1,\ b>1$，所以
+
+$$
+a^2+ab+b^2>1+1+1=3>1,
+$$
+
+从而 $f(b)-f(a)>0$。因此 $f$ 在 $(1,2)$ 上严格递增，零点至多一个。
+
+结合存在性，方程在 $(1,2)$ 内恰有一个实根。
+
+**对应知识点**：`limit.md` §3.4.3（介值定理）、§3.4.4（零点定理）；唯一性常用“严格单调”。

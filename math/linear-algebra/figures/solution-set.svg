@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 450" width="640" height="450">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#475569"/></marker><marker id="arrowRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#dc2626"/></marker><marker id="arrowBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#2563eb"/></marker><marker id="arrowGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#16a34a"/></marker></defs>
+<rect x="0.5" y="0.5" width="639" height="449" rx="16" fill="#ffffff" stroke="#e5e7eb"/>
+<text x="320.00" y="32.00" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',system-ui,sans-serif" font-size="19" fill="#0f172a" text-anchor="middle" font-weight="600" >非齐次解集 = 一个特解 + 零空间方向</text>
+<line x1="70.00" y1="390.00" x2="590.00" y2="390.00" stroke="#475569" stroke-width="1.6" opacity="1.0" marker-end="url(#arrow)"/>
+<line x1="70.00" y1="390.00" x2="70.00" y2="70.00" stroke="#475569" stroke-width="1.6" opacity="1.0" marker-end="url(#arrow)"/>
+<text x="586.00" y="382.00" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',system-ui,sans-serif" font-size="15" fill="#475569" text-anchor="end" font-weight="normal" >x</text>
+<text x="58.00" y="82.00" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',system-ui,sans-serif" font-size="15" fill="#475569" text-anchor="end" font-weight="normal" >y</text>
+<line x1="156.67" y1="70.00" x2="156.67" y2="390.00" stroke="#e2e8f0" stroke-width="1" opacity="1.0"/>
+<line x1="243.33" y1="70.00" x2="243.33" y2="390.00" stroke="#e2e8f0" stroke-width="1" opacity="1.0"/>
+<line x1="330.00" y1="70.00" x2="330.00" y2="390.00" stroke="#e2e8f0" stroke-width="1" opacity="1.0"/>
+<line x1="416.67" y1="70.00" x2="416.67" y2="390.00" stroke="#e2e8f0" stroke-width="1" opacity="1.0"/>
+<line x1="503.33" y1="70.00" x2="503.33" y2="390.00" stroke="#e2e8f0" stroke-width="1" opacity="1.0"/>
+<line x1="70.00" y1="123.33" x2="590.00" y2="123.33" stroke="#e2e8f0" stroke-width="1" opacity="1.0"/>
+<line x1="70.00" y1="176.67" x2="590.00" y2="176.67" stroke="#e2e8f0" stroke-width="1" opacity="1.0"/>
+<line x1="70.00" y1="230.00" x2="590.00" y2="230.00" stroke="#e2e8f0" stroke-width="1" opacity="1.0"/>
+<line x1="70.00" y1="283.33" x2="590.00" y2="283.33" stroke="#e2e8f0" stroke-width="1" opacity="1.0"/>
+<line x1="70.00" y1="336.67" x2="590.00" y2="336.67" stroke="#e2e8f0" stroke-width="1" opacity="1.0"/>
+<path d="M 109.00,303.60 L 551.00,208.40" stroke="#2563eb" stroke-width="2.6" fill="none" opacity="1.0" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M -21.00,383.60 L 421.00,288.40" stroke="#64748b" stroke-width="1.6" fill="none" opacity="1.0" stroke-dasharray="5 4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="265.00" cy="270.00" r="6" fill="#dc2626" stroke="#ffffff" stroke-width="2"/>
+<text x="275.00" y="260.00" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',system-ui,sans-serif" font-size="14" fill="#dc2626" text-anchor="start" font-weight="normal" >x_p（特解）</text>
+<line x1="135.00" y1="350.00" x2="265.00" y2="322.00" stroke="#2563eb" stroke-width="2.4" opacity="1" marker-end="url(#arrowBlue)"/>
+<text x="273.00" y="314.00" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',system-ui,sans-serif" font-size="14" fill="#2563eb" text-anchor="start" font-weight="normal" >v（零空间方向）</text>
+<text x="96.00" y="278.00" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',system-ui,sans-serif" font-size="13" fill="#64748b" text-anchor="start" font-weight="normal" >t v（齐次解）</text>
+<text x="90.00" y="420.00" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',system-ui,sans-serif" font-size="14.0" fill="#64748b" text-anchor="start" font-weight="normal" >所有解都躺在过 x_p、方向为 v 的这条直线上；x_p 换成另一个特解，只是一条平行线。</text>
+</svg>
